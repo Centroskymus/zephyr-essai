@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="fr">
+  <head><script>try{var p=new URLSearchParams(location.search);if(!p.has('essai')){p.set('essai','');history.replaceState(null,'',location.pathname+'?'+p.toString().replace(/=(&|$)/g,'$1')+location.hash);}}catch(e){}</script>
+    <meta charset="utf-8" />
+    <!-- `maximum-scale=1` retire : il bloquait le zoom a deux doigts, en echec
+         du critere WCAG 1.4.4. Le canevas porte deja `touch-action:none`, ce
+         qui suffit a empecher le zoom parasite pendant le vol.
+         `viewport-fit=cover` place le contenu sous les encoches.
+         `interactive-widget=resizes-content` : Oracle et Meridien ont un champ
+         de saisie, et le clavier virtuel mange la moitie d'un ecran de
+         telephone. Sans cela il se pose PAR-DESSUS la page — le cadre ne le
+         sait pas et la saisie disparait dessous. -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta
+      name="description"
+      content="Déclic — Zéphyr : esquive les barres, tiens le plus longtemps possible. Un jeu de vol jouable au clavier ou au doigt."
+    />
+    <meta name="theme-color" content="#FBFBF9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16160F" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light" />
+
+    <!-- L'archive itch.io est servie depuis un sous-chemin arbitraire : toutes
+         les references restent relatives. -->
+    <link rel="icon" href="./assets/favicon-oeeUVcoq.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./assets/favicon-oeeUVcoq.svg" />
+
+    <!-- Plein ecran : un site ne peut pas retirer la barre d'adresse de Safari
+         sur iPhone. Ajoute a l'ecran d'accueil, le jeu s'ouvre sans elle ; le
+         manifeste demande en plus le paysage, qu'Android respecte. -->
+    <!-- Barre d'etat translucide : le paysage passe sous l'heure. Une barre
+         opaque faisait une bande en haut (essai du 2026-11-13). Revers : a la
+         relance de l'icone, iOS (26, 27) ne dessine la page que sur l'ecran moins
+         la barre d'etat et peint les 48 pt du bas du fond de `html` (WebKit
+         301994, 313800, 317153). `ui/ecranAmpute.ts` y fond le bas de la page.
+         Un changement ici ne vaut qu'apres reinstallation de l'icone. -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Zéphyr" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Déclic — Zéphyr" />
+    <meta
+      property="og:description"
+      content="Esquive les barres, tiens le plus longtemps possible."
+    />
+
+    <title>Déclic — des jeux de reconnaissance</title>
+
+    <!-- Rien ne parait avant l'accueil. Les feuilles arrivent avec le script
+         (en developpement) ou apres lui, et le script pese plus d'un mega :
+         sans cela, les sept ecrans se lisaient un instant en HTML brut, a
+         l'ouverture du site comme de l'icone. Le papier tient l'ecran, et
+         `demarrer()` leve le masque une fois l'accueil dessine. -->
+    <style>
+      html {
+        background: #fbfbf9;
+      }
+      html:not(.pret) body > main {
+        visibility: hidden;
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/index-COglU4eo.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BpkV7UPR.css">
+  </head>
+  <body>
+    <noscript>
+      <p style="max-width: 34ch; margin: 60px auto; text-align: center; font: 14px/1.6 system-ui">
+        Zéphyr est un jeu : il lui faut JavaScript pour fonctionner. Active-le, puis recharge la
+        page.
+      </p>
+    </noscript>
+
+    <!-- Le paysage au lavis, sous toute la page (`ui/lavisFond.ts`) : le vol et
+         le cadre sont transparents, il se voit a travers eux. -->
+    <canvas id="lavisFond" class="lavis-fond" aria-hidden="true"></canvas>
+    <!-- Le tube de la grande cassure, sur tout l'ecran, par-dessus le lavis et sous la
+         page (`grandeCassure/dessinCassure.ts`) : vide hors de la cassure. -->
+    <canvas id="cassureFond" class="cassure-fond" width="0" height="0" aria-hidden="true"></canvas>
+    <!-- Le bas de la page qui se fond dans l'aplat qu'iOS peint dessous, quand il
+         ampute l'ecran (`ui/ecranAmpute.ts`). Par-dessus tout, sauf la bascule. -->
+    <div id="fonduBas" class="fondu-bas" aria-hidden="true"></div>
+
+    <main>
+      <div id="defiBanner"></div>
+
+      <!-- ACCUEIL : l'oiseau, son nom qui se dessine, une partie floue derriere
+           (`ui/accueil/`). Tout est dessine sur le canevas ; le bouton n'est que
+           la cible du toucher, posee sur l'oiseau. -->
+      <section id="home" aria-label="Accueil">
+        <h1 class="sr-only">Zéphyr</h1>
+        <canvas id="accueilFond" class="accueil-fond" aria-hidden="true"></canvas>
+        <canvas id="accueilCanvas" class="accueil-canevas" aria-hidden="true"></canvas>
+        <button id="accueilJouer" class="accueil-jouer" type="button" aria-label="Jouer"></button>
+        <p id="accueilMot" class="accueil-mot" aria-live="polite">
+          <span class="l1"></span>
+          <span class="l2"></span>
+        </p>
+        <!-- Le seul ajout a l'accueil (chantier 10) : la coupe sur son livre, qui ouvre le
+             carnet (l'auteur, 2026-11-13). Elle entre en volant sur le canevas de l'accueil
+             (`ui/accueil/entree.ts`) ; posee a sa place, ce bouton prend le relais et respire
+             (`ui/accueil/coupe.ts`). Trace statique, les memes traces que `TRACES`
+             (verifie par `entree.test.ts`). Le trophee descend dans le livre de `PIED.descente`,
+             et le masque efface les pages sous son pied, a `PIED.marge` de leur trait. La
+             ficelle pend du bas du dos ; son trace est ecrit a chaque image (`ficelle.ts`). -->
+        <button
+          id="accueilCarnet"
+          class="link accueil-carnet"
+          type="button"
+          data-sans-capteur
+          aria-label="Trophées"
+          title="Trophées"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <defs>
+              <!-- l'aire entre les bords du pied, que les pages perdent a la marge de son trait :
+                   les traces sont ceux de `livre.ts` au repos, que `coupe.ts` recalcule -->
+              <mask id="coupePied" maskUnits="userSpaceOnUse" x="-30" y="-30" width="84" height="84">
+                <rect x="-30" y="-30" width="84" height="84" fill="white" />
+                <path class="coupe-gomme" fill="black" stroke="black" stroke-width="0.943" d="M10.5 16.72L10.595 16.734L10.683 16.737L10.764 16.729L10.839 16.711L10.908 16.685L10.972 16.65L11.029 16.608L11.082 16.559L11.13 16.503L11.172 16.442L11.21 16.376L11.244 16.306L11.274 16.233L11.3 16.157L11.322 16.079L11.341 15.999L11.357 15.919L11.37 15.839L11.38 15.76L11.388 15.682L11.394 15.607L11.397 15.534L11.399 15.465L11.4 15.4L12.6 15.4L12.601 15.465L12.603 15.534L12.606 15.607L12.612 15.682L12.62 15.76L12.63 15.839L12.643 15.919L12.659 15.999L12.678 16.079L12.7 16.157L12.726 16.233L12.756 16.306L12.79 16.376L12.828 16.442L12.87 16.503L12.918 16.559L12.971 16.608L13.028 16.65L13.092 16.685L13.161 16.711L13.236 16.729L13.317 16.737L13.405 16.734L13.5 16.72Z" />
+              </mask>
+            </defs>
+            <path class="coupe-ficelle" d="M12 22.4V39.4" />
+            <circle class="coupe-noeud" cx="12" cy="39.4" r="1.25" />
+            <g class="coupe-corps">
+              <g mask="url(#coupePied)">
+                <path class="coupe-page" d="M12 16.2L11.608 16.004L11.182 15.829L10.724 15.676L10.236 15.542L9.719 15.429L9.175 15.337L8.606 15.265L8.012 15.213L7.397 15.18L6.761 15.168L6.105 15.175L5.433 15.202L4.744 15.248L4.042 15.313L3.326 15.397L2.6 15.5L2.6 20L3.326 19.897L4.042 19.813L4.744 19.748L5.433 19.703L6.105 19.678L6.761 19.673L7.397 19.689L8.012 19.725L8.606 19.782L9.175 19.861L9.719 19.962L10.236 20.084L10.724 20.229L11.182 20.396L11.608 20.587L12 20.8Z" />
+                <path class="coupe-page" d="M12 16.2L12.392 16.004L12.818 15.829L13.276 15.676L13.764 15.542L14.281 15.429L14.825 15.337L15.394 15.265L15.988 15.213L16.603 15.18L17.239 15.168L17.895 15.175L18.567 15.202L19.256 15.248L19.958 15.313L20.674 15.397L21.4 15.5L21.4 20L20.674 19.897L19.958 19.813L19.256 19.748L18.567 19.703L17.895 19.678L17.239 19.673L16.603 19.689L15.988 19.725L15.394 19.782L14.825 19.861L14.281 19.962L13.764 20.084L13.276 20.229L12.818 20.396L12.392 20.587L12 20.8Z" />
+                <path class="coupe-page tranche" d="M2.6 20L2.6 21.6" />
+                <path class="coupe-page tranche" d="M2.6 20.8L3.326 20.697L4.042 20.613L4.744 20.548L5.433 20.503L6.105 20.478L6.761 20.473L7.397 20.489L8.012 20.525L8.606 20.582L9.175 20.661L9.719 20.762L10.236 20.884L10.724 21.029L11.182 21.196L11.608 21.387L12 21.6" />
+                <path class="coupe-page tranche" d="M2.6 21.6L3.326 21.497L4.042 21.413L4.744 21.348L5.433 21.303L6.105 21.278L6.761 21.273L7.397 21.289L8.012 21.325L8.606 21.382L9.175 21.461L9.719 21.562L10.236 21.684L10.724 21.829L11.182 21.996L11.608 22.187L12 22.4" />
+                <path class="coupe-page tranche" d="M21.4 20L21.4 21.6" />
+                <path class="coupe-page tranche" d="M21.4 20.8L20.674 20.697L19.958 20.613L19.256 20.548L18.567 20.503L17.895 20.478L17.239 20.473L16.603 20.489L15.988 20.525L15.394 20.582L14.825 20.661L14.281 20.762L13.764 20.884L13.276 21.029L12.818 21.196L12.392 21.387L12 21.6" />
+                <path class="coupe-page tranche" d="M21.4 21.6L20.674 21.497L19.958 21.413L19.256 21.348L18.567 21.303L17.895 21.278L17.239 21.273L16.603 21.289L15.988 21.325L15.394 21.382L14.825 21.461L14.281 21.562L13.764 21.684L13.276 21.829L12.818 21.996L12.392 22.187L12 22.4" />
+                <path class="coupe-page ecrit" d="M4.3 17.58L4.54 17.552L4.807 17.529L5.098 17.51L5.409 17.497L5.739 17.487L6.082 17.483L6.437 17.484L6.8 17.49L7.167 17.501L7.536 17.517L7.903 17.539L8.266 17.566L8.62 17.598L8.962 17.637L9.29 17.68L9.6 17.73" />
+                <path class="coupe-page ecrit" d="M4.3 18.68L4.491 18.659L4.688 18.64L4.892 18.625L5.1 18.611L5.313 18.6L5.53 18.591L5.751 18.585L5.975 18.58L6.201 18.577L6.429 18.576L6.658 18.577L6.887 18.579L7.117 18.582L7.346 18.587L7.574 18.593L7.8 18.6" />
+                <path class="coupe-page ecrit" d="M13.5 17.82L13.789 17.759L14.092 17.705L14.408 17.657L14.733 17.615L15.066 17.579L15.404 17.548L15.745 17.523L16.087 17.502L16.429 17.487L16.767 17.476L17.099 17.47L17.423 17.468L17.738 17.471L18.04 17.477L18.328 17.487L18.6 17.5" />
+                <path class="coupe-page ecrit" d="M13.5 18.92L13.687 18.88L13.875 18.844L14.062 18.811L14.248 18.78L14.434 18.753L14.62 18.728L14.804 18.706L14.988 18.686L15.17 18.669L15.351 18.654L15.53 18.642L15.708 18.632L15.884 18.623L16.058 18.617L16.23 18.613L16.4 18.61" />
+                <path class="tranche" d="M12 20.8V22.4" />
+              </g>
+              <path class="coupe-ecrit-pied ecrit" d="M4.3 16.48L4.581 16.452L4.895 16.43L5.238 16.412L5.606 16.399L5.996 16.392L6.402 16.391L6.822 16.395L7.25 16.405L7.683 16.421L8.116 16.444L8.546 16.473L8.969 16.508L9.379 16.55L9.774 16.6L10.149 16.656L10.5 16.72" />
+              <path class="coupe-ecrit-pied ecrit" d="M19.7 16.48L19.419 16.452L19.105 16.43L18.762 16.412L18.394 16.399L18.004 16.392L17.598 16.391L17.178 16.395L16.75 16.405L16.317 16.421L15.884 16.444L15.454 16.473L15.031 16.508L14.621 16.55L14.226 16.6L13.851 16.656L13.5 16.72" />
+              <path class="coupe-pied" d="M11.079 15.397L11.079 15.458L11.079 15.521L11.078 15.587L11.077 15.655L11.075 15.725L11.071 15.796L11.066 15.867L11.059 15.938L11.05 16.008L11.039 16.075L11.025 16.14L11.009 16.202L10.99 16.26L10.969 16.312L10.945 16.36L10.918 16.402L10.889 16.439L10.857 16.471L10.821 16.497L10.78 16.518L10.732 16.533L10.677 16.541L10.612 16.541L10.528 16.529L10.472 16.911L10.577 16.927L10.688 16.932L10.795 16.925L10.898 16.905L10.995 16.873L11.086 16.83L11.169 16.777L11.246 16.715L11.314 16.646L11.376 16.572L11.43 16.493L11.479 16.411L11.522 16.325L11.56 16.238L11.594 16.15L11.623 16.061L11.647 15.971L11.668 15.883L11.685 15.795L11.699 15.71L11.709 15.627L11.716 15.547L11.72 15.471L11.721 15.403Z" />
+              <path class="coupe-pied" d="M12.279 15.403L12.28 15.471L12.284 15.547L12.291 15.627L12.301 15.71L12.315 15.795L12.332 15.883L12.353 15.971L12.377 16.061L12.406 16.15L12.44 16.238L12.478 16.325L12.521 16.411L12.57 16.493L12.624 16.572L12.686 16.646L12.754 16.715L12.831 16.777L12.914 16.83L13.005 16.873L13.102 16.905L13.205 16.925L13.312 16.932L13.423 16.927L13.528 16.911L13.472 16.529L13.388 16.541L13.323 16.541L13.268 16.533L13.22 16.518L13.179 16.497L13.143 16.471L13.111 16.439L13.082 16.402L13.055 16.36L13.031 16.312L13.01 16.26L12.991 16.202L12.975 16.14L12.961 16.075L12.95 16.008L12.941 15.938L12.934 15.867L12.929 15.796L12.925 15.725L12.923 15.655L12.922 15.587L12.921 15.521L12.921 15.458L12.921 15.397Z" />
+              <g transform="translate(0 1)">
+                <path d="M5.9 2.2C6 7.6 11 11.2 11.6 11.2H12.4C13 11.2 18 7.6 18.1 2.2" />
+                <path d="M5.4 2.2H18.6" />
+                <path d="M5.98 3.2H18.02" />
+                <path d="M7.83 7.78C6.43 7.18 3.9 5.58 3.9 1.6C3.9 0.4 4.8 -0.1 5.6 0.2C6.2 0.4 6.1 1.3 5.5 1.4" />
+                <path d="M16.17 7.78C17.57 7.18 20.1 5.58 20.1 1.6C20.1 0.4 19.2 -0.1 18.4 0.2C17.8 0.4 17.9 1.3 18.5 1.4" />
+                <path d="M12 11.2V12.25" />
+                <path d="M10.6 12.7a1.4 0.45 0 1 0 2.8 0a1.4 0.45 0 1 0-2.8 0" />
+                <path d="M12 13.15V14.4" />
+                <path d="M11.4 14.4H12.6" />
+                <path class="coupe-reflet" pathLength="1" d="M5.9 2.2C6 7.6 11 11.2 11.6 11.2H12.4C13 11.2 18 7.6 18.1 2.2" />
+                <path class="coupe-reflet fin" pathLength="1" d="M16.17 7.78C17.57 7.18 20.1 5.58 20.1 1.6C20.1 0.4 19.2 -0.1 18.4 0.2C17.8 0.4 17.9 1.3 18.5 1.4" />
+                <path class="coupe-reflet fin" pathLength="1" d="M5.4 2.2H18.6" />
+              </g>
+            </g>
+          </svg>
+        </button>
+      </section>
+
+      <!-- LE CARNET (`ui/carnet.ts`) : pose sur l'accueil, sous un voile de papier.
+           Ses pages sont ecrites a l'ouverture, depuis ce que le jeu a garde. Une seule
+           page, les stats ; les films, les pays et le vol du jour s'ouvrent par un plus,
+           et le lien du haut y devient « retour ». -->
+      <div
+        id="carnet"
+        class="carnet"
+        data-sans-capteur
+        role="dialog"
+        aria-modal="true"
+        aria-label="Carnet"
+        aria-hidden="true"
+        tabindex="-1"
+      >
+        <div class="carnet-voile"></div>
+        <div class="carnet-feuille">
+          <h2 class="carnet-intitule" id="carnetTitre">Stats</h2>
+          <div class="carnet-pages" id="carnetPages">
+            <div class="carnet-page carnet-stats" id="carnetStats"></div>
+            <div class="carnet-page" id="carnetFilms"></div>
+            <div class="carnet-page" id="carnetPays"></div>
+            <div class="carnet-page" id="carnetJour"></div>
+          </div>
+          <button class="link carnet-fermer" id="carnetFermer" type="button">retour</button>
+        </div>
+      </div>
+
+      <!-- ORACLE -->
+      <section id="game">
+        <div class="g-head">
+          <h2>Oracle</h2>
+        </div>
+        <div class="g-bande">
+          <div class="a-remain" id="aRemain" style="display: none"></div>
+          <div class="foot">
+            <div class="score">
+              Score <b id="score">0</b><b id="streak" style="display: none">0</b>
+            </div>
+            <span class="g-lives" id="aLives"></span>
+          </div>
+          <div class="o-timebar"><i id="timebar"></i></div>
+        </div>
+        <div class="g-cadre">
+          <div class="g-intro" id="aIntro">
+            <p>
+              Un rébus cache un film, une série, un jeu vidéo ou un personnage de dessin animé.
+              Indices, lettres et palette se dévoilent progressivement : trouve le nom avant la fin
+              du temps. 3 vies — un round raté en coûte une.
+            </p>
+            <button class="btn" id="aGoBtn">Commencer</button>
+          </div>
+          <div class="g-plateau" id="aPlay" style="display: none">
+            <div class="stage" id="stage"></div>
+            <div class="mask" id="amask"></div>
+            <div class="field">
+              <input
+                id="answer"
+                type="text"
+                autocomplete="off"
+                autocapitalize="off"
+                autocorrect="off"
+                spellcheck="false"
+              />
+              <button id="go" class="btn btn-champ">Valider</button>
+              <div class="sug" id="sug"></div>
+            </div>
+            <div class="g-clavier" id="aClavier" role="group" aria-label="Clavier"></div>
+            <div class="result" id="result"></div>
+          </div>
+          <div class="g-over" id="aOver">
+            <div class="g-over-title">Partie terminée</div>
+            <div class="g-over-score" id="aOverScore">Score 0</div>
+            <div class="g-over-sub" id="aOverSub">Série max 0</div>
+            <button class="btn" id="aOverAgain">Rejouer</button>
+          </div>
+        </div>
+        <div class="g-foot"><button class="link" id="backBtn">accueil</button></div>
+      </section>
+
+      <!-- RÉMINISCENCE -->
+      <section id="memoire">
+        <div class="g-head">
+          <h2>Réminiscence</h2>
+        </div>
+        <div class="g-bande">
+          <div class="m-hud" id="mhud"></div>
+          <div class="g-timebar" id="mtime"><i id="mtimeFill"></i></div>
+        </div>
+        <div class="g-cadre">
+          <div class="g-intro" id="mIntro">
+            <p>
+              Observe la grille, puis retrouve ce que tu croyais avoir vu. 3 vies — une erreur en
+              coûte une.
+            </p>
+            <button class="btn" id="mGoBtn">Commencer</button>
+          </div>
+          <div class="g-plateau" id="mPlay" style="display: none">
+            <div class="m-banner" id="mbanner"></div>
+            <div class="m-grid" id="mgrid"></div>
+            <div class="m-swatches hidden" id="mswatches"></div>
+            <div class="m-foot">
+              <div id="mrecall" class="hidden">
+                <button class="m-start" id="mvalidBtn">Valider</button>
+              </div>
+              <button class="m-start" id="mstartBtn">Commencer</button>
+            </div>
+          </div>
+          <div class="g-over" id="mresult">
+            <div class="g-over-title">Partie terminée</div>
+            <div class="g-over-score" id="mgain"></div>
+            <div class="g-over-sub" id="mroundName"></div>
+            <button class="btn" id="mnextBtn">Rejouer</button>
+          </div>
+        </div>
+        <div class="g-foot">
+          <span id="mTotalWrap" style="display: none">total <span id="mtotal">0</span> · </span
+          ><button class="link" id="mbackBtn">accueil</button>
+        </div>
+      </section>
+
+      <!-- MÉRIDIEN -->
+      <section id="carte">
+        <div class="g-head">
+          <h2>Méridien</h2>
+        </div>
+        <div class="g-bande">
+          <div class="g-hud">
+            <span id="cHudTotalWrap">total <b id="cHudTotal">0</b></span
+            ><span class="a-remain" id="cRemain" style="display: none; margin: 0"></span
+            ><span class="g-lives" id="cLives"></span>
+          </div>
+          <div class="g-timebar" id="ctime"><i id="ctimeFill"></i></div>
+        </div>
+        <div class="g-cadre">
+          <div class="g-intro" id="cIntro">
+            <p>
+              Reconnais le pays à sa forme, son drapeau ou sa capitale. Moins d'indices, plus de
+              points. 3 vies — une mauvaise réponse en coûte une.
+            </p>
+            <button class="btn" id="cGoBtn">Commencer</button>
+          </div>
+          <div class="g-plateau" id="cPlay" style="display: none">
+            <div class="c-frame"><div id="cshape" style="width: 100%; height: 100%"></div></div>
+            <div class="mask" id="cmask"></div>
+            <div class="c-field">
+              <input
+                id="canswer"
+                type="text"
+                autocomplete="off"
+                autocapitalize="off"
+                autocorrect="off"
+                spellcheck="false"
+              />
+              <button id="cgo" class="btn btn-champ">Valider</button>
+              <div class="c-sug" id="csug"></div>
+            </div>
+            <div class="g-clavier" id="cClavier" role="group" aria-label="Clavier"></div>
+            <div class="c-stages" id="cstages"></div>
+            <div class="c-hint" id="chint"></div>
+            <div class="c-clues" id="cclues"></div>
+            <div class="c-choices" id="cchoices"></div>
+            <div class="c-more"><button class="link" id="cmoreBtn">indice →</button></div>
+            <div class="result" id="cresult">
+              <div class="verdict" id="cverdict"></div>
+              <div class="name" id="canswerName"></div>
+              <div class="pts" id="cgain"></div>
+              <button class="c-next" id="cnextBtn">Suivant</button>
+            </div>
+          </div>
+          <div class="g-over" id="cOver">
+            <div class="g-over-title">Partie terminée</div>
+            <div class="g-over-score" id="cOverScore">Total 0 points</div>
+            <div class="g-over-sub" id="cOverSub"></div>
+            <button class="btn" id="cOverAgain">Rejouer</button>
+          </div>
+        </div>
+        <div class="g-foot">
+          <span id="cTotalWrap" style="display: none">total <span id="ctotal">0</span> · </span
+          ><button class="link" id="cbackBtn">accueil</button>
+        </div>
+      </section>
+
+      <!-- ARCANE -->
+      <section id="code">
+        <div class="g-head">
+          <h2>Arcane</h2>
+        </div>
+        <div class="g-bande">
+          <div class="g-hud">
+            <span id="kHudTotalWrap">total <b id="kHudTotal">0</b></span
+            ><span class="a-remain" id="kRemain" style="display: none; margin: 0"></span
+            ><span class="g-lives" id="kLives"></span>
+          </div>
+          <div class="g-timebar" id="ktime"><i id="ktimeFill"></i></div>
+        </div>
+        <div class="g-cadre">
+          <div class="g-intro" id="kIntro">
+            <p>
+              Perce la combinaison cachée à l'aide des indices bien/mal placés. 3 vies — épuiser les
+              tentatives sur un niveau en coûte une.
+            </p>
+            <button class="btn" id="kGoBtn">Commencer</button>
+          </div>
+          <div class="g-plateau" id="kPlayArea" style="display: none">
+            <div class="k-banner" id="kbanner"></div>
+            <div class="k-legend">
+              <span><i class="k-lp ex"></i> Bien placé</span>
+              <span><i class="k-lp co"></i> Mal placé</span>
+            </div>
+            <div class="k-board" id="kboard"></div>
+            <div class="k-foot">
+              <div id="kplay">
+                <div class="k-cur" id="kcur"></div>
+                <div class="k-palette" id="kpalette"></div>
+                <div class="k-actions">
+                  <button class="k-btn" id="keraseBtn">Effacer</button>
+                  <button class="k-btn solid" id="kokBtn" disabled>Valider</button>
+                </div>
+              </div>
+              <div class="result" id="kresult">
+                <div class="verdict" id="kverdict"></div>
+                <div class="k-codeReveal" id="kcodeReveal"></div>
+                <div class="pts" id="kgain"></div>
+                <button class="k-next" id="knextBtn">Suivant</button>
+              </div>
+            </div>
+          </div>
+          <div class="g-over" id="kOver">
+            <div class="g-over-title">Partie terminée</div>
+            <div class="g-over-score" id="kOverScore">Total 0 points</div>
+            <div class="g-over-sub" id="kOverSub"></div>
+            <button class="btn" id="kOverAgain">Rejouer</button>
+          </div>
+        </div>
+        <div class="g-foot">
+          <span id="kTotalWrap" style="display: none">total <span id="ktotal">0</span> · </span
+          ><button class="link" id="kbackBtn">accueil</button>
+        </div>
+      </section>
+
+      <!-- ABAQUE -->
+      <section id="compte">
+        <div class="g-head">
+          <h2>Abaque</h2>
+        </div>
+        <div class="g-bande">
+          <div class="a-remain" id="co_remain" style="display: none"></div>
+          <div class="co-hud">
+            <span class="g-lives" id="co_lives"></span>
+          </div>
+          <div class="g-timebar"></div>
+        </div>
+        <div class="g-cadre">
+          <div class="g-intro" id="co_intro">
+            <p>
+              Trois épreuves se suivent : un calcul, des chiffres volés à retrouver, des symboles
+              qui valent chacun un nombre. Remplis la case vide au pavé avant la fin du temps. Les
+              nombres grandissent avec le niveau. 3 vies — une erreur en coûte une.
+            </p>
+            <button class="btn" id="co_goBtn">Commencer</button>
+          </div>
+          <div class="g-plateau" id="co_play" style="display: none">
+            <div class="co-zone" id="co_zone">
+              <div class="co-bar"><div class="co-bar-fill" id="co_barFill"></div></div>
+              <div class="co-stage" id="co_stage">
+                <div class="co-frame" id="co_frame"></div>
+                <div class="co-ask" id="co_ask"></div>
+                <div class="co-entry hidden" id="co_entry"></div>
+              </div>
+              <div class="co-pad hidden" id="co_pad">
+                <div class="co-keys" id="co_keys"></div>
+              </div>
+            </div>
+          </div>
+          <div class="g-over" id="co_result">
+            <div class="g-over-title">Partie terminée</div>
+            <div class="g-over-score" id="co_finalScore">Score 0</div>
+            <div class="g-over-sub" id="co_finalLevel"></div>
+            <button class="btn" id="co_againBtn">Rejouer</button>
+          </div>
+        </div>
+        <div class="g-foot"><button class="link" id="co_backBtn">accueil</button></div>
+      </section>
+
+      <!-- CLEPSYDRE -->
+      <section id="parfait">
+        <div class="g-head">
+          <h2>Clepsydre</h2>
+        </div>
+        <div class="g-bande">
+          <div class="g-hud" id="pHud" style="display: none">
+            <span id="pHudRoundsWrap">rounds <b id="pHudRounds">0</b></span
+            ><span class="a-remain" id="pRemain" style="display: none; margin: 0"></span
+            ><span class="g-lives" id="pLives"></span>
+          </div>
+          <div class="g-timebar"></div>
+        </div>
+        <div class="g-cadre">
+          <canvas class="p-echo" id="pecho" aria-hidden="true"></canvas>
+          <div class="p-start" id="pstart">
+            <p class="p-hint">
+              Reproduis la durée affichée le plus précisément possible : le temps défile dans le
+              cercle. 3 vies — un écart trop important (« Loin ») en coûte une.
+            </p>
+            <button class="btn" id="pgoBtn">Commencer</button>
+          </div>
+          <div class="p-stage" id="pstage">
+            <div class="p-square" id="psquare">
+              <span class="p-wave" id="pwave"></span><span class="p-num" id="pnum"></span>
+            </div>
+            <p class="p-instr" id="pinstr"></p>
+          </div>
+          <div class="p-result" id="presult">
+            <div class="p-rows" id="prows"></div>
+            <button class="btn" id="pnextBtn">Suivant</button>
+          </div>
+          <div class="g-over" id="pOver">
+            <div class="g-over-title">Partie terminée</div>
+            <div class="g-over-score" id="pOverScore">0 instants saisis</div>
+            <button class="btn" id="pOverAgain">Rejouer</button>
+          </div>
+        </div>
+        <div class="g-foot"><button class="link" id="pbackBtn">accueil</button></div>
+      </section>
+
+      <!-- PANSOPHIE -->
+      <section id="pansophie">
+        <div class="g-head">
+          <h2>Pansophie</h2>
+        </div>
+        <div class="g-bande">
+          <div class="a-remain" id="pa_remain" style="display: none"></div>
+          <div class="pa-hud">
+            <span class="g-lives" id="pa_lives"></span>
+          </div>
+          <div class="g-timebar"></div>
+        </div>
+        <div class="g-cadre">
+          <div class="g-intro" id="pa_intro">
+            <p>
+              Une question, quatre propositions : choisis la bonne. Les questions se corsent avec
+              le niveau. 3 vies — une erreur en coûte une.
+            </p>
+            <button class="btn" id="pa_goBtn">Commencer</button>
+          </div>
+          <div class="g-plateau" id="pa_play" style="display: none">
+            <div class="pa-lecture" id="pa_lecture">
+              <p class="pa-question" id="pa_question"></p>
+            </div>
+            <div class="pa-portrait" id="pa_portrait">
+              <div class="pa-papier" id="pa_papier"></div>
+              <img class="pa-visage" id="pa_visage" alt="Portrait à reconnaître" width="240" height="300" />
+            </div>
+            <div class="pa-props" id="pa_props"></div>
+          </div>
+          <div class="g-over" id="pa_result">
+            <div class="g-over-title">Partie terminée</div>
+            <div class="g-over-score" id="pa_finalScore">Score 0</div>
+            <div class="g-over-sub" id="pa_finalLevel"></div>
+            <button class="btn" id="pa_againBtn">Rejouer</button>
+          </div>
+        </div>
+        <div class="g-foot"><button class="link" id="pa_backBtn">accueil</button></div>
+      </section>
+
+      <!-- ZÉPHYR -->
+      <section id="taw" aria-label="Zéphyr">
+        <!-- Le nom du jeu reste en haut pendant le vol, comme celui des six
+             mini-jeux : c'est lui que le nom du defi vient remplacer a la
+             metamorphose (`morphTitle`), et c'est sa hauteur qui pose le cadre
+             a la meme ordonnee sur les sept ecrans. -->
+        <div class="g-head">
+          <h2>Zéphyr</h2>
+        </div>
+
+        <div class="taw-stage" id="tawStage">
+          <!-- La bande au-dessus du cadre : bandeau et jauges. Sa hauteur est
+               fixe et commune aux sept ecrans — c'est elle qui fixe l'ordonnee
+               du cadre, et donc le fait qu'il ne bouge pas d'un jeu a l'autre. -->
+          <div class="g-bande">
+            <div class="taw-hud">
+              <!-- `aria-live="polite"` : le score et le souffle sont annonces sans
+                 interrompre, et seulement quand leur valeur change. La paire se
+                 tient au milieu de l'ecran (`zephyr.css`). -->
+              <div class="taw-paire">
+                <div class="taw-souffle" id="tawSouffle" aria-live="polite" aria-label="Souffle">
+                  0
+                </div>
+                <div class="taw-ferveur" id="tawFerveur" aria-live="polite" aria-label="Ferveur">
+                  ×1
+                </div>
+                <div class="taw-score" id="tawScore" aria-live="polite" aria-label="Score">0</div>
+              </div>
+              <span class="g-lives" id="tawLives"></span>
+              <button id="tawPauseBtn" class="taw-pause-btn" type="button" aria-label="Pause"></button>
+            </div>
+
+            <div class="taw-slow-bar" id="tawSlowBar">
+              <div class="taw-slow-fill" id="tawSlowFill"></div>
+            </div>
+            <div class="taw-wipe-bar" id="tawWipeBar">
+              <div class="taw-wipe-fill" id="tawWipeFill"></div>
+            </div>
+            <!-- La vie du filet au telephone (`filetFx.ts`) : l'eclat qui court
+                 d'une jauge pleine, sa fumee ou son crepitement ; pendant le
+                 Dedale, les fils qui se decollent du cadre (`filDedaleFx.ts`). -->
+            <canvas class="taw-filet-fx" id="tawFiletFx" aria-hidden="true"></canvas>
+          </div>
+
+          <div class="taw-canvas-wrap g-cadre">
+            <!-- Le canevas porte un libelle et un contenu de repli : sans eux,
+                 l'element est un trou muet dans l'arbre d'accessibilite. -->
+            <canvas
+              id="tawCanvas"
+              role="img"
+              aria-label="Aire de vol : ton oiseau esquive des barres qui défilent"
+            >
+              Zéphyr est un jeu d’adresse qui se joue à l’écran. Ton navigateur ne sait pas afficher
+              de canevas.
+            </canvas>
+            <!-- En paysage, le pied et son lien « accueil » disparaissent : la
+                 pause et la carte de fin le portent. -->
+            <div id="tawPauseOverlay" class="taw-pause-overlay">
+              <span class="taw-pause-mot">PAUSE</span>
+              <button class="link" id="tawPauseHome" type="button">accueil</button>
+            </div>
+
+            <!-- Couche d'injection d'un defi : le nom du mini-jeu se compose en
+                 eclats sur le canevas, la mise s'aligne dessous.
+                 Elle n'intercepte aucun geste, sauf la roulette des niveaux au
+                 bord droit et le bouton du pouce gauche. -->
+            <div id="tawInject" class="taw-inject">
+              <div class="ti-band" id="tiBand" aria-hidden="true"></div>
+              <div class="ti-scoreslot" id="tiScoreSlot" aria-hidden="true"></div>
+              <div
+                class="ti-roulette"
+                id="tiRoulette"
+                role="slider"
+                aria-label="Niveau du défi"
+                aria-valuemin="1"
+                aria-valuemax="5"
+                aria-valuenow="1"
+              >
+                <div class="ti-graduee" id="tiGraduee" aria-hidden="true"></div>
+                <div class="ti-repere" aria-hidden="true"></div>
+                <div class="ti-lu" aria-hidden="true">
+                  <div class="ti-lu-corps" id="tiLuCorps">
+                    <span class="ti-lu-niv" id="tiLuNiv">Niveau 1</span>
+                    <b class="ti-lu-mult" id="tiLuMult">×1</b>
+                  </div>
+                </div>
+              </div>
+              <button class="btn btn-rond ti-jouer" id="tiJouer" type="button">Jouer</button>
+            </div>
+          </div>
+          <!-- Le Dedale (`dedaleFx.ts`) : une copie du trait du cadre, posee
+               par-dessus lui, qui se plie en labyrinthe. Hors du cadre, qui
+               rogne tout ce qu'il contient a l'interieur de son trait. -->
+          <canvas class="taw-dedale" id="tawDedale" aria-hidden="true"></canvas>
+
+          <div id="tawStick" class="taw-stick"><div id="tawKnob" class="taw-knob"></div></div>
+        </div>
+
+        <div class="g-over" id="tawResult" role="status">
+          <div class="g-over-title">Vol terminé</div>
+          <div class="g-over-score" id="tawScoreFinal"></div>
+          <div class="taw-filet" id="tawFilet"></div>
+          <button class="btn" id="tawAgainBtn" type="button">Rejouer</button>
+          <button class="link taw-over-home" id="tawResultHome" type="button">accueil</button>
+        </div>
+
+        <div class="g-foot">
+          <button class="link" id="tawBackBtn" type="button">accueil</button>
+        </div>
+      </section>
+    </main>
+
+  </body>
+</html>
