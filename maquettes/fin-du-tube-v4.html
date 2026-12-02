@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Fin du tube</title>
+<style>
+  :root {
+    --fond: #0b0e16;
+    --papier: #fbfbf9;
+    --encre: #16160f;
+  }
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: var(--fond);
+    color: var(--papier);
+    font: 13px/1.3 system-ui, -apple-system, sans-serif;
+    overflow: hidden;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+  }
+  canvas { position: fixed; inset: 0; width: 100vw; height: 100svh; display: block; }
+  .barre {
+    position: fixed;
+    top: max(8px, env(safe-area-inset-top));
+    left: max(8px, env(safe-area-inset-left));
+    right: max(8px, env(safe-area-inset-right));
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    pointer-events: none;
+  }
+  .groupe { display: flex; gap: 4px; pointer-events: auto; }
+  .barre .sep { flex: 1; }
+  button {
+    font: inherit;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--papier);
+    background: rgba(251, 251, 249, 0.06);
+    border: 1px solid rgba(251, 251, 249, 0.35);
+    border-radius: 6px;
+    padding: 6px 10px;
+    min-height: 30px;
+  }
+  button[aria-pressed="true"] { background: var(--papier); color: var(--encre); border-color: var(--papier); }
+  .note {
+    position: fixed;
+    left: max(10px, env(safe-area-inset-left));
+    bottom: max(8px, env(safe-area-inset-bottom));
+    font-size: 11px;
+    opacity: 0.55;
+    pointer-events: none;
+    max-width: 70vw;
+  }
+</style>
+</head>
+<body>
+<canvas id="toile"></canvas>
+<div class="barre">
+  <div class="groupe" id="allures">
+    <button data-a="1" aria-pressed="true">×1</button>
+    <button data-a="0.5">×½</button>
+    <button data-a="0.25">×¼</button>
+  </div>
+  <span class="sep"></span>
+  <div class="groupe"><button id="rejouer">Rejouer</button></div>
+</div>
+<div class="note">Le tube se resserre d’une marche et se ferme par un fond plat ; au centre, un logement à la taille de la balle. Elle y entre d’un coup sec, rebondit un rien, et une onde de lumière revient le long du verre.</div>
+<script>
+'use strict';
+/* Maquette v2 : la fin du tube de la grande cassure. Plus de pointe : le tube se resserre d'une
+   marche arrondie, puis se ferme par un fond plat ; au centre du fond, un logement juste a la
+   taille de la balle, ou elle se coince (« Clic »). Les valeurs du tube sont celles du jeu
+   (TUBE, BALLE, CIEL_ESPACE, tuning.ts). */
+
+const TUBE = {
+  vitesse: 4.8, cases: 14, longueur: 0.45, boule: 0.17, profondeur: 1.8,
+  horizon: 0.4, bas: 0.84, proche: 0.25, loin: 17,
+  voile: 0.06 * 1.5, lisere: 0.22, joint: 9, jointForce: 0.45,
+  verre: [222, 230, 242], clair: [205, 214, 224], sombre: [4, 5, 9], lumiere: [240, 244, 250],
+};
+const ENCRE = [22, 22, 15];
+const PAPIER = [251, 251, 249];
+const CLAIR_BALLE = ENCRE.map((v, i) => Math.round(v + (PAPIER[i] - v) * 0.42));
+const MI_BALLE = ENCRE.map((v, i) => Math.round(v + (PAPIER[i] - v) * 0.21));
+const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+const lisse = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
+
+/* Le « Clic » : la vitesse au contact (rayons/s), le ressort du rebond, la secousse (px), l'onde de
+   lumiere, le givre qui saute du logement, le fond qui cede un peu sous la balle. */
+const CLIC = { vHit: 1.6, omega: 38, zeta: 0.22, secousse: 3.5, onde: 1, eclats: 26, cede: 0.05, lueur: 1 };
+
+/* --- le tube : son profil ---------------------------------------------------------------- */
+const B = TUBE.boule;
+const S_BALLE0 = 0;                 /* ou la balle part */
+const S_MARCHE = 8.6;               /* ou le tube commence a se resserrer */
+const LONG_MARCHE = 1.6;            /* la marche, arrondie aux deux bouts, jusqu'au fond */
+const R_GORGE = 0.34;               /* le tube apres la marche : juste de quoi amener la balle au milieu */
+const LONG_GORGE = 0;               /* pas de palier : la balle monte d'un seul geste jusqu'au logement */
+const S_GORGE = S_MARCHE + LONG_MARCHE;
+const S_FOND = S_GORGE + LONG_GORGE;   /* le fond plat */
+const R_LOGE = B * 0.97;            /* le logement, un rien plus etroit que la balle : elle s'y coince */
+/* la balle touche le bord du logement la ou sa coupe vaut R_LOGE : un peu en deca de son centre */
+const S_SIEGE = S_FOND - Math.sqrt(B * B - R_LOGE * R_LOGE);
+
+function profil(s) {
+  if (s <= S_MARCHE) return 1;
+  if (s <= S_GORGE) return 1 + (R_GORGE - 1) * lisse((s - S_MARCHE) / LONG_MARCHE);
+  return R_GORGE;
+}
+
+/* La hauteur de la balle (son centre, en rayons, negatif = en bas) : posee sur le verre, puis
+   le bord du logement, chanfreine, la ramene au milieu sur ses derniers centimetres. */
+function hauteurA(s) {
+  const pose = -Math.max(0, profil(s) - B);
+  const centre = lisse((s - (S_SIEGE - 1.0)) / 1.0);
+  return pose * (1 - centre);
+}
+
+/* --- l'horaire -------------------------------------------------------------------------- */
+let horaire;
+function faireHoraire() {
+  const v0 = TUBE.vitesse;
+  const sFrein = S_MARCHE - 1.4;                        /* le frein commence avant la marche */
+  const t1 = (sFrein - S_BALLE0) / v0;
+  const D = S_SIEGE - sFrein;
+  const a = (v0 * v0 - CLIC.vHit * CLIC.vHit) / (2 * D);
+  const t2 = t1 + (v0 - CLIC.vHit) / a;                 /* le contact */
+  horaire = { v0, t1, a, t2, fin: t2 + 4.2 };
+}
+
+/* La place de la balle le long du tube, sa vitesse, et ce qu'elle enfonce au-dela du siege. */
+function balleA(t) {
+  const h = horaire;
+  if (t < h.t1) return { s: S_BALLE0 + h.v0 * t, v: h.v0, enfonce: 0 };
+  if (t < h.t2) {
+    const u = t - h.t1;
+    return { s: S_BALLE0 + h.v0 * h.t1 + h.v0 * u - 0.5 * h.a * u * u, v: h.v0 - h.a * u, enfonce: 0 };
+  }
+  const u = t - h.t2;
+  const w = CLIC.omega, z = CLIC.zeta;
+  const wd = w * Math.sqrt(1 - z * z);
+  const e = Math.exp(-z * w * u);
+  const x = (CLIC.vHit / wd) * e * Math.sin(wd * u);
+  const dx = CLIC.vHit * e * (Math.cos(wd * u) - (z * w / wd) * Math.sin(wd * u));
+  return { s: S_SIEGE + x, v: dx, enfonce: x };
+}
+
+/* La camera recule un peu derriere la balle quand elle freine : on voit le fond et le logement. */
+function cameraA(t, sb) {
+  const h = horaire;
+  const p = lisse((t - h.t1) / (h.t2 - h.t1));
+  return sb - TUBE.profondeur - 0.4 * p;
+}
+
+/* --- la toile ---------------------------------------------------------------------------- */
+const toile = document.getElementById('toile');
+const ctx = toile.getContext('2d');
+let W = 0, H = 0, dpr = 1;
+function mesurer() {
+  dpr = Math.min(2, window.devicePixelRatio || 1);
+  W = window.innerWidth;
+  H = window.innerHeight;
+  toile.width = Math.round(W * dpr);
+  toile.height = Math.round(H * dpr);
+  faireCiel();
+}
+window.addEventListener('resize', mesurer);
+
+let ciel = null;
+function hasard(graine) {
+  let x = graine >>> 0;
+  return () => ((x = (x * 1664525 + 1013904223) >>> 0) / 4294967296);
+}
+function faireCiel() {
+  ciel = document.createElement('canvas');
+  ciel.width = Math.round((W + 80) * dpr);
+  ciel.height = Math.round((H + 80) * dpr);
+  const c = ciel.getContext('2d');
+  c.scale(dpr, dpr);
+  const w = W + 80, h = H + 80;
+  c.fillStyle = '#0b0e16';
+  c.fillRect(0, 0, w, h);
+  const neb = (x, y, r, col, a) => {
+    const g = c.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, `rgba(${col},${a})`);
+    g.addColorStop(1, `rgba(${col},0)`);
+    c.fillStyle = g;
+    c.fillRect(0, 0, w, h);
+  };
+  neb(w * 0.3, h * 0.55, w * 0.45, '110,125,190', 0.16);
+  neb(w * 0.75, h * 0.3, w * 0.35, '165,115,165', 0.11);
+  const al = hasard(7);
+  for (let i = 0; i < 260; i++) {
+    const x = al() * w, y = al() * h;
+    const r = al() < 0.93 ? 0.4 + al() * 0.5 : 0.9 + al() * 0.8;
+    c.fillStyle = `rgba(${al() < 0.5 ? '245,242,232' : '205,215,245'},${0.3 + al() * 0.6})`;
+    c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
+  }
+}
+
+let eclats = [];
+function faireEclats() {
+  const al = hasard(11);
+  eclats = Array.from({ length: CLIC.eclats }, () => ({
+    a: al() * Math.PI * 2, v: 0.6 + al() * 1.4, taille: 0.6 + al() * 1.4, vie: 0.35 + al() * 0.5,
+  }));
+}
+
+/* --- le dessin --------------------------------------------------------------------------- */
+function camera() {
+  const cy = H * TUBE.horizon;
+  const yb = H * TUBE.bas;
+  return { cx: W / 2, cy, f: ((yb - cy) * TUBE.profondeur) / (1 - B) };
+}
+
+/* La lumiere qui revient le long du verre apres le contact, de 0 a 1 a la place `s`. */
+function ondeEn(s, t) {
+  const u = t - horaire.t2;
+  if (u < 0 || u > 1.4) return 0;
+  const d = (s - (S_FOND - 9 * u)) / 0.55;
+  return CLIC.onde * Math.exp(-d * d) * Math.exp(-u * 1.8);
+}
+
+function polygone(pts) {
+  ctx.beginPath();
+  pts.forEach((p, j) => (j ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])));
+  ctx.closePath();
+}
+
+function dessiner(t) {
+  const cam = camera();
+  const b = balleA(t);
+  const sc = cameraA(t, b.s);
+  const h = horaire;
+  const u = t - h.t2;
+
+  /* la secousse du contact */
+  let sx = 0, sy = 0;
+  if (u > 0 && u < 0.5) {
+    const e = CLIC.secousse * Math.exp(-u / 0.08);
+    sx = e * Math.sin(u * 190) * 0.6;
+    sy = e * Math.sin(u * 230 + 1);
+  }
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const derive = (t * 2.4) % 40;
+  ctx.drawImage(ciel, 0, 0, ciel.width, ciel.height, -40 - derive * 0.5 + sx * 0.3, -40 + sy * 0.3, W + 80, H + 80);
+  ctx.translate(sx, sy);
+
+  const proj = (x, y, z) => [cam.cx + (cam.f * x) / z, cam.cy - (cam.f * y) / z];
+  const N = TUBE.cases;
+  const L = TUBE.longueur;
+  const angle = (j) => -Math.PI / 2 + ((j + 0.5) * 2 * Math.PI) / N;
+
+  /* les bords des anneaux, du pres au loin ; plus serres dans la marche pour qu'elle s'arrondisse */
+  const bords = [];
+  const sMax = Math.min(sc + TUBE.loin, S_FOND);
+  let s = sc + TUBE.proche;
+  while (s < sMax) {
+    bords.push(s);
+    const fin = s > S_MARCHE - 0.5 ? L / 4 : L;
+    s = Math.min((Math.floor(s / fin) + 1) * fin, sMax);
+  }
+  bords.push(sMax);
+  const anneau = (s) => {
+    const r = profil(s);
+    const z = s - sc;
+    const pts = [];
+    for (let j = 0; j < N; j++) {
+      const a = angle(j);
+      pts.push(proj(r * Math.cos(a), r * Math.sin(a), z));
+    }
+    return { s, z, r, pts };
+  };
+  const anneaux = bords.map(anneau);
+  const fonduA = (z) => Math.pow(Math.max(0, 1 - z / TUBE.loin), 1.2);
+
+  /* le fond plat, au bout : il nous fait face, on le voit mieux que la paroi */
+  const zf = S_FOND - sc;
+  if (zf < TUBE.loin) {
+    const fond = anneau(S_FOND);
+    const fondu = fonduA(zf);
+    /* le fond cede un rien sous le choc, et s'allume */
+    const choc = u > 0 ? Math.exp(-u * 3) : 0;
+    const [lx, ly] = proj(0, 0, zf);
+    const rl = (cam.f * R_LOGE) / zf;
+    /* le verre du fond, perce du logement */
+    ctx.fillStyle = rgba(TUBE.verre, (0.2 + 0.35 * choc) * fondu);
+    polygone(fond.pts);
+    ctx.moveTo(lx + rl, ly);
+    ctx.arc(lx, ly, rl, 0, Math.PI * 2, true);
+    ctx.fill('evenodd');
+    ctx.strokeStyle = rgba(TUBE.clair, 0.45 * fondu);
+    ctx.lineWidth = 1;
+    polygone(fond.pts);
+    ctx.stroke();
+    /* le logement : un creux sombre, son bord chanfreine en clair */
+    ctx.fillStyle = rgba(TUBE.sombre, 0.75 * fondu);
+    ctx.beginPath(); ctx.arc(lx, ly, rl, 0, Math.PI * 2); ctx.fill();
+    const g = ctx.createRadialGradient(lx, ly, rl * 0.7, lx, ly, rl * 1.25);
+    g.addColorStop(0, rgba(TUBE.lumiere, 0));
+    g.addColorStop(0.75, rgba(TUBE.lumiere, 0.35 * fondu));
+    g.addColorStop(1, rgba(TUBE.lumiere, 0));
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(lx, ly, rl * 1.25, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = rgba(TUBE.lumiere, 0.7 * fondu);
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(lx, ly, rl, 0, Math.PI * 2); ctx.stroke();
+  }
+
+  /* la paroi, par vitres, du loin vers le pres */
+  for (let i = anneaux.length - 2; i >= 0; i--) {
+    const A = anneaux[i], Bq = anneaux[i + 1];
+    const fondu = fonduA((A.z + Bq.z) / 2);
+    const lum = ondeEn((A.s + Bq.s) / 2, t);
+    /* le verre de la marche se tourne vers nous : il se voit plus */
+    const pente = Math.abs(Bq.r - A.r) / Math.max(1e-4, Bq.s - A.s);
+    const tourne = Math.min(1, pente * 1.4) * 0.22;
+    const rang = Math.floor((A.s + 1e-6) / L);
+    for (let j = 0; j < N; j++) {
+      const k = (j + 1) % N;
+      const alt = (j + rang) % 2 ? 1.15 : 1;
+      ctx.fillStyle = rgba(TUBE.verre, Math.min(0.9, (TUBE.voile * alt + tourne + 0.45 * lum) * fondu));
+      ctx.beginPath();
+      ctx.moveTo(A.pts[j][0], A.pts[j][1]);
+      ctx.lineTo(A.pts[k][0], A.pts[k][1]);
+      ctx.lineTo(Bq.pts[k][0], Bq.pts[k][1]);
+      ctx.lineTo(Bq.pts[j][0], Bq.pts[j][1]);
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+
+  /* les lignes qui suivent le tube */
+  for (let i = 0; i < 6; i++) {
+    const a = -Math.PI / 2 + Math.PI / 6 + (i * Math.PI) / 3;
+    for (let n = anneaux.length - 2; n >= 0; n--) {
+      const A = anneaux[n], Bq = anneaux[n + 1];
+      const zm = (A.z + Bq.z) / 2;
+      const fuite = Math.pow(Math.max(0, 1 - zm / TUBE.loin), 0.9);
+      const pa = proj(A.r * Math.cos(a), A.r * Math.sin(a), A.z);
+      const pb = proj(Bq.r * Math.cos(a), Bq.r * Math.sin(a), Bq.z);
+      ctx.strokeStyle = rgba(TUBE.clair, (0.34 + 0.5 * ondeEn(zm + sc, t)) * fuite * lisse(zm / 1.5));
+      ctx.lineWidth = Math.max(0.3, Math.min(1.6, (1.1 * 1.8) / zm));
+      ctx.beginPath();
+      ctx.moveTo(pa[0], pa[1]);
+      ctx.lineTo(pb[0], pb[1]);
+      ctx.stroke();
+    }
+  }
+
+  /* la balle */
+  const haut = hauteurA(b.s);
+  const zb = b.s - sc;
+  const [bx, by] = proj(0, haut, zb);
+  const r = (cam.f * B) / zb;
+  const tasse = 1 - Math.max(-0.04, Math.min(0.07, b.enfonce * 2.2));
+  dessinerBalle(bx, by, r * tasse, rouleA(t), -haut / (1 - B));
+
+  /* la lueur du sceau : un anneau de lumiere qui s'ouvre du bord de la balle */
+  if (u > 0) {
+    if (u < 0.9) {
+      const k = u / 0.9;
+      const a = Math.exp(-k * 3.2) * 0.8 * CLIC.lueur;
+      const rr = r * (1.02 + 0.55 * (1 - Math.pow(1 - k, 3)));
+      [[0.9, 1.2], [0.35, 3], [0.18, 6], [0.08, 11]].forEach(([f, l]) => {
+        ctx.strokeStyle = rgba(PAPIER, a * f);
+        ctx.lineWidth = l;
+        ctx.beginPath(); ctx.arc(bx, by, rr, 0, Math.PI * 2); ctx.stroke();
+      });
+    }
+    /* puis la balle tient : une respiration lente, une seule */
+    const res = u - 1.1;
+    if (res > 0 && res < 1.4) {
+      ctx.strokeStyle = rgba(PAPIER, Math.sin((res / 1.4) * Math.PI) * 0.22);
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(bx, by, r * 1.04, 0, Math.PI * 2); ctx.stroke();
+    }
+    /* le givre qui saute du bord du logement */
+    for (const e of eclats) {
+      if (u > e.vie) continue;
+      const k = u / e.vie;
+      const d = r * (1.02 + e.v * (1 - Math.pow(1 - k, 2)) * 0.9);
+      ctx.fillStyle = rgba(TUBE.lumiere, 0.9 * (1 - k));
+      ctx.save();
+      ctx.translate(bx + Math.cos(e.a) * d, by + Math.sin(e.a) * d);
+      ctx.rotate(e.a);
+      ctx.fillRect(-e.taille * 1.6, -e.taille * 0.35, e.taille * 3.2, e.taille * 0.7);
+      ctx.restore();
+    }
+  }
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  /* la lumiere du bout, une fois la balle bien tenue */
+  const blanc = lisse((t - (h.t2 + 2.6)) / 0.9);
+  if (blanc > 0) {
+    ctx.fillStyle = rgba(PAPIER, blanc);
+    ctx.fillRect(0, 0, W, H);
+  }
+}
+
+/* L'angle de roulement : la vitesse integree (elle roule sans glisser). */
+function rouleA(t) {
+  const n = 200;
+  let a = 0;
+  const pas = t / n;
+  for (let i = 0; i < n; i++) a += (balleA((i + 0.5) * pas).v * pas) / B;
+  return a;
+}
+
+/* La couture de balle de tennis, sur la sphere unite, avec un biais fixe. */
+const COUTURE = (() => {
+  const a = 0.68, b2 = 0.32, n = 240;
+  const c1 = Math.cos(0.6), s1 = Math.sin(0.6), c2 = Math.cos(0.35), s2 = Math.sin(0.35);
+  const pts = [];
+  for (let i = 0; i <= n; i++) {
+    const q = (i / n) * Math.PI * 2;
+    const x = a * Math.cos(q) + b2 * Math.cos(3 * q);
+    const y = a * Math.sin(q) - b2 * Math.sin(3 * q);
+    const z = 2 * Math.sqrt(a * b2) * Math.sin(2 * q);
+    const x1 = x * c1 + z * s1, z1 = -x * s1 + z * c1;
+    pts.push([x1 * c2 - y * s2, x1 * s2 + y * c2, z1]);
+  }
+  return pts;
+})();
+
+function dessinerBalle(x, y, r, phi, monte) {
+  const c = ctx;
+  const disque = (fond) => { c.fillStyle = fond; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); };
+  if (monte < 0.95) {
+    const g0 = c.createRadialGradient(x, y + r * 0.95, 0, x, y + r * 0.95, r * 1.1);
+    g0.addColorStop(0, rgba(TUBE.lumiere, 0.16 * (1 - monte)));
+    g0.addColorStop(1, rgba(TUBE.lumiere, 0));
+    c.fillStyle = g0;
+    c.beginPath(); c.ellipse(x, y + r * 0.95, r * 1.1, r * 0.35, 0, 0, Math.PI * 2); c.fill();
+  }
+  disque(rgba(ENCRE, 1));
+  let g = c.createRadialGradient(x - 0.38 * r, y - 0.42 * r, 0, x - 0.2 * r, y - 0.2 * r, r * 1.25);
+  g.addColorStop(0, rgba(CLAIR_BALLE, 0.68));
+  g.addColorStop(0.45, rgba(MI_BALLE, 0.4));
+  g.addColorStop(1, rgba(ENCRE, 0));
+  disque(g);
+  const cp = Math.cos(phi), sp = Math.sin(phi);
+  c.lineCap = 'round';
+  c.lineWidth = Math.max(0.6, 0.04 * r);
+  for (let i = 1; i < COUTURE.length; i++) {
+    const p = COUTURE[i - 1], q = COUTURE[i];
+    const py = p[1] * cp - p[2] * sp, pz = p[1] * sp + p[2] * cp;
+    const qy = q[1] * cp - q[2] * sp, qz = q[1] * sp + q[2] * cp;
+    const face = -(pz + qz) / 2;
+    if (face <= 0) continue;
+    c.strokeStyle = rgba(PAPIER, Math.min(1, face * 1.6));
+    c.beginPath();
+    c.moveTo(x + p[0] * r, y - py * r);
+    c.lineTo(x + q[0] * r, y - qy * r);
+    c.stroke();
+  }
+  g = c.createRadialGradient(x - 0.12 * r, y - 0.14 * r, r * 0.45, x, y, r * 1.02);
+  g.addColorStop(0, rgba(TUBE.sombre, 0));
+  g.addColorStop(1, rgba(TUBE.sombre, 0.51));
+  disque(g);
+  const hx = x - 0.4 * r, hy = y - 0.45 * r;
+  g = c.createRadialGradient(hx, hy, 0, hx, hy, 0.42 * r);
+  g.addColorStop(0, rgba(PAPIER, 0.16));
+  g.addColorStop(1, rgba(PAPIER, 0));
+  disque(g);
+  g = c.createRadialGradient(hx, hy, 0, hx, hy, 0.12 * r);
+  g.addColorStop(0, rgba(PAPIER, 0.4));
+  g.addColorStop(1, rgba(PAPIER, 0));
+  disque(g);
+  c.strokeStyle = rgba(PAPIER, 0.8);
+  c.lineWidth = 0.5;
+  c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.stroke();
+}
+
+/* --- la boucle ---------------------------------------------------------------------------- */
+let allure = 1;
+let t = 0;
+let avant = null;
+function image(maintenant) {
+  if (avant !== null) t += Math.min(0.05, (maintenant - avant) / 1000) * allure;
+  avant = maintenant;
+  if (t > horaire.fin) t = horaire.fin;
+  dessiner(t);
+  requestAnimationFrame(image);
+}
+function rejouer() {
+  faireHoraire();
+  faireEclats();
+  t = 0;
+}
+document.querySelectorAll('#allures button').forEach((b) =>
+  b.addEventListener('click', () => {
+    allure = Number(b.dataset.a);
+    document.querySelectorAll('#allures button').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    rejouer();
+  }),
+);
+document.getElementById('rejouer').addEventListener('click', rejouer);
+toile.addEventListener('click', rejouer);
+
+/* pour le banc : `?t=2.3` fige une image */
+const q = new URLSearchParams(location.search);
+mesurer();
+rejouer();
+if (q.has('t')) {
+  t = Number(q.get('t'));
+  allure = 0;
+}
+requestAnimationFrame(image);
+</script>
+</body>
+</html>
