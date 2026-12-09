@@ -64,8 +64,8 @@
         visibility: hidden;
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-CY-2tTro.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BmOJrCS_.css">
+    <script type="module" crossorigin src="./assets/index-BZZLsDyG.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D6zKqhao.css">
   </head>
   <body>
     <noscript>
@@ -200,9 +200,6 @@
         <div class="g-bande">
           <div class="a-remain" id="aRemain" style="display: none"></div>
           <div class="foot">
-            <div class="score">
-              Score <b id="score">0</b>
-            </div>
             <span class="g-lives" id="aLives"></span>
           </div>
           <div class="o-timebar"><i id="timebar"></i></div>
@@ -226,9 +223,8 @@
             <div class="g-clavier" id="aClavier" role="group" aria-label="Clavier"></div>
           </div>
           <div class="g-over" id="aOver">
-            <div class="g-over-title">Partie terminée</div>
-            <div class="g-over-score" id="aOverScore">Score 0</div>
-            <div class="g-over-sub" id="aOverSub">Série max 0</div>
+            <div class="g-over-title"></div>
+            <div class="g-over-score" id="aOverScore"></div>
             <button class="btn" id="aOverAgain">Rejouer</button>
           </div>
         </div>
@@ -253,19 +249,16 @@
               <div id="mrecall" class="hidden">
                 <button class="m-start" id="mvalidBtn">Valider</button>
               </div>
-              <button class="m-start" id="mstartBtn">Commencer</button>
+              <button class="m-start" id="mstartBtn">Masquer</button>
             </div>
           </div>
           <div class="g-over" id="mresult">
-            <div class="g-over-title">Partie terminée</div>
+            <div class="g-over-title"></div>
             <div class="g-over-score" id="mgain"></div>
             <button class="btn" id="mnextBtn">Rejouer</button>
           </div>
         </div>
-        <div class="g-foot">
-          <span id="mTotalWrap" style="display: none">total <span id="mtotal">0</span> · </span
-          ><button class="link" id="mbackBtn">accueil</button>
-        </div>
+        <div class="g-foot"><button class="link" id="mbackBtn">accueil</button></div>
       </section>
 
       <!-- MÉRIDIEN -->
@@ -275,8 +268,7 @@
         </div>
         <div class="g-bande">
           <div class="g-hud">
-            <span id="cHudTotalWrap">total <b id="cHudTotal">0</b></span
-            ><span class="a-remain" id="cRemain" style="display: none; margin: 0"></span
+            <span class="a-remain" id="cRemain" style="display: none; margin: 0"></span
             ><span class="g-lives" id="cLives"></span>
           </div>
           <div class="g-timebar" id="ctime"><i id="ctimeFill"></i></div>
@@ -298,29 +290,14 @@
               <div class="c-sug" id="csug"></div>
             </div>
             <div class="g-clavier" id="cClavier" role="group" aria-label="Clavier"></div>
-            <div class="c-stages" id="cstages"></div>
-            <div class="c-hint" id="chint"></div>
-            <div class="c-clues" id="cclues"></div>
-            <div class="c-choices" id="cchoices"></div>
-            <div class="c-more"><button class="link" id="cmoreBtn">indice →</button></div>
-            <div class="result" id="cresult">
-              <div class="verdict" id="cverdict"></div>
-              <div class="name" id="canswerName"></div>
-              <div class="pts" id="cgain"></div>
-              <button class="c-next" id="cnextBtn">Suivant</button>
-            </div>
           </div>
           <div class="g-over" id="cOver">
-            <div class="g-over-title">Partie terminée</div>
-            <div class="g-over-score" id="cOverScore">Total 0 points</div>
-            <div class="g-over-sub" id="cOverSub"></div>
+            <div class="g-over-title"></div>
+            <div class="g-over-score" id="cOverScore"></div>
             <button class="btn" id="cOverAgain">Rejouer</button>
           </div>
         </div>
-        <div class="g-foot">
-          <span id="cTotalWrap" style="display: none">total <span id="ctotal">0</span> · </span
-          ><button class="link" id="cbackBtn">accueil</button>
-        </div>
+        <div class="g-foot"><button class="link" id="cbackBtn">accueil</button></div>
       </section>
 
       <!-- ARCANE -->
@@ -330,15 +307,12 @@
         </div>
         <div class="g-bande">
           <div class="g-hud">
-            <span id="kHudTotalWrap">total <b id="kHudTotal">0</b></span
-            ><span class="a-remain" id="kRemain" style="display: none; margin: 0"></span
-            ><span class="g-lives" id="kLives"></span>
+            <span class="a-remain" id="kRemain" style="display: none; margin: 0"></span>
           </div>
           <div class="g-timebar" id="ktime"><i id="ktimeFill"></i></div>
         </div>
         <div class="g-cadre">
           <div class="g-plateau" id="kPlayArea" style="display: none">
-            <div class="k-banner" id="kbanner"></div>
             <div class="k-legend">
               <span><i class="k-lp ex"></i> Bien placé</span>
               <span><i class="k-lp co"></i> Mal placé</span>
@@ -353,25 +327,15 @@
                   <button class="k-btn solid" id="kokBtn" disabled>Valider</button>
                 </div>
               </div>
-              <div class="result" id="kresult">
-                <div class="verdict" id="kverdict"></div>
-                <div class="k-codeReveal" id="kcodeReveal"></div>
-                <div class="pts" id="kgain"></div>
-                <button class="k-next" id="knextBtn">Suivant</button>
-              </div>
             </div>
           </div>
           <div class="g-over" id="kOver">
-            <div class="g-over-title">Partie terminée</div>
-            <div class="g-over-score" id="kOverScore">Total 0 points</div>
-            <div class="g-over-sub" id="kOverSub"></div>
+            <div class="g-over-title"></div>
+            <div class="g-over-score" id="kOverScore"></div>
             <button class="btn" id="kOverAgain">Rejouer</button>
           </div>
         </div>
-        <div class="g-foot">
-          <span id="kTotalWrap" style="display: none">total <span id="ktotal">0</span> · </span
-          ><button class="link" id="kbackBtn">accueil</button>
-        </div>
+        <div class="g-foot"><button class="link" id="kbackBtn">accueil</button></div>
       </section>
 
       <!-- ABAQUE -->
@@ -389,7 +353,6 @@
         <div class="g-cadre">
           <div class="g-plateau" id="co_play" style="display: none">
             <div class="co-zone" id="co_zone">
-              <div class="co-bar"><div class="co-bar-fill" id="co_barFill"></div></div>
               <div class="co-stage" id="co_stage">
                 <div class="co-frame" id="co_frame"></div>
                 <div class="co-ask" id="co_ask"></div>
@@ -401,9 +364,8 @@
             </div>
           </div>
           <div class="g-over" id="co_result">
-            <div class="g-over-title">Partie terminée</div>
-            <div class="g-over-score" id="co_finalScore">Score 0</div>
-            <div class="g-over-sub" id="co_finalLevel"></div>
+            <div class="g-over-title"></div>
+            <div class="g-over-score" id="co_finalScore"></div>
             <button class="btn" id="co_againBtn">Rejouer</button>
           </div>
         </div>
@@ -417,8 +379,7 @@
         </div>
         <div class="g-bande">
           <div class="g-hud" id="pHud" style="display: none">
-            <span id="pHudRoundsWrap">manches <b id="pHudRounds">0</b></span
-            ><span class="a-remain" id="pRemain" style="display: none; margin: 0"></span
+            <span class="a-remain" id="pRemain" style="display: none; margin: 0"></span
             ><span class="g-lives" id="pLives"></span>
           </div>
           <div class="g-timebar"></div>
@@ -433,11 +394,10 @@
           </div>
           <div class="p-result" id="presult">
             <div class="p-rows" id="prows"></div>
-            <button class="btn" id="pnextBtn">Suivant</button>
           </div>
           <div class="g-over" id="pOver">
-            <div class="g-over-title">Partie terminée</div>
-            <div class="g-over-score" id="pOverScore">0 instants saisis</div>
+            <div class="g-over-title"></div>
+            <div class="g-over-score" id="pOverScore"></div>
             <button class="btn" id="pOverAgain">Rejouer</button>
           </div>
         </div>
@@ -468,9 +428,8 @@
             <div class="pa-props" id="pa_props"></div>
           </div>
           <div class="g-over" id="pa_result">
-            <div class="g-over-title">Partie terminée</div>
-            <div class="g-over-score" id="pa_finalScore">Score 0</div>
-            <div class="g-over-sub" id="pa_finalLevel"></div>
+            <div class="g-over-title"></div>
+            <div class="g-over-score" id="pa_finalScore"></div>
             <button class="btn" id="pa_againBtn">Rejouer</button>
           </div>
         </div>
