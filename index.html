@@ -23,9 +23,12 @@
     <meta name="color-scheme" content="light" />
 
     <!-- L'archive itch.io est servie depuis un sous-chemin arbitraire : toutes
-         les references restent relatives. -->
-    <link rel="icon" href="./assets/favicon-oeeUVcoq.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="./assets/favicon-oeeUVcoq.svg" />
+         les references restent relatives. Les icones sont dans `public/`, copiees
+         telles quelles : le manifeste les nomme sans que Vite les renomme. L'iPhone
+         ignore le SVG (il prenait une capture de la page) : son icone est un PNG,
+         tire du SVG par `outils/icone/icone.py`. -->
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icone-180.png" />
 
     <!-- Plein ecran : un site ne peut pas retirer la barre d'adresse de Safari
          sur iPhone. Ajoute a l'ecran d'accueil, le jeu s'ouvre sans elle ; le
