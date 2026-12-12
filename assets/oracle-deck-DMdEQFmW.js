@@ -583,7 +583,7 @@ const e=`[
    "#3A4A5A",
    "#7A8AA0"
   ],
-  "tier": 5
+  "tier": 3
  },
  {
   "title": "Indiana Jones",
@@ -788,7 +788,7 @@ const e=`[
    "#C2772A",
    "#E0D0B0"
   ],
-  "tier": 2
+  "tier": 1
  },
  {
   "title": "Amélie",
@@ -812,7 +812,7 @@ const e=`[
    "#C0392B",
    "#D9B36A"
   ],
-  "tier": 2
+  "tier": 1
  },
  {
   "title": "Joker",
@@ -1205,7 +1205,7 @@ const e=`[
    "#2A4A6A",
    "#C8C8D0"
   ],
-  "tier": 4
+  "tier": 2
  },
  {
   "title": "The Crown",
@@ -1892,7 +1892,7 @@ const e=`[
    "#2A3A3A",
    "#3A5A5A"
   ],
-  "tier": 2
+  "tier": 1
  },
  {
   "title": "Le Pianiste",
@@ -1961,7 +1961,7 @@ const e=`[
    "#2A3A5A",
    "#C87A9A"
   ],
-  "tier": 3
+  "tier": 4
  },
  {
   "title": "Kill Bill",
@@ -2029,7 +2029,7 @@ const e=`[
    "#2A2A20",
    "#7A6A3A"
   ],
-  "tier": 3
+  "tier": 4
  },
  {
   "title": "Gran Torino",
@@ -2422,7 +2422,7 @@ const e=`[
    "#6A6A6A",
    "#E6E6E6"
   ],
-  "tier": 4
+  "tier": 2
  },
  {
   "title": "The Artist",
@@ -2445,7 +2445,7 @@ const e=`[
    "#8A8A8A",
    "#EDEDE6"
   ],
-  "tier": 4
+  "tier": 3
  },
  {
   "title": "Anatomie d'une chute",
@@ -2469,7 +2469,7 @@ const e=`[
    "#8AA0B0",
    "#2A3038"
   ],
-  "tier": 4
+  "tier": 3
  },
  {
   "title": "Portrait de la jeune fille en feu",
@@ -2537,7 +2537,7 @@ const e=`[
    "#5A5A42",
    "#8A9A6A"
   ],
-  "tier": 4
+  "tier": 5
  },
  {
   "title": "Akira",
@@ -2603,7 +2603,7 @@ const e=`[
    "#7A2A3A",
    "#C8B8A8"
   ],
-  "tier": 4
+  "tier": 5
  },
  {
   "title": "Twin Peaks",
@@ -2627,7 +2627,7 @@ const e=`[
    "#1A3A2A",
    "#0E0E12"
   ],
-  "tier": 4
+  "tier": 5
  },
  {
   "title": "Le Dîner de cons",
@@ -2651,7 +2651,7 @@ const e=`[
    "#C8922A",
    "#E6E0D0"
   ],
-  "tier": 5
+  "tier": 1
  },
  {
   "title": "La Cité de la peur",
@@ -2674,7 +2674,7 @@ const e=`[
    "#1A2A5A",
    "#E6D0A0"
   ],
-  "tier": 5
+  "tier": 2
  },
  {
   "title": "OSS 117",
@@ -2699,7 +2699,7 @@ const e=`[
    "#2A5A7A",
    "#E6DFC8"
   ],
-  "tier": 5
+  "tier": 2
  },
  {
   "title": "Les Bronzés font du ski",
@@ -2723,7 +2723,7 @@ const e=`[
    "#2F6BE0",
    "#C0392B"
   ],
-  "tier": 5
+  "tier": 2
  },
  {
   "title": "Le Grand Bleu",
@@ -2747,7 +2747,7 @@ const e=`[
    "#0A3A6A",
    "#3A8AC8"
   ],
-  "tier": 5
+  "tier": 2
  },
  {
   "title": "Le Salaire de la peur",
@@ -2771,7 +2771,7 @@ const e=`[
    "#5A5242",
    "#C8B88A"
   ],
-  "tier": 5
+  "tier": 4
  },
  {
   "title": "Le Roi et l'Oiseau",
@@ -2795,7 +2795,7 @@ const e=`[
    "#E6D0A0",
    "#2A2A3A"
   ],
-  "tier": 5
+  "tier": 4
  },
  {
   "title": "Underground",
@@ -2841,7 +2841,7 @@ const e=`[
    "#7A6A3A",
    "#C8B88A"
   ],
-  "tier": 5
+  "tier": 2
  },
  {
   "title": "Le Bureau des légendes",
@@ -2864,7 +2864,7 @@ const e=`[
    "#3A4A5A",
    "#C8C8D0"
   ],
-  "tier": 5
+  "tier": 3
  },
  {
   "title": "Les Tontons flingueurs",
@@ -2887,7 +2887,7 @@ const e=`[
    "#5A5A5A",
    "#DADAD2"
   ],
-  "tier": 5
+  "tier": 2
  },
  {
   "title": "La Grande Vadrouille",
@@ -2910,7 +2910,7 @@ const e=`[
    "#C8922A",
    "#E6E0D0"
   ],
-  "tier": 5
+  "tier": 1
  },
  {
   "title": "Mission Cléopâtre",
@@ -2935,7 +2935,7 @@ const e=`[
    "#2A6A8A",
    "#E0922A"
   ],
-  "tier": 5
+  "tier": 1
  },
  {
   "title": "Les Visiteurs",
@@ -2958,7 +2958,7 @@ const e=`[
    "#7A5A2A",
    "#C8C8D0"
   ],
-  "tier": 5
+  "tier": 1
  },
  {
   "title": "Dix pour cent",
@@ -2982,7 +2982,7 @@ const e=`[
    "#C0392B",
    "#E6E0D0"
   ],
-  "tier": 5
+  "tier": 3
  },
  {
   "title": "Le Conte de la princesse Kaguya",
@@ -3078,7 +3078,7 @@ const e=`[
    "#7A7A72",
    "#EDEDE6"
   ],
-  "tier": 5
+  "tier": 4
  },
  {
   "title": "Le Locataire",
@@ -3149,7 +3149,7 @@ const e=`[
    "#2A6A8A",
    "#E0483A"
   ],
-  "tier": 4
+  "tier": 5
  },
  {
   "title": "Persona",
@@ -3171,7 +3171,7 @@ const e=`[
    "#8A8A8A",
    "#EDEDE6"
   ],
-  "tier": 4
+  "tier": 5
  },
  {
   "title": "Barry Lyndon",
@@ -3193,7 +3193,7 @@ const e=`[
    "#7A6A3A",
    "#C8B88A"
   ],
-  "tier": 4
+  "tier": 5
  },
  {
   "title": "Ran",
@@ -3215,7 +3215,7 @@ const e=`[
    "#E2C24A",
    "#14141C"
   ],
-  "tier": 4
+  "tier": 5
  },
  {
   "title": "Morse",
@@ -3240,7 +3240,7 @@ const e=`[
    "#8AA0B0",
    "#C0392B"
   ],
-  "tier": 4
+  "tier": 5
  },
  {
   "title": "Good Bye, Lenin!",
@@ -3288,7 +3288,7 @@ const e=`[
    "#7A5A2A",
    "#C8A24A"
   ],
-  "tier": 4
+  "tier": 5
  },
  {
   "title": "Downton Abbey",
@@ -3334,7 +3334,7 @@ const e=`[
    "#3A4A5A",
    "#C8B8A0"
   ],
-  "tier": 4
+  "tier": 5
  },
  {
   "title": "Le Bon, la Brute et le Truand",
@@ -3622,7 +3622,7 @@ const e=`[
    "#1A6A7A",
    "#C2924A"
   ],
-  "tier": 4
+  "tier": 5
  },
  {
   "title": "True Detective",
@@ -3668,7 +3668,7 @@ const e=`[
    "#7A1A14",
    "#2A5A3A"
   ],
-  "tier": 5
+  "tier": 2
  },
  {
   "title": "Delicatessen",
@@ -3690,7 +3690,7 @@ const e=`[
    "#8A6A3A",
    "#C0392B"
   ],
-  "tier": 5
+  "tier": 4
  },
  {
   "title": "Les Sept Samouraïs",
@@ -3766,7 +3766,7 @@ const e=`[
    "#5A5A5A",
    "#C8C8C8"
   ],
-  "tier": 5
+  "tier": 3
  },
  {
   "title": "Metropolis",
@@ -3884,7 +3884,7 @@ const e=`[
    "#3A5A5A",
    "#C8D0CC"
   ],
-  "tier": 5
+  "tier": 4
  },
  {
   "title": "Engrenages",
@@ -3907,7 +3907,7 @@ const e=`[
    "#3A3A44",
    "#7A1A14"
   ],
-  "tier": 5
+  "tier": 4
  },
  {
   "title": "Aladdin",
@@ -5712,7 +5712,7 @@ const e=`[
    "#3A9480",
    "#D0D0D0"
   ],
-  "tier": 4
+  "tier": 5
  },
  {
   "title": "Memories of Murder",
@@ -5735,7 +5735,7 @@ const e=`[
    "#3A4A2E",
    "#1A1A1A"
   ],
-  "tier": 4
+  "tier": 5
  },
  {
   "title": "Mad Men",
@@ -5758,7 +5758,7 @@ const e=`[
    "#141414",
    "#9A141C"
   ],
-  "tier": 4
+  "tier": 5
  },
  {
   "title": "Six Feet Under",
@@ -5781,7 +5781,7 @@ const e=`[
    "#3A5A3A",
    "#141414"
   ],
-  "tier": 4
+  "tier": 5
  },
  {
   "title": "Succession",
@@ -5803,7 +5803,7 @@ const e=`[
    "#B89848",
    "#D0D0D0"
   ],
-  "tier": 4
+  "tier": 5
  },
  {
   "title": "Dark",
@@ -5847,7 +5847,7 @@ const e=`[
    "#D0A848",
    "#9A141C"
   ],
-  "tier": 4
+  "tier": 5
  },
  {
   "title": "Les Aventures de Rabbi Jacob",
@@ -5871,7 +5871,7 @@ const e=`[
    "#3A8A48",
    "#D0B830"
   ],
-  "tier": 5
+  "tier": 1
  },
  {
   "title": "Le Gendarme de Saint-Tropez",
@@ -5896,7 +5896,7 @@ const e=`[
    "#D0B830",
    "#D8D8D8"
   ],
-  "tier": 5
+  "tier": 1
  },
  {
   "title": "La Chèvre",
@@ -5919,7 +5919,7 @@ const e=`[
    "#3A6A3A",
    "#D8D0C0"
   ],
-  "tier": 5
+  "tier": 2
  },
  {
   "title": "Les Trois Frères",
@@ -5943,7 +5943,7 @@ const e=`[
    "#D0B830",
    "#9A141C"
   ],
-  "tier": 5
+  "tier": 2
  },
  {
   "title": "Les Choristes",
@@ -5967,7 +5967,7 @@ const e=`[
    "#B8A480",
    "#1A1A1A"
   ],
-  "tier": 5
+  "tier": 2
  },
  {
   "title": "La Boum",
@@ -5990,7 +5990,7 @@ const e=`[
    "#2E5890",
    "#D8D8D8"
   ],
-  "tier": 5
+  "tier": 2
  },
  {
   "title": "Jean de Florette",
@@ -6012,7 +6012,7 @@ const e=`[
    "#688A4E",
    "#6E4A2E"
   ],
-  "tier": 5
+  "tier": 3
  },
  {
   "title": "À bout de souffle",
@@ -6035,7 +6035,7 @@ const e=`[
    "#D0C8B8",
    "#808080"
   ],
-  "tier": 5
+  "tier": 3
  },
  {
   "title": "Les Parapluies de Cherbourg",
@@ -6059,7 +6059,7 @@ const e=`[
    "#2E78B0",
    "#D0B830"
   ],
-  "tier": 5
+  "tier": 3
  },
  {
   "title": "Le Samouraï",
@@ -6082,7 +6082,7 @@ const e=`[
    "#1A1E2A",
    "#B8BCC4"
   ],
-  "tier": 5
+  "tier": 4
  },
  {
   "title": "Mon oncle",
@@ -6105,7 +6105,7 @@ const e=`[
    "#688A98",
    "#9A141C"
   ],
-  "tier": 5
+  "tier": 3
  },
  {
   "title": "Les Triplettes de Belleville",
@@ -6129,7 +6129,7 @@ const e=`[
    "#B89848",
    "#2A2A1A"
   ],
-  "tier": 5
+  "tier": 3
  },
  {
   "title": "Kirikou et la Sorcière",
@@ -6152,7 +6152,7 @@ const e=`[
    "#3A6A3A",
    "#D0B830"
   ],
-  "tier": 5
+  "tier": 2
  },
  {
   "title": "Rashōmon",
@@ -6244,7 +6244,7 @@ const e=`[
    "#141414",
    "#D0A848"
   ],
-  "tier": 5
+  "tier": 2
  },
  {
   "title": "Caméra Café",
@@ -6266,7 +6266,7 @@ const e=`[
    "#D8D0C0",
    "#3A2A1A"
   ],
-  "tier": 5
+  "tier": 2
  },
  {
   "title": "Il était une fois… la Vie",
@@ -6291,7 +6291,7 @@ const e=`[
    "#2E78B0",
    "#D8D8D8"
   ],
-  "tier": 5
+  "tier": 2
  },
  {
   "title": "Un village français",
@@ -6314,7 +6314,7 @@ const e=`[
    "#A89468",
    "#1A1A1A"
   ],
-  "tier": 5
+  "tier": 4
  },
  {
   "title": "Pac-Man",
@@ -6471,7 +6471,7 @@ const e=`[
    "#D8DEE9",
    "#5E81AC"
   ],
-  "tier": 4
+  "tier": 5
  },
  {
   "title": "StarCraft",
@@ -6493,7 +6493,7 @@ const e=`[
    "#F2711C",
    "#6A1B9A"
   ],
-  "tier": 4
+  "tier": 5
  },
  {
   "title": "Machinarium",
@@ -7068,7 +7068,7 @@ const e=`[
    "#2E3B2B",
    "#C9B79C"
   ],
-  "tier": 3
+  "tier": 4
  },
  {
   "title": "Half-Life",
@@ -7112,7 +7112,7 @@ const e=`[
    "#2B7BB9",
    "#F2A900"
   ],
-  "tier": 3
+  "tier": 4
  },
  {
   "title": "Bomberman",
@@ -7245,7 +7245,7 @@ const e=`[
    "#FFFFFF",
    "#E8222B"
   ],
-  "tier": 4
+  "tier": 5
  },
  {
   "title": "Cuphead",
@@ -7289,7 +7289,7 @@ const e=`[
    "#C9792B",
    "#6B8F8A"
   ],
-  "tier": 4
+  "tier": 5
  },
  {
   "title": "Les Lapins crétins",
@@ -7805,7 +7805,7 @@ const e=`[
    "#F4F4F2",
    "#F28C28"
   ],
-  "tier": 3
+  "tier": 2
  },
  {
   "title": "Lelouch Lamperouge",
@@ -7829,7 +7829,7 @@ const e=`[
    "#1A1A1A",
    "#D9A520"
   ],
-  "tier": 4
+  "tier": 5
  }
 ]`,r=`{
  "Interstellar": "<svg viewBox=\\"0 0 52 52\\"><circle cx=\\"26\\" cy=\\"26\\" r=\\"9\\" fill=\\"currentColor\\"/><ellipse class=\\"spin\\" cx=\\"26\\" cy=\\"26\\" rx=\\"18\\" ry=\\"6\\" fill=\\"none\\" stroke=\\"currentColor\\" stroke-width=\\"2.2\\"/></svg>",
