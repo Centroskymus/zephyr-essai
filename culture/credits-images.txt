@@ -1,0 +1,73 @@
+Crédits des images de Pansophie
+
+Les monuments sont des photographies, seulement recadrées. Les constellations
+sont tracées depuis des données d'étoiles. Les portraits viennent d'œuvres du
+domaine public, seulement recadrées.
+
+Photographies sous licence Creative Commons Attribution (CC BY)
+-------------------------------------------------------------
+- petra : photo de Ywpark2003 (Prof. Yong Woo Park), https://commons.wikimedia.org/wiki/File:Al-Khazneh_Treasury_Rock-cut_Facade_at_Petra_Jordan.jpg
+  Licence CC BY 4.0 : https://creativecommons.org/licenses/by/4.0/ ; recadrée.
+- djenne : photo de a hundred visions and revisions, https://www.flickr.com/photos/86675982@N00/2988964373
+  Licence CC BY 2.0 : https://creativecommons.org/licenses/by/2.0/ ; recadrée.
+- shwedagon : photo de col.hou, https://www.flickr.com/photos/57705427@N00/3948035726
+  Licence CC BY 2.0 : https://creativecommons.org/licenses/by/2.0/ ; recadrée.
+
+Photographies Unsplash (licence Unsplash : https://unsplash.com/license)
+-----------------------------------------------------------------------
+Le crédit n'est pas exigé ; il est donné par courtoisie.
+
+- eiffel : Filip Andrejevic, https://unsplash.com/photos/FJYS6vuf39k
+- liberte : Massimiliano Morosinotto, https://unsplash.com/photos/ybxl9rHjJVQ
+- colisee : Alex Lion, https://unsplash.com/photos/ornVIj6VPBc
+- gizeh : Abdelrhman Allam, https://unsplash.com/photos/QWVRtZuRFhg
+- tajmahal : Jovyn Chamb, https://unsplash.com/photos/iWMfiInivp4
+- pise : Ahmet AZAKLI, https://unsplash.com/photos/0ubkosGtT-c
+- bigben : Diogo Nunes, https://unsplash.com/photos/2c08m7lce68
+- arc : Howard Walsh, https://unsplash.com/photos/Zc7nVhO35-w
+- sagrada : URI MERON, https://unsplash.com/photos/53QeRlOgSuc
+- msm : Bas van Breukelen, https://unsplash.com/photos/EaEEml67Ws8
+- muraille : Tom Podmore, https://unsplash.com/photos/bj68ulfvmNQ
+- parthenon : Nathaniel Spence, https://unsplash.com/photos/i-A7aE3nBDM
+- machupicchu : Eddie Kiszka, https://unsplash.com/photos/rFESpq5MMTg
+- notredame : Harrison Mitchell, https://unsplash.com/photos/zJ_Ab_8FqyY
+- goldengate : Maarten van den Heuvel, https://unsplash.com/photos/gZXx8lKAb7Y
+- towerbridge : Dave Xu, https://unsplash.com/photos/1SRyAjKt29g
+- stonehenge : Robert Anderson, https://unsplash.com/photos/Rt6GY40Ll64
+- basile : Olga Nayda, https://unsplash.com/photos/6uFHvoXHNK4
+- alhambra : Petr Slováček, https://unsplash.com/photos/X47gHyND-cA
+- angkor : Armand Mckenzie, https://unsplash.com/photos/jMW9bO1j9D0
+- pantheon : Nelson Rodz, https://unsplash.com/photos/gmzBR1iREcs
+- neuschwanstein : Mathias Konrath, https://unsplash.com/photos/Y7BG6yO9Q9o
+- pontdugard : Slim MARS, https://unsplash.com/photos/1ddD3qSNlR4
+- chichen : Mario La Pergola, https://unsplash.com/photos/huMh6cfhl_o
+- moais : Hal Cooks, https://unsplash.com/photos/xIy3hzuLG5U
+- saintesophie : Nabil Adham, https://unsplash.com/photos/X5vb5uqv7EQ
+- chambord : Fleur Stolk, https://unsplash.com/photos/D-W8GlooKEU
+- citeinterdite : Ran Ma, https://unsplash.com/photos/jQItDhVbNSw
+- brandebourg : Arlind Photography, https://unsplash.com/photos/ot2mgzwyqLg
+- aboussimbel : Thuva Shan, https://unsplash.com/photos/G6Eo2oMFCow
+- carcassonne : Alain Bonnardeaux, https://unsplash.com/photos/S5upBrrNEHs
+- borobudur : ling hua, https://unsplash.com/photos/XpaboNNaEYU
+- persepolis : Reza Modiri, https://unsplash.com/photos/L45JVcMegCg
+- potala : William WU, https://unsplash.com/photos/uPYvmY1ELjw
+- templeduciel : apricot-tart, https://unsplash.com/photos/ThT1nUoejjc
+- himeji : Ju Guan, https://unsplash.com/photos/5QaOrnCEhnw
+- pontcharles : Maksim Shutov, https://unsplash.com/photos/ghGyYXOzqGI
+
+Données d'étoiles et tracés des constellations : d3-celestial
+--------------------------------------------------------------
+https://github.com/ofrohn/d3-celestial (étoiles du catalogue Hipparcos)
+
+Copyright (c) 2015, Olaf Frohn
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
