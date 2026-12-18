@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zéphyr — les billes autour des pièces</title>
+<style>
+  :root {
+    --ink: #16160f;
+    --bg: #fbfbf9;
+    --gris: #6b6b66;
+    --violet: #8a3fe0;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); }
+  body { padding: 14px max(14px, env(safe-area-inset-left)) 40px; }
+  h1 { font-size: 19px; margin: 0 0 4px; font-weight: 600; }
+  .intro { color: var(--gris); font-size: 14px; margin: 0 0 14px; line-height: 1.4; }
+  .bande { position: relative; border-radius: 10px; overflow: hidden; margin-bottom: 8px; }
+  .bande canvas { display: block; width: 100%; height: 120px; }
+  .commandes { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+  button {
+    font: 600 13px var(--sans); letter-spacing: 0.04em; text-transform: uppercase;
+    padding: 9px 14px; border-radius: 8px; border: 1.5px solid var(--ink);
+    background: transparent; color: var(--ink);
+  }
+  button.on { background: var(--ink); color: var(--bg); }
+  .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); gap: 14px; }
+  @media (max-width: 480px) { .grille { grid-template-columns: 1fr; } .vues { flex-wrap: wrap; } }
+  .carte { border: 1px solid #ddddd6; border-radius: 12px; padding: 12px; }
+  .carte.actuel { border-style: dashed; }
+  .carte h2 { font-size: 16px; margin: 0 0 3px; font-weight: 600; }
+  .carte h2 span { color: #c98e00; font-family: ui-monospace, Menlo, monospace; margin-right: 6px; }
+  .carte p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.4; color: var(--gris); }
+  .vues { display: flex; gap: 8px; align-items: stretch; }
+  .vues canvas { display: block; border-radius: 8px; }
+  .legende { display: flex; gap: 8px; font-size: 11px; color: var(--gris); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .legende span:nth-child(1) { width: 260px; }
+  .legende span:nth-child(2), .legende span:nth-child(3) { width: 56px; text-align: center; }
+</style>
+</head>
+<body>
+<h1>Les billes autour des pièces</h1>
+<p class="intro">Les petits points d’avant, qui tournaient en spirale vers la pièce, et trois façons de les dessiner en relief. En haut, l’étincelle et le trèfle défilent à la vraie taille : choisis la version avec les boutons. Dessous, chaque version en grand, puis à la vraie taille de jour et de nuit.</p>
+
+<div class="bande"><canvas id="bande"></canvas></div>
+<div class="commandes">
+  <button id="bJour" class="on">Jour</button>
+  <button id="bNuit">Nuit</button>
+  <button id="bPause">Pause</button>
+</div>
+<div class="commandes" id="choix">
+</div>
+
+<div class="grille" id="grille"></div>
+
+<script>
+'use strict';
+/* Couleurs du jeu : l'or de la loterie, le violet de la braise, le fil d'encre des pieces. */
+const OR = '#E3A300';
+const OR_CLAIR = '#F6CB45';
+const OR_PALE = '#FCE9A8';
+const OR_FONCE = '#A87300';
+const OR_MOYEN = '#C78B00';
+const VIOLET = '#8A3FE0';
+const V_CLAIR = '#B98CF2';
+const V_FONCE = '#5E1FB0';
+const ENCRE = '#1C1D22';
+const BORD = 0.45;
+/* la loterie : 13 px de rayon, grandi de 25 % ; la braise : 11 px */
+const S = 13 * 1.25;
+const RB = 11 * 1.25;
+const TOUR = 0.03 * 60;
+
+function poly(c, pts) {
+  c.beginPath();
+  pts.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])));
+  c.closePath();
+}
+const pol = (a, r) => [Math.cos(a) * r, Math.sin(a) * r];
+/* l'encre d'abord, sous toutes les pieces, puis les couleurs : un seul contour pour l'ensemble */
+function encreSous(c, chemins) {
+  c.lineJoin = 'round'; c.lineWidth = BORD * 2; c.strokeStyle = ENCRE; c.fillStyle = ENCRE;
+  for (const ch of chemins) { ch(); c.fill(); c.stroke(); }
+}
+function cercle(c, x, y, r) { c.beginPath(); c.arc(x, y, r, 0, 7); }
+function anneauChemin(c, r1, r2) {
+  c.beginPath(); c.arc(0, 0, r2, 0, Math.PI * 2); c.closePath();
+  c.moveTo(r1, 0); c.arc(0, 0, r1, Math.PI * 2, 0, true); c.closePath();
+}
+
+/* ---- l'etincelle choisie, pour juger l'accord ---- */
+function etincelle(c, t) {
+  c.rotate(t * TOUR * 0.6);
+  const sc = 1 + 0.07 * Math.sin(t * 3.2);
+  c.scale(sc, sc);
+  const tip = [], ctl = [];
+  for (let i = 0; i < 4; i++) {
+    const a = (i * Math.PI) / 2 - Math.PI / 2;
+    tip.push(pol(a, RB * 1.12));
+    ctl.push(pol(a + Math.PI / 4, RB * 0.1));
+  }
+  const chemin = () => {
+    c.beginPath(); c.moveTo(tip[0][0], tip[0][1]);
+    for (let i = 0; i < 4; i++) { const n = tip[(i + 1) % 4]; c.quadraticCurveTo(ctl[i][0], ctl[i][1], n[0], n[1]); }
+    c.closePath();
+  };
+  chemin(); c.lineJoin = 'round'; c.lineWidth = BORD * 2; c.strokeStyle = ENCRE; c.stroke();
+  c.fillStyle = V_FONCE; c.fill();
+  for (let i = 0; i < 4; i++) {
+    const p = tip[i], q = ctl[i], n = tip[(i + 1) % 4];
+    const c1 = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+    const m = [(p[0] + 2 * q[0] + n[0]) / 4, (p[1] + 2 * q[1] + n[1]) / 4];
+    c.beginPath(); c.moveTo(0, 0); c.lineTo(p[0], p[1]); c.quadraticCurveTo(c1[0], c1[1], m[0], m[1]); c.closePath();
+    c.fillStyle = i % 2 ? VIOLET : V_CLAIR; c.fill();
+  }
+}
+
+/* ---- 4. trefle a quatre feuilles : chaque feuille en deux tons ---- */
+function feuille(c, a, r) {
+  /* un coeur dont la pointe est au centre : une moitie gauche, une moitie droite */
+  const moitie = (sg) => () => {
+    c.save(); c.rotate(a);
+    c.beginPath();
+    c.moveTo(0, -r * 0.08);
+    c.bezierCurveTo(sg * r * 0.12, -r * 0.2, sg * r * 0.46, -r * 0.34, sg * r * 0.42, -r * 0.6);
+    c.bezierCurveTo(sg * r * 0.38, -r * 0.82, sg * r * 0.08, -r * 0.84, 0, -r * 0.64);
+    c.closePath();
+    c.restore();
+  };
+  return [moitie(-1), moitie(1)];
+}
+function trefle(c, t) {
+  c.rotate(Math.sin(t * 1.1) * 0.35 + t * 0.25);
+  const b = 1 + 0.05 * Math.sin(t * 1.6);
+  c.scale(b, b);
+  const r = S * 0.82;
+  c.rotate(Math.PI / 4);
+  const tige = () => {
+    c.beginPath(); c.moveTo(0, 0);
+    c.quadraticCurveTo(r * 0.25, r * 0.45, r * 0.12, r * 0.8);
+    c.lineWidth = 2.2; c.lineCap = 'round';
+  };
+  /* la tige, sous les feuilles */
+  tige(); c.lineWidth = 2.2 + BORD * 2; c.strokeStyle = ENCRE; c.stroke();
+  tige(); c.strokeStyle = OR_FONCE; c.stroke();
+  const angles = [0, Math.PI / 2, Math.PI, (3 * Math.PI) / 2];
+  const toutes = angles.map((a) => feuille(c, a, r));
+  encreSous(c, toutes.flat());
+  for (const f of toutes) {
+    f[0](); c.fillStyle = OR_CLAIR; c.fill();
+    f[1](); c.fillStyle = OR_FONCE; c.fill();
+  }
+  cercle(c, 0, 0, r * 0.08); c.fillStyle = OR_PALE; c.fill();
+}
+
+
+/* ---- les billes ---- */
+const PIECE = {
+  etincelle: { f: etincelle, s: 11, base: VIOLET, clair: V_CLAIR, fonce: V_FONCE, bob: 0.11 * 60 },
+  trefle: { f: trefle, s: 13, base: OR, clair: OR_PALE, fonce: OR_FONCE, bob: 0.09 * 60 },
+};
+
+/* une bille : plate (comme avant) ou en relief, eclairee en haut a gauche */
+function bille(c, x, y, r, p, relief, z) {
+  if (r <= 0.05) return;
+  c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2);
+  c.lineWidth = relief ? 0.7 : 0.6; c.strokeStyle = ENCRE; c.stroke();
+  if (!relief) { c.fillStyle = p.base; c.fill(); return; }
+  const g = c.createRadialGradient(x - r * 0.4, y - r * 0.45, r * 0.05, x, y, r);
+  /* derriere, elle passe dans l'ombre de la piece */
+  const loin = Math.max(0, -z);
+  g.addColorStop(0, loin > 0.4 ? p.base : p.clair);
+  g.addColorStop(0.45, p.base);
+  g.addColorStop(1, p.fonce);
+  c.fillStyle = g; c.fill();
+}
+
+/* Avant : cinq motes plates qui partent du large et fondent vers le coeur, en spirale. */
+function avant(p, bob) {
+  const out = [];
+  const N = 5, rIn = p.s * 0.75, rOut = p.s * 2.1;
+  for (let i = 0; i < N; i++) {
+    const q = (bob * 0.1 + i / N) % 1;
+    const rad = rIn + (rOut - rIn) * (1 - q);
+    const ang = bob * 0.35 + q * 1.4 + (i * Math.PI * 2) / N;
+    out.push({ x: Math.cos(ang) * rad, y: Math.sin(ang) * rad, r: 2.1 * (0.55 + 0.45 * (1 - q)), a: Math.sin(q * Math.PI) * 0.85, z: 1, relief: false });
+  }
+  return out;
+}
+
+/* un point d'une orbite penchee : `inc` aplatit, `pente` incline ; z > 0 devant */
+function surOrbite(ang, rad, inc, pente) {
+  const x0 = Math.cos(ang) * rad, y0 = Math.sin(ang) * rad * inc, z = Math.sin(ang);
+  const cp = Math.cos(pente), sp = Math.sin(pente);
+  return { x: x0 * cp - y0 * sp, y: x0 * sp + y0 * cp, z };
+}
+
+/* 1. La meme spirale rentrante, mais sur un plan penche : elle passe devant et derriere la piece. */
+function spirale(p, bob) {
+  const out = [];
+  const N = 5, rIn = p.s * 0.6, rOut = p.s * 2.2;
+  for (let i = 0; i < N; i++) {
+    const q = (bob * 0.1 + i / N) % 1;
+    const rad = rIn + (rOut - rIn) * (1 - q);
+    const ang = bob * 0.35 + q * 2.2 + (i * Math.PI * 2) / N;
+    const o = surOrbite(ang, rad, 0.42, -0.35);
+    out.push({ x: o.x, y: o.y, z: o.z, r: 2.2 * (0.6 + 0.4 * (1 - q)) * (1 + 0.3 * o.z), a: Math.min(1, Math.sin(q * Math.PI) * 1.6), relief: true });
+  }
+  return out;
+}
+
+/* 2. Planete : trois billes sur une orbite penchee, a distance fixe. */
+function planete(p, bob) {
+  const out = [];
+  const N = 3, rad = p.s * 1.7;
+  for (let i = 0; i < N; i++) {
+    const ang = bob * 0.32 + (i * Math.PI * 2) / N;
+    const o = surOrbite(ang, rad, 0.36, -0.3);
+    out.push({ x: o.x, y: o.y, z: o.z, r: 2.1 * (1 + 0.32 * o.z), a: 1, relief: true });
+  }
+  return out;
+}
+
+/* 3. Atome : deux orbites croisees, deux billes sur chacune. */
+function atome(p, bob) {
+  const out = [];
+  const rad = p.s * 1.65;
+  for (const [pente, sens, dec] of [[0.55, 1, 0], [-0.55, -1, Math.PI / 2]]) {
+    for (let i = 0; i < 2; i++) {
+      const ang = sens * bob * 0.36 + dec + i * Math.PI;
+      const o = surOrbite(ang, rad, 0.34, pente);
+      out.push({ x: o.x, y: o.y, z: sens * o.z, r: 1.9 * (1 + 0.3 * sens * o.z), a: 1, relief: true });
+    }
+  }
+  return out;
+}
+
+const VERSIONS = [
+  { nom: 'Avant', f: avant, actuel: true,
+    txt: 'Les cinq petits points d\u2019avant : plats, ils partent de loin et tournent en spirale jusqu\u2019à la pièce, comme aspirés.' },
+  { nom: '1. Spirale en relief', f: spirale,
+    txt: 'La même spirale qui aspire, mais sur un plan penché : les billes passent devant la pièce, plus grosses, puis derrière, plus petites et cachées. Chaque bille est éclairée comme une perle.' },
+  { nom: '2. Planète', f: planete,
+    txt: 'Trois billes qui tournent à distance fixe sur une orbite penchée, comme des lunes. Devant, elles grossissent ; derrière, la pièce les cache.' },
+  { nom: '3. Atome', f: atome,
+    txt: 'Deux orbites qui se croisent, deux billes sur chacune, dans les deux sens. Plus vivant, un peu plus chargé.' },
+];
+
+/* la piece et ses billes : celles de derriere d'abord, la piece, puis celles de devant */
+function pieceEtBilles(c, cle, v, t) {
+  const p = PIECE[cle];
+  const bob = t * p.bob;
+  const billes = v.f(p, bob).sort((a, b) => a.z - b.z);
+  const peindre = (m) => { c.globalAlpha = m.a; bille(c, m.x, m.y, m.r, p, m.relief, m.z); c.globalAlpha = 1; };
+  for (const m of billes) if (m.z < 0) peindre(m);
+  c.save(); p.f(c, t); c.restore();
+  for (const m of billes) if (m.z >= 0) peindre(m);
+}
+
+function fond(c, w, h, nuit) {
+  const g = c.createLinearGradient(0, 0, 0, h);
+  if (nuit) { g.addColorStop(0, '#20232f'); g.addColorStop(1, '#343848'); }
+  else { g.addColorStop(0, '#e9eef0'); g.addColorStop(1, '#f7f6f1'); }
+  c.fillStyle = g;
+  c.fillRect(0, 0, w, h);
+}
+
+const DPR = Math.min(3, window.devicePixelRatio || 1);
+function toile(w, h) {
+  const cv = document.createElement('canvas');
+  cv.width = Math.round(w * DPR); cv.height = Math.round(h * DPR);
+  cv.style.width = w + 'px'; cv.style.height = h + 'px';
+  return cv;
+}
+const vues = [];
+const grille = document.getElementById('grille');
+for (const v of VERSIONS) {
+  const carte = document.createElement('div');
+  carte.className = 'carte' + (v.actuel ? ' actuel' : '');
+  const h2 = document.createElement('h2'); h2.textContent = v.nom;
+  const para = document.createElement('p'); para.textContent = v.txt;
+  const rang = document.createElement('div'); rang.className = 'vues';
+  const grand = toile(260, 150), jour = toile(56, 150), nuit = toile(56, 150);
+  rang.append(grand, jour, nuit);
+  const leg = document.createElement('div'); leg.className = 'legende';
+  for (const s of ['En grand', 'Jour', 'Nuit']) { const e = document.createElement('span'); e.textContent = s; leg.append(e); }
+  carte.append(h2, para, rang, leg);
+  grille.append(carte);
+  vues.push({ v, grand, jour, nuit });
+}
+
+function poserGrand(cv, v, t) {
+  const c = cv.getContext('2d');
+  c.setTransform(DPR, 0, 0, DPR, 0, 0);
+  fond(c, 260, 150, false);
+  c.save(); c.translate(68, 75); c.scale(2.3, 2.3); pieceEtBilles(c, 'etincelle', v, t); c.restore();
+  c.save(); c.translate(192, 75); c.scale(2.3, 2.3); pieceEtBilles(c, 'trefle', v, t + 0.5); c.restore();
+}
+function poserPaire(cv, nuit, v, t) {
+  const c = cv.getContext('2d');
+  c.setTransform(DPR, 0, 0, DPR, 0, 0);
+  fond(c, 56, 150, nuit);
+  c.save(); c.translate(28, 42); pieceEtBilles(c, 'etincelle', v, t); c.restore();
+  c.save(); c.translate(28, 108); pieceEtBilles(c, 'trefle', v, t + 0.5); c.restore();
+}
+
+/* la bande : la version choisie, les deux pieces en alternance */
+const bande = document.getElementById('bande');
+let bandeNuit = false, enPause = false, choisie = 1;
+const choix = document.getElementById('choix');
+VERSIONS.forEach((v, i) => {
+  const b = document.createElement('button');
+  b.textContent = v.nom.replace(/^\d\. /, '');
+  b.onclick = () => { choisie = i; [...choix.children].forEach((e, k) => e.classList.toggle('on', k === i)); };
+  if (i === choisie) b.classList.add('on');
+  choix.append(b);
+});
+const ALLURE = 140;
+function dessinerBande(t) {
+  const w = bande.clientWidth, h = bande.clientHeight;
+  if (bande.width !== Math.round(w * DPR)) { bande.width = Math.round(w * DPR); bande.height = Math.round(h * DPR); }
+  const c = bande.getContext('2d');
+  c.setTransform(DPR, 0, 0, DPR, 0, 0);
+  fond(c, w, h, bandeNuit);
+  c.beginPath(); c.moveTo(0, h);
+  for (let x = 0; x <= w; x += 8) {
+    const u = x + t * ALLURE * 0.25;
+    c.lineTo(x, h * 0.72 + Math.sin(u * 0.012) * 10 + Math.sin(u * 0.031) * 5);
+  }
+  c.lineTo(w, h); c.closePath();
+  c.fillStyle = bandeNuit ? '#2b2e3c' : '#e1e4e0'; c.fill();
+  const pas = 170, tour = 2 * pas;
+  const dec = (t * ALLURE) % tour;
+  const v = VERSIONS[choisie];
+  for (let rep = -1; rep <= Math.ceil(w / tour) + 1; rep++) {
+    for (let i = 0; i < 2; i++) {
+      const x = i * pas + rep * tour - dec + 60;
+      if (x < -60 || x > w + 60) continue;
+      const y = h * 0.42 + Math.sin(t * 1.3 + i + rep) * 6;
+      c.save(); c.translate(x, y); pieceEtBilles(c, i ? 'trefle' : 'etincelle', v, t + i * 0.7); c.restore();
+    }
+  }
+}
+
+let t0 = performance.now(), tFige = 0;
+function image(now) {
+  const t = enPause ? tFige : Math.max(0, (now - t0) / 1000);
+  if (!enPause) tFige = t;
+  dessinerBande(t);
+  for (const x of vues) {
+    poserGrand(x.grand, x.v, t);
+    poserPaire(x.jour, false, x.v, t);
+    poserPaire(x.nuit, true, x.v, t);
+  }
+  requestAnimationFrame(image);
+}
+requestAnimationFrame(image);
+
+const bJour = document.getElementById('bJour'), bNuit = document.getElementById('bNuit'), bPause = document.getElementById('bPause');
+bJour.onclick = () => { bandeNuit = false; bJour.classList.add('on'); bNuit.classList.remove('on'); };
+bNuit.onclick = () => { bandeNuit = true; bNuit.classList.add('on'); bJour.classList.remove('on'); };
+bPause.onclick = () => {
+  enPause = !enPause;
+  if (!enPause) t0 = performance.now() - tFige * 1000;
+  bPause.classList.toggle('on', enPause);
+  bPause.textContent = enPause ? 'Reprendre' : 'Pause';
+};
+</script>
+</body>
+</html>
