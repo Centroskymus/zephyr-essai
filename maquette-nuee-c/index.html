@@ -65,13 +65,17 @@ mesurer();
 
 /* ---- reglages ---- */
 const R = {
-  cellule: 2.5,        // maille de l'effritement (px)
-  onde: 17,            // vitesse de l'onde qui defait le decor (px par pas)
-  souffle: 3.2,        // elan du grain qui se detache, au plus pres de la loterie
+  cellule: 1.8,        // maille de l'effritement (px) : deux fois plus de grains qu'a 2,5
+  onde: 24,            // vitesse de l'onde qui defait le decor (px par pas)
+  souffle: 5.6,        // elan du grain qui se detache, au plus pres de la loterie
+  eclate: 3.4,         // elan propre de l'eclatement de chaque obstacle
+  elan: 45,            // pas pendant lesquels le grain garde son elan avant que l'air le reprenne
+  rebond: 0.62,        // ce qu'un grain garde de sa vitesse en rebondissant sur le cadre
+  frotte: 0.9,         // et le long du bord
   brise: 0.55,         // l'air qui file vers l'arriere
   turb: { force: 0.55, echelle: 46, cadence: 0.018 },
   tourbillon: { force: 190, ecart: 34, coeur: 16, duree: 80 },
-  cocon: { grains: 260, rayon: 17, enroule: 75 },
+  cocon: { grains: 420, rayon: 17, enroule: 75 },
   trame: 2.6,          // maille des lettres
   vol: 46,             // pas d'un grain jusqu'a sa lettre
 };
@@ -418,6 +422,15 @@ function avancer() {
   for (const g of grains) avancerGrain(g);
 }
 
+/* un grain libre rebondit sur les quatre bords du cadre, en y perdant un peu de son elan */
+const BORD = { g: CADRE.x + 2, d: CADRE.x + CADRE.w - 2, h: CADRE.y + 2, b: CADRE.y + CADRE.h - 2 };
+function rebondir(g) {
+  if (g.x < BORD.g) { g.x = 2 * BORD.g - g.x; g.vx = Math.abs(g.vx) * R.rebond; g.vy *= R.frotte; }
+  else if (g.x > BORD.d) { g.x = 2 * BORD.d - g.x; g.vx = -Math.abs(g.vx) * R.rebond; g.vy *= R.frotte; }
+  if (g.y < BORD.h) { g.y = 2 * BORD.h - g.y; g.vy = Math.abs(g.vy) * R.rebond; g.vx *= R.frotte; }
+  else if (g.y > BORD.b) { g.y = 2 * BORD.b - g.y; g.vy = -Math.abs(g.vy) * R.rebond; g.vx *= R.frotte; }
+}
+
 function avancerGrain(g) {
   if (g.lie) {
     /* encore dans l'obstacle : il le suit */
@@ -427,9 +440,12 @@ function avancerGrain(g) {
     if (pas >= g.part) {
       g.lie = false;
       const dx = g.x - origine.x, dy = g.y - origine.y, d = Math.hypot(dx, dy) || 1;
-      const f = R.souffle * (0.35 + 0.65 * Math.exp(-d / 260)) * rnd(0.5, 1.2);
-      g.vx = -1.2 + (dx / d) * f + rnd(-0.4, 0.4);
-      g.vy = (dy / d) * f + rnd(-0.4, 0.4);
+      const f = R.souffle * (0.3 + 0.7 * Math.exp(-d / 260)) * rnd(0.5, 1.2);
+      /* l'obstacle eclate depuis son propre centre, en plus du souffle de la loterie */
+      const ex = g.x - o.x + rnd(-1, 1), ey = g.y - o.y + rnd(-1, 1), e = Math.hypot(ex, ey) || 1;
+      const fe = R.eclate * rnd(0.4, 1.3);
+      g.vx = -1.2 + (dx / d) * f + (ex / e) * fe + rnd(-0.6, 0.6);
+      g.vy = (dy / d) * f + (ey / e) * fe + rnd(-0.6, 0.6);
       g.ne = pas;
     }
     return;
@@ -441,8 +457,11 @@ function avancerGrain(g) {
     /* le fin monte, le gros retombe */
     const fin = (2.1 - g.taille) / 1.0;
     A.y += -0.35 * fin + 0.25 * (1 - fin);
-    g.vx += (A.x - g.vx) / g.trainee;
-    g.vy += (A.y - g.vy) / g.trainee;
+    /* juste eclate, il garde son elan : l'air ne le reprend que peu a peu */
+    const garde = g.ne === undefined ? 0 : 1 - clamp((pas - g.ne) / R.elan, 0, 1);
+    const tr = g.trainee * (1 + 6 * garde * garde);
+    g.vx += (A.x - g.vx) / tr;
+    g.vy += (A.y - g.vy) / tr;
     /* la nuee : chaque grain vole vers sa place dans le fuseau, de plus en plus decide ; l'air ne
        fait plus que le bercer */
     if (g.role !== 'reste') {
@@ -461,6 +480,7 @@ function avancerGrain(g) {
       g.vy += Math.cos(pas * g.touche.bat * 1.3 + g.touche.p) * 0.04;
     }
     g.x += g.vx; g.y += g.vy;
+    rebondir(g);
     if (g.role === 'reste' && pas > g.efface) g.alpha -= 0.012;
     return;
   }
@@ -470,6 +490,7 @@ function avancerGrain(g) {
       air(g.x, g.y, pas, A);
       g.vx += (A.x - g.vx) / g.trainee; g.vy += (A.y - g.vy) / g.trainee;
       g.x += g.vx; g.y += g.vy;
+      rebondir(g);
       g.dx0 = g.x - oiseau.x; g.dy0 = g.y - oiseau.y; g.r0 = Math.hypot(g.dx0, g.dy0);
       return;
     }
