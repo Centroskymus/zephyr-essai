@@ -366,7 +366,7 @@ function dessinerBande(t) {
 
 let t0 = performance.now(), tFige = 0;
 function image(now) {
-  const t = enPause ? tFige : (now - t0) / 1000;
+  const t = enPause ? tFige : Math.max(0, (now - t0) / 1000);
   if (!enPause) tFige = t;
   dessinerBande(t);
   for (const v of vues) {
