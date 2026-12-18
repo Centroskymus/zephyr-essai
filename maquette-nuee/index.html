@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maquette — la nuée d'encre (piste A)</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #9da2ac; overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+  #scene { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); touch-action: manipulation; }
+  #barre { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 6px); transform: translateX(-50%);
+    display: flex; gap: 6px; z-index: 2; }
+  #barre button { font: 600 11px/1 inherit; font-family: inherit; letter-spacing: .06em; text-indent: .06em;
+    text-transform: uppercase; padding: 8px 11px; border-radius: 999px; border: 1px solid rgba(22,22,15,.5);
+    background: rgba(251,251,249,.72); color: #16160F; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  #barre button.actif { background: #16160F; color: #FBFBF9; }
+  #portrait { display: none; position: fixed; inset: 0; z-index: 3; background: #FBFBF9; color: #16160F;
+    align-items: center; justify-content: center; text-align: center; font-size: 17px; padding: 24px; }
+  @media (orientation: portrait) and (max-width: 700px) { #portrait { display: flex; } }
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+<div id="barre">
+  <button id="bRejouer">Rejouer</button>
+  <button id="bRalenti">Ralenti</button>
+  <button id="bNuit">Nuit</button>
+  <button id="bSaison">Automne</button>
+</div>
+<div id="portrait">Tourne le téléphone pour voir la maquette.</div>
+<script>
+'use strict';
+/* Maquette de la piste A : le decor s'effrite en grains d'encre, qui volent comme la poussiere de la
+   defaite, se rassemblent en nuee, font le cocon et ecrivent le nom. Page a part : rien du jeu. */
+
+const W = 844, H = 390;
+const CADRE = { x: 4, y: 44, w: 836, h: 342, r: 8 };
+const INK = '#16160F', PAPER = '#FBFBF9', OR = '#E3A300';
+const NOMS = ['ORACLE', 'MÉRIDIEN', 'RÉMINISCENCE', 'ARCANE', 'ABAQUE', 'CLEPSYDRE', 'PANSOPHIE'];
+
+const SAISONS = {
+  automne: { nom: 'Automne', ciel: ['#c4c8cf', '#a6abb5'], collines: ['#b3b7bf', '#9ca1ab', '#8b909b'], meteo: 'pluie' },
+  hiver:   { nom: 'Hiver',   ciel: ['#dfe5ec', '#c3ccd8'], collines: ['#cdd5df', '#b8c2cf', '#a6b1c0'], meteo: 'neige' },
+  printemps: { nom: 'Printemps', ciel: ['#e4ead9', '#cbd6bf'], collines: ['#c4d0b1', '#aebf9a', '#9aae88'], meteo: 'petales' },
+  ete:     { nom: 'Été',     ciel: ['#efe4cc', '#d8cdb0'], collines: ['#d9c9a2', '#c6b48a', '#b39f76'], meteo: 'pollen' },
+};
+const ORDRE_SAISONS = ['automne', 'hiver', 'printemps', 'ete'];
+
+/* ---- toile ---- */
+const cv = document.getElementById('scene');
+const ctx = cv.getContext('2d');
+let echelle = 1, dpr = 1;
+function mesurer() {
+  dpr = Math.min(window.devicePixelRatio || 1, 3);
+  echelle = Math.min(innerWidth / W, innerHeight / H);
+  cv.style.width = W * echelle + 'px';
+  cv.style.height = H * echelle + 'px';
+  cv.width = Math.round(W * echelle * dpr);
+  cv.height = Math.round(H * echelle * dpr);
+}
+addEventListener('resize', mesurer);
+mesurer();
+
+/* ---- reglages ---- */
+const R = {
+  cellule: 2.5,        // maille de l'effritement (px)
+  onde: 17,            // vitesse de l'onde qui defait le decor (px par pas)
+  souffle: 3.2,        // elan du grain qui se detache, au plus pres de la loterie
+  brise: 0.55,         // l'air qui file vers l'arriere
+  turb: { force: 0.55, echelle: 46, cadence: 0.018 },
+  tourbillon: { force: 190, ecart: 34, coeur: 16, duree: 80 },
+  cocon: { grains: 260, rayon: 17, enroule: 75 },
+  trame: 2.6,          // maille des lettres
+  vol: 46,             // pas d'un grain jusqu'a sa lettre
+};
+
+/* ---- horaire (pas a 60 par seconde) ---- */
+const T = {
+  prise: 46, eclat: 64,
+  nuee: 64 + 28, cocon: 64 + 40, mot: 64 + 92,
+  tache: 64 + 216, net: 64 + 232, ouvre: 64 + 272, tirage: 64 + 292, fin: 64 + 350,
+};
+
+/* ---- outils ---- */
+const rnd = (a, b) => a + Math.random() * (b - a);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lisse = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+const douce = (t) => { t = clamp(t, 0, 1); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+const sortie = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+function melange(a, b, t) {
+  const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
+  const c = (s) => Math.round(((pa >> s) & 255) * (1 - t) + ((pb >> s) & 255) * t);
+  return `rgb(${c(16)},${c(8)},${c(0)})`;
+}
+
+/* ---- etat ---- */
+let saison = 'automne', nuit = false, ralenti = false;
+let pas = 0, nom = 'MÉRIDIEN', iNom = 1;
+let oiseau, relique, obstacles, grains, points, origine, nomBoite, decor, meteo;
+
+function encre() { return nuit ? '#cfcdc4' : INK; }
+
+/* ---- le decor du vol ---- */
+function poserDecor() {
+  /* chaque obstacle : des rectangles (cx, cy, l, h, angle), a l'encre, qui glissent vers la gauche */
+  obstacles = [
+    { x: 330, y: 120, l: 18, h: 18, a: 0.35 },
+    { x: 410, y: 262, l: 22, h: 22, a: Math.PI / 4 },
+    { x: 520, y: 92,  l: 16, h: 16, a: 0.1 },
+    { x: 600, y: 44 + 62, l: 14, h: 124, a: 0 },   // couloir, haut
+    { x: 600, y: 386 - 58, l: 14, h: 116, a: 0 },  // couloir, bas
+    { x: 720, y: 200, l: 74, h: 12, a: -0.08 },
+    { x: 790, y: 300, l: 18, h: 18, a: 0.6 },
+    { x: 840, y: 110, l: 20, h: 20, a: Math.PI / 4 },
+  ];
+  decor = 0;
+}
+
+function grainsDObstacle(o) {
+  const c = R.cellule, out = [];
+  const ca = Math.cos(o.a), sa = Math.sin(o.a);
+  for (let u = -o.l / 2 + c / 2; u < o.l / 2; u += c) {
+    for (let v = -o.h / 2 + c / 2; v < o.h / 2; v += c) {
+      out.push({ ox: o, u, v, ca, sa });
+    }
+  }
+  return out;
+}
+
+/* ---- le nom : ses points, leves sur un canevas hors ecran ---- */
+const NOM_Y = 206, NOM_TAILLE = 38, NOM_ESPACE = 3;
+function policeNom() { return `600 ${NOM_TAILLE}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`; }
+function largeurNom(c, txt) {
+  let l = 0;
+  for (const ch of txt) l += c.measureText(ch).width + NOM_ESPACE;
+  return l - NOM_ESPACE;
+}
+function ecrireNom(c, txt, x0, y) {
+  let x = x0;
+  for (const ch of txt) { c.fillText(ch, x, y); x += c.measureText(ch).width + NOM_ESPACE; }
+}
+function leverNom(txt) {
+  const o = document.createElement('canvas');
+  o.width = W; o.height = H;
+  const c = o.getContext('2d', { willReadFrequently: true });
+  c.font = policeNom(); c.textBaseline = 'middle'; c.fillStyle = '#000';
+  const l = largeurNom(c, txt);
+  const x0 = W / 2 - l / 2;
+  ecrireNom(c, txt, x0, NOM_Y);
+  nomBoite = { x0, l };
+  const d = c.getImageData(0, 0, W, H).data;
+  const pts = [], g = R.trame;
+  for (let y = NOM_Y - 34; y < NOM_Y + 34; y += g) {
+    for (let x = x0 - 4; x < x0 + l + 4; x += g) {
+      const i = ((Math.round(y) * W) + Math.round(x)) * 4 + 3;
+      if (d[i] > 140) pts.push({ x, y });
+    }
+  }
+  return pts;
+}
+
+/* ---- l'air : brise, deux tourbillons nes a la loterie, turbulence ---- */
+function air(x, y, t, out) {
+  const ag = t - T.eclat;
+  let ax = 0, ay = 0;
+  if (ag > 0) {
+    ax -= R.brise * lisse(ag / 70);
+    /* la turbulence : rotationnel d'un potentiel, sans source ni puits */
+    const s = R.turb.echelle, k = R.turb.cadence * t;
+    const f = R.turb.force * lisse(ag / 40);
+    const a1 = x / s + k, b1 = y / s - 0.7 * k;
+    const a2 = (x + y) / (s * 0.62) + 1.3 * k;
+    // psi = sin(a1) cos(b1) + 0.5 sin(a2)
+    const dpx = Math.cos(a1) * Math.cos(b1) / s + 0.5 * Math.cos(a2) / (s * 0.62);
+    const dpy = -Math.sin(a1) * Math.sin(b1) / s + 0.5 * Math.cos(a2) / (s * 0.62);
+    ax += f * s * dpy;
+    ay += -f * s * dpx;
+    /* les deux tourbillons du souffle, de sens contraires, qui s'eloignent vers l'arriere */
+    const tb = R.tourbillon;
+    if (ag < tb.duree) {
+      const vie = 1 - ag / tb.duree;
+      const cx = origine.x - ag * 0.9;
+      const coeur = tb.coeur + ag * 0.25;
+      for (const sens of [-1, 1]) {
+        const cy = origine.y + sens * tb.ecart;
+        const dx = x - cx, dy = y - cy;
+        const r2 = dx * dx + dy * dy + coeur * coeur;
+        const g = (sens * tb.force * vie) / (2 * Math.PI * r2);
+        ax += -dy * g; ay += dx * g;
+      }
+    }
+  }
+  out.x = ax; out.y = ay;
+}
+
+/* ---- la nuee : un meneur qui serpente, une forme qui ondule ---- */
+function meneur(t) {
+  const u = (t - T.nuee) / 60;
+  return {
+    x: 470 + 120 * Math.sin(u * 0.9) - 40 * u,
+    y: 210 + 55 * Math.sin(u * 1.7 + 0.6),
+    a: 0.35 * Math.sin(u * 1.2),
+  };
+}
+function cibleNuee(g, t) {
+  const m = meneur(t);
+  const ph = t * 0.06;
+  let ox = g.fx * (150 + 40 * Math.sin(ph * 0.7));
+  let oy = g.fy * (16 + 12 * Math.sin(ph * 1.3 + g.fx * 2.5));
+  oy += 20 * Math.sin(g.fx * 3.1 - ph * 1.4);   // la vague qui court dans la nuee
+  ox += 10 * Math.sin(g.fy * 4 + ph);
+  const ca = Math.cos(m.a), sa = Math.sin(m.a);
+  return { x: m.x + ox * ca - oy * sa, y: m.y + ox * sa + oy * ca };
+}
+
+/* ---- l'oiseau ---- */
+function traceOiseau(c) {
+  c.beginPath();
+  c.moveTo(-3, -10);
+  c.ellipse(-3, 0, 14, 10, 0, -Math.PI / 2, Math.PI / 2);
+  c.quadraticCurveTo(-2, 3, -9, 2);
+  c.quadraticCurveTo(-13, 0, -9, -2);
+  c.quadraticCurveTo(-2, -3, -3, -10);
+  c.closePath();
+}
+function dessinerOiseau(x, y, rot, content, alpha) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.translate(x, y); ctx.rotate(rot);
+  ctx.fillStyle = encre(); traceOiseau(ctx); ctx.fill();
+  for (const cote of [-1, 1]) {
+    const ex = 2, ey = cote * 5;
+    if (content) {
+      ctx.strokeStyle = PAPER; ctx.lineWidth = 1.3; ctx.lineCap = 'round';
+      /* les yeux plisses, en accent circonflexe a l'endroit une fois suspendu */
+      ctx.beginPath(); ctx.moveTo(ex + 1.5, ey - 2.6); ctx.lineTo(ex - 1.2, ey); ctx.lineTo(ex + 1.5, ey + 2.6); ctx.stroke();
+    } else {
+      ctx.fillStyle = PAPER; ctx.beginPath(); ctx.arc(ex, ey, 3.5, 0, 7); ctx.fill();
+      ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(ex + 0.8, ey, 1.5, 0, 7); ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
+/* ---- la loterie : le trefle d'or ---- */
+function dessinerTrefle(x, y, s, rot, tranche, alpha) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.translate(x, y); ctx.rotate(rot); ctx.scale(tranche, 1);
+  ctx.fillStyle = nuit ? melange(OR, '#000000', 0.15) : OR;
+  for (let i = 0; i < 4; i++) {
+    ctx.save(); ctx.rotate(i * Math.PI / 2);
+    ctx.beginPath(); ctx.arc(0, -s * 0.48, s * 0.42, 0, 7); ctx.fill();
+    ctx.restore();
+  }
+  ctx.beginPath(); ctx.arc(0, 0, s * 0.3, 0, 7); ctx.fill();
+  ctx.restore();
+}
+
+/* ---- mise en route ---- */
+function demarrer() {
+  pas = 0;
+  nom = NOMS[iNom % NOMS.length];
+  poserDecor();
+  oiseau = { x: 150, y: 205, rot: 0 };
+  relique = { x: 150 + 2.3 * T.prise, y: 205, vue: 1 };
+  origine = { x: 150, y: 205 };
+  grains = [];
+  points = leverNom(nom);
+  meteo = Array.from({ length: 70 }, () => ({ x: rnd(0, W), y: rnd(0, H), v: rnd(0.6, 1.4), p: rnd(0, 7) }));
+}
+
+/* ---- le decor s'effrite : chaque obstacle en grains, l'onde partie de la loterie ---- */
+function effriter() {
+  for (const o of obstacles) {
+    for (const c of grainsDObstacle(o)) {
+      const x = o.x + c.u * c.ca - c.v * c.sa;
+      const y = o.y + c.u * c.sa + c.v * c.ca;
+      const d = Math.hypot(x - origine.x, y - origine.y);
+      const taille = rnd(1.2, 2.3);
+      grains.push({
+        x, y, vx: -2.3, vy: 0,
+        part: T.eclat + d / R.onde + rnd(0, 4),   // le pas ou il se detache
+        lie: true, cell: c,
+        taille, trainee: 5 + 25 * ((taille - 1.1) / 1.0) ** 2,
+        role: 'libre', alpha: 1, fx: rnd(-1, 1), fy: rnd(-1, 1),
+      });
+    }
+  }
+  /* la forme de la nuee : un fuseau, plus dense au milieu */
+  for (const g of grains) {
+    const r = Math.sqrt(Math.random()), a = rnd(0, Math.PI * 2);
+    g.fx = r * Math.cos(a); g.fy = r * Math.sin(a);
+  }
+}
+
+/* un grain qui se fend : le complement, quand le decor n'a pas donne assez d'encre */
+function completer(besoin) {
+  const libres = grains.filter((g) => !g.lie);
+  while (grains.length < besoin && libres.length) {
+    const s = libres[(Math.random() * libres.length) | 0];
+    const a = rnd(0, Math.PI * 2), f = rnd(0.2, 0.8);
+    grains.push({ ...s, cell: null, vx: s.vx + Math.cos(a) * f, vy: s.vy + Math.sin(a) * f,
+      taille: rnd(1.1, 2.1), fx: rnd(-1, 1) * 0.9, fy: rnd(-1, 1) * 0.9, alpha: 0.2 });
+  }
+}
+
+/* ---- les roles : cocon, lettres, reste ---- */
+function choisirCocon() {
+  const libres = grains.filter((g) => !g.lie && g.role === 'libre');
+  libres.sort((a, b) => Math.hypot(a.x - oiseau.x, a.y - oiseau.y) - Math.hypot(b.x - oiseau.x, b.y - oiseau.y));
+  const n = Math.min(R.cocon.grains, libres.length);
+  for (let i = 0; i < n; i++) {
+    const g = libres[i];
+    g.role = 'cocon';
+    /* sa place sur la sphere, et le tour qui l'y enroule */
+    const z = rnd(-1, 1), th = rnd(0, Math.PI * 2), q = Math.sqrt(1 - z * z);
+    g.s3 = { x: q * Math.cos(th), y: z, z: q * Math.sin(th) };
+    g.rayon = R.cocon.rayon * rnd(0.86, 1.06);
+    g.depart = pas + i * 0.12 + rnd(0, 6);
+    g.dx0 = g.x - oiseau.x; g.dy0 = g.y - oiseau.y;
+    g.r0 = Math.hypot(g.dx0, g.dy0);
+    g.tour = rnd(0.9, 1.7) * Math.PI;
+  }
+}
+function choisirLettres() {
+  const libres = grains.filter((g) => g.role === 'libre');
+  /* dans l'ordre de gauche a droite, des deux cotes : les flux ne se croisent pas */
+  libres.sort((a, b) => a.x - b.x);
+  const pts = points.slice().sort((a, b) => a.x - b.x || a.y - b.y);
+  const n = Math.min(libres.length, pts.length);
+  /* on prend les grains repartis sur toute la nuee */
+  const pris = [];
+  for (let i = 0; i < n; i++) pris.push(libres[Math.floor((i * libres.length) / n)]);
+  const xmin = nomBoite.x0, l = nomBoite.l;
+  for (let i = 0; i < n; i++) {
+    const g = pris[i], p = pts[i];
+    g.role = 'lettre';
+    g.px = p.x; g.py = p.y;
+    g.depart = T.mot + ((p.x - xmin) / l) * 58 + rnd(0, 10);
+    g.arrive = false;
+  }
+  for (const g of grains) if (g.role === 'libre') { g.role = 'reste'; g.efface = pas + rnd(20, 140); }
+}
+
+/* ---- un pas ---- */
+const A = { x: 0, y: 0 };
+function avancer() {
+  pas++;
+  window.__pas = pas;
+  /* le decor glisse tant que le vol tourne */
+  const allure = pas < T.eclat ? 2.3 : 2.3 * Math.max(0, 1 - (pas - T.eclat) / 30);
+  decor += allure;
+  for (const o of obstacles) o.x -= allure;
+  for (const m of meteo) { m.x -= allure * 0.6 + (saison === 'ete' ? 0.2 : 0); }
+
+  /* l'oiseau */
+  if (pas < T.eclat) {
+    oiseau.y = 205 + Math.sin(pas * 0.07) * 4;
+    relique.x -= 2.3;
+    relique.y = oiseau.y + Math.sin(pas * 0.11) * 3;
+  } else {
+    /* il gagne sa place de spectateur, en haut a gauche */
+    const u = douce((pas - T.eclat - 4) / 70);
+    oiseau.x = 150 + (46 - 150) * u;
+    oiseau.y = 205 + (100 - 205) * u + Math.sin(pas * 0.05) * 2 * (1 - u);
+  }
+  if (pas === T.prise) { origine = { x: oiseau.x, y: oiseau.y }; }
+  if (pas === T.eclat) { origine = { x: oiseau.x, y: oiseau.y }; effriter(); }
+  if (pas === T.eclat + 30) completer(R.cocon.grains + points.length + 60);
+  if (pas === T.cocon) choisirCocon();
+  if (pas === T.mot - 1) choisirLettres();
+
+  for (const g of grains) avancerGrain(g);
+}
+
+function avancerGrain(g) {
+  if (g.lie) {
+    /* encore dans l'obstacle : il le suit */
+    const o = g.cell.ox;
+    g.x = o.x + g.cell.u * g.cell.ca - g.cell.v * g.cell.sa;
+    g.y = o.y + g.cell.u * g.cell.sa + g.cell.v * g.cell.ca;
+    if (pas >= g.part) {
+      g.lie = false;
+      const dx = g.x - origine.x, dy = g.y - origine.y, d = Math.hypot(dx, dy) || 1;
+      const f = R.souffle * (0.35 + 0.65 * Math.exp(-d / 260)) * rnd(0.5, 1.2);
+      g.vx = -1.2 + (dx / d) * f + rnd(-0.4, 0.4);
+      g.vy = (dy / d) * f + rnd(-0.4, 0.4);
+      g.ne = pas;
+    }
+    return;
+  }
+  if (g.alpha < 1 && g.role !== 'reste' && g.role !== 'fondu') g.alpha = Math.min(1, g.alpha + 0.05);
+
+  if (g.role === 'libre' || g.role === 'reste' || (g.role === 'lettre' && pas < g.depart)) {
+    air(g.x, g.y, pas, A);
+    /* le fin monte, le gros retombe */
+    const fin = (2.1 - g.taille) / 1.0;
+    A.y += -0.35 * fin + 0.25 * (1 - fin);
+    g.vx += (A.x - g.vx) / g.trainee;
+    g.vy += (A.y - g.vy) / g.trainee;
+    /* la nuee : chaque grain vole vers sa place dans le fuseau, de plus en plus decide ; l'air ne
+       fait plus que le bercer */
+    if (g.role !== 'reste') {
+      const k = lisse((pas - T.nuee) / 45);
+      if (k > 0) {
+        const c = cibleNuee(g, pas);
+        const vx = (c.x - g.x) * 0.07 + A.x * 0.4, vy = (c.y - g.y) * 0.07 + A.y * 0.4;
+        const lim = 6, n = Math.hypot(vx, vy), f = n > lim ? lim / n : 1;
+        g.vx += (vx * f - g.vx) * 0.09 * k;
+        g.vy += (vy * f - g.vy) * 0.09 * k;
+      }
+    }
+    g.x += g.vx; g.y += g.vy;
+    if (g.role === 'reste' && pas > g.efface) g.alpha -= 0.012;
+    return;
+  }
+
+  if (g.role === 'cocon') {
+    if (pas < g.depart) { // il vole encore avec la nuee
+      air(g.x, g.y, pas, A);
+      g.vx += (A.x - g.vx) / g.trainee; g.vy += (A.y - g.vy) / g.trainee;
+      g.x += g.vx; g.y += g.vy;
+      g.dx0 = g.x - oiseau.x; g.dy0 = g.y - oiseau.y; g.r0 = Math.hypot(g.dx0, g.dy0);
+      return;
+    }
+    if (pas >= T.ouvre) {
+      if (!g.ouvert) {
+        g.ouvert = true;
+        const dx = g.x - oiseau.x, dy = g.y - oiseau.y, d = Math.hypot(dx, dy) || 1;
+        g.vx = (dx / d) * rnd(0.8, 2.4) + 0.3; g.vy = (dy / d) * rnd(0.8, 2.4) + 0.4;
+        g.role = 'reste'; g.efface = pas + rnd(10, 60);
+      }
+      return;
+    }
+    /* l'enroulement : le rayon se resserre, le tour ralentit, la sphere tourne sur elle-meme */
+    const u = sortie((pas - g.depart) / R.cocon.enroule);
+    const rot = pas * 0.028;
+    const ax = 0.45;
+    let { x, y, z } = g.s3;
+    // rotation autour d'un axe incline (y puis x)
+    const cy = Math.cos(rot), sy = Math.sin(rot);
+    let x1 = x * cy + z * sy, z1 = -x * sy + z * cy;
+    const cx = Math.cos(ax), sx = Math.sin(ax);
+    let y1 = y * cx - z1 * sx; z1 = y * sx + z1 * cx;
+    g.z = z1;
+    const sxp = x1 * g.rayon, syp = y1 * g.rayon;
+    /* au depart, la ou il etait ; il tourne autour de l'oiseau en se rapprochant, puis prend sa place */
+    const a0 = Math.atan2(g.dy0, g.dx0);
+    const rf = Math.hypot(sxp, syp);
+    const a = a0 + g.tour * u;
+    const r = g.r0 + (rf - g.r0) * u;
+    const spx = Math.cos(a) * r, spy = Math.sin(a) * r;
+    const w = lisse((u - 0.55) / 0.45);
+    g.x = oiseau.x + spx + (sxp - spx) * w;
+    g.y = oiseau.y + spy + (syp - spy) * w;
+    g.u = u;
+    return;
+  }
+
+  if (g.role === 'lettre' || g.role === 'fondu') {
+    if (g.role === 'fondu') return;
+    if (g.vol0 === undefined) {
+      g.vol0 = { x: g.x, y: g.y };
+      /* le point de controle : la courbe passe par le dessus ou le dessous, selon la nuee */
+      const mx = (g.x + g.px) / 2, my = (g.y + g.py) / 2;
+      const dx = g.px - g.x, dy = g.py - g.y, d = Math.hypot(dx, dy) || 1;
+      const b = rnd(0.15, 0.45) * d * (g.fy > 0 ? 1 : -1);
+      g.ctrl = { x: mx - (dy / d) * b + g.vx * 10, y: my + (dx / d) * b + g.vy * 10 };
+    }
+    const u = douce((pas - g.depart) / R.vol);
+    const m = 1 - u;
+    g.x = m * m * g.vol0.x + 2 * m * u * g.ctrl.x + u * u * g.px;
+    g.y = m * m * g.vol0.y + 2 * m * u * g.ctrl.y + u * u * g.py;
+    if (u >= 1 && !g.arrive) { g.arrive = true; g.pose = pas; }
+  }
+}
+
+/* ---- dessin ---- */
+function dessinerFond() {
+  const s = SAISONS[saison];
+  const gr = ctx.createLinearGradient(0, 0, 0, H);
+  gr.addColorStop(0, s.ciel[0]); gr.addColorStop(1, s.ciel[1]);
+  ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
+  /* trois lignes de collines, au lavis */
+  for (let k = 0; k < 3; k++) {
+    const base = 210 + k * 55, amp = 26 - k * 5, vit = 0.15 + k * 0.15;
+    ctx.fillStyle = s.collines[k];
+    ctx.globalAlpha = 0.55;
+    ctx.beginPath(); ctx.moveTo(0, H);
+    for (let x = 0; x <= W; x += 8) {
+      const X = x + decor * vit;
+      ctx.lineTo(x, base - amp * (0.6 * Math.sin(X / 90 + k) + 0.4 * Math.sin(X / 37 + k * 2)));
+    }
+    ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  /* le temps qu'il fait */
+  for (const m of meteo) {
+    const x = ((m.x % W) + W) % W;
+    if (s.meteo === 'pluie') {
+      m.y += 3 * m.v; if (m.y > H) m.y -= H;
+      ctx.strokeStyle = 'rgba(70,74,84,.35)'; ctx.lineWidth = 0.8;
+      ctx.beginPath(); ctx.moveTo(x, m.y); ctx.lineTo(x - 3, m.y + 8); ctx.stroke();
+    } else if (s.meteo === 'neige') {
+      m.y += 0.5 * m.v; if (m.y > H) m.y -= H;
+      ctx.fillStyle = 'rgba(255,255,255,.85)';
+      ctx.beginPath(); ctx.arc(x + Math.sin(pas * 0.02 + m.p) * 4, m.y, 1.3 * m.v, 0, 7); ctx.fill();
+    } else if (s.meteo === 'petales') {
+      m.y += 0.35 * m.v; if (m.y > H) m.y -= H;
+      ctx.fillStyle = 'rgba(236,196,205,.8)';
+      ctx.save(); ctx.translate(x + Math.sin(pas * 0.02 + m.p) * 8, m.y); ctx.rotate(pas * 0.02 + m.p);
+      ctx.beginPath(); ctx.ellipse(0, 0, 2.6, 1.4, 0, 0, 7); ctx.fill(); ctx.restore();
+    } else {
+      m.y += Math.sin(pas * 0.01 + m.p) * 0.2; if (m.y > H) m.y -= H;
+      ctx.fillStyle = 'rgba(230,190,90,.55)';
+      ctx.beginPath(); ctx.arc(x, m.y, 1.1 * m.v, 0, 7); ctx.fill();
+    }
+  }
+  if (nuit) { ctx.fillStyle = 'rgba(16,20,34,.72)'; ctx.fillRect(0, 0, W, H); }
+}
+
+function dessinerBandeau() {
+  const e = encre();
+  ctx.fillStyle = e;
+  ctx.font = '700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  ctx.textBaseline = 'middle';
+  let x = 10; for (const ch of 'ZÉPHYR') { ctx.fillText(ch, x, 21); x += ctx.measureText(ch).width + 3.2; }
+  ctx.fillRect(4, 37, 34, 2);
+  ctx.globalAlpha = 0.25; ctx.fillRect(38, 37.5, W - 76, 1); ctx.globalAlpha = 1;
+  ctx.font = '500 16px ui-monospace, Menlo, monospace';
+  const versee = clamp((pas - T.tirage) / 25, 0, 1);
+  ctx.textAlign = 'center';
+  ctx.globalAlpha = 1 - versee; ctx.fillText('137', W / 2 - 16, 21); ctx.globalAlpha = 1;
+  ctx.fillText('0', W / 2 + 22, 21);
+  ctx.textAlign = 'left';
+  ctx.fillStyle = nuit ? '#c96a64' : '#C2362F';
+  for (let i = 0; i < 3; i++) coeur(W - 70 + i * 13, 20);
+  ctx.strokeStyle = e; ctx.lineWidth = 1.2;
+  ctx.strokeRect(W - 22, 13, 14, 15);
+  ctx.fillStyle = e; ctx.fillRect(W - 17.5, 17, 1.6, 7); ctx.fillRect(W - 13.6, 17, 1.6, 7);
+}
+function coeur(x, y) {
+  ctx.beginPath();
+  ctx.moveTo(x, y + 4);
+  ctx.bezierCurveTo(x - 7, y - 1, x - 3, y - 6, x, y - 2);
+  ctx.bezierCurveTo(x + 3, y - 6, x + 7, y - 1, x, y + 4);
+  ctx.fill();
+}
+
+function dessinerCadre() {
+  ctx.strokeStyle = encre(); ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.roundRect(CADRE.x, CADRE.y, CADRE.w, CADRE.h, CADRE.r); ctx.stroke();
+}
+
+function dessinerObstacles() {
+  ctx.fillStyle = encre();
+  for (const o of obstacles) {
+    if (pas >= T.eclat) continue;    // des l'eclat, l'obstacle n'est plus que ses grains
+    ctx.save(); ctx.translate(o.x, o.y); ctx.rotate(o.a);
+    ctx.fillRect(-o.l / 2, -o.h / 2, o.l, o.h);
+    ctx.restore();
+  }
+}
+
+function dessinerGrains(couche) {
+  const e = encre();
+  ctx.fillStyle = e;
+  const c = R.cellule;
+  for (const g of grains) {
+    if (g.alpha <= 0) continue;
+    if (g.lie) {
+      if (couche !== 'derriere') continue;
+      /* encore une maille de l'obstacle : elle le pave sans jour */
+      ctx.save(); ctx.translate(g.x, g.y); ctx.rotate(g.cell.ox.a);
+      ctx.fillRect(-c / 2 - 0.3, -c / 2 - 0.3, c + 0.6, c + 0.6);
+      ctx.restore();
+      continue;
+    }
+    let taille = g.taille, alpha = g.alpha;
+    /* la maille devient grain en quelques pas */
+    if (g.ne !== undefined && pas - g.ne < 10) taille = c + (g.taille - c) * ((pas - g.ne) / 10);
+    if (g.role === 'cocon' && pas >= g.depart) {
+      const devant = g.z > 0;
+      if ((couche === 'devant') !== devant) continue;
+      /* plus pres de nous, plus gros ; devant l'oiseau, il le laisse voir */
+      taille *= 0.85 + 0.35 * (g.z + 1) / 2 * (g.u || 0) + 0.15;
+      alpha *= devant ? 0.62 : 0.85;
+    } else if (couche !== 'derriere') continue;
+    if (g.role === 'lettre' && g.arrive) {
+      /* pose : un petit bond, puis la tache d'encre */
+      const p = pas - g.pose;
+      taille *= 1 + 0.6 * Math.exp(-p / 5) * Math.sin(Math.min(p, 12) / 12 * Math.PI);
+      const t = clamp((pas - T.tache) / 20, 0, 1);
+      taille *= 1 + 1.3 * t;
+      alpha *= 1 - 0.55 * t;
+      const n = clamp((pas - T.net) / 26, 0, 1);
+      alpha *= 1 - n;
+      if (alpha <= 0.01) continue;
+    }
+    ctx.globalAlpha = clamp(alpha, 0, 1);
+    ctx.beginPath(); ctx.arc(g.x, g.y, taille / 2, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+
+function dessinerNom() {
+  const n = clamp((pas - T.net) / 26, 0, 1);
+  if (n <= 0) return;
+  ctx.save();
+  ctx.fillStyle = encre(); ctx.font = policeNom(); ctx.textBaseline = 'middle';
+  /* les taches se resserrent en lettres nettes */
+  ctx.globalAlpha = lisse(n) * 0.5;
+  ctx.shadowColor = encre(); ctx.shadowBlur = 6 * (1 - n);
+  ecrireNom(ctx, nom, nomBoite.x0, NOM_Y);
+  ctx.shadowBlur = 0;
+  ctx.globalAlpha = lisse(n);
+  ecrireNom(ctx, nom, nomBoite.x0, NOM_Y);
+  ctx.restore();
+}
+
+function dessinerSpectateur() {
+  const fil = clamp((pas - T.ouvre + 10) / 20, 0, 1);
+  if (pas < T.eclat) {
+    dessinerOiseau(oiseau.x, oiseau.y, Math.sin(pas * 0.07) * 0.08, false, 1);
+    return;
+  }
+  /* dans le cocon, puis suspendu a son fil */
+  const balance = Math.sin(pas * 0.045) * 0.08 * fil;
+  const rot = (Math.PI / 2) * lisse(fil) + balance;
+  if (fil > 0) {
+    ctx.strokeStyle = encre(); ctx.lineWidth = 1; ctx.globalAlpha = fil;
+    const qx = oiseau.x + Math.cos(rot + Math.PI) * 11, qy = oiseau.y + Math.sin(rot + Math.PI) * 11;
+    ctx.beginPath(); ctx.moveTo(46, CADRE.y); ctx.lineTo(qx, qy); ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
+  dessinerOiseau(oiseau.x, oiseau.y, rot, fil > 0.5, 1);
+}
+
+function dessinerRelique() {
+  if (pas >= T.eclat) return;
+  if (pas < T.prise) {
+    dessinerTrefle(relique.x, relique.y, 13, pas * 0.02, Math.cos(pas * 0.08), 1);
+    return;
+  }
+  /* absorbee : le trefle fond dans l'oiseau, un anneau d'or s'ouvre */
+  const u = (pas - T.prise) / (T.eclat - T.prise);
+  const x = relique.x + (oiseau.x - relique.x) * sortie(u);
+  dessinerTrefle(x, oiseau.y, 13 * (1 - u), pas * 0.2, 1, 1 - u * 0.5);
+  ctx.strokeStyle = OR; ctx.globalAlpha = (1 - u) * 0.8; ctx.lineWidth = 2 * (1 - u) + 0.5;
+  ctx.beginPath(); ctx.arc(oiseau.x, oiseau.y, 14 + 40 * sortie(u), 0, 7); ctx.stroke();
+  ctx.globalAlpha = 1;
+}
+
+function dessinerTirage() {
+  const t = lisse((pas - T.tirage) / 30);
+  if (t <= 0) return;
+  const e = encre();
+  ctx.save(); ctx.globalAlpha = t;
+  ctx.strokeStyle = e; ctx.fillStyle = e; ctx.lineWidth = 1.3;
+  /* Jouer, a gauche */
+  ctx.beginPath(); ctx.arc(66, 216, 34, 0, 7); ctx.stroke();
+  ctx.font = '600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('JOUER', 66, 216);
+  /* la mise, sous le nom */
+  ctx.font = '500 17px ui-monospace, Menlo, monospace';
+  ctx.fillText('137', W / 2, NOM_Y + 44);
+  /* la regle des niveaux, a droite */
+  ctx.textAlign = 'left';
+  ctx.font = '500 10px ui-monospace, Menlo, monospace';
+  for (let i = 0; i < 5; i++) {
+    const y = 132 + i * 21;
+    ctx.globalAlpha = t * (i < 2 ? 0.35 : 1);
+    ctx.fillRect(784, y, 14, 1.2);
+    if (i >= 2) ctx.fillText(String(5 - i), 806, y + 1);
+  }
+  ctx.globalAlpha = t;
+  ctx.beginPath(); ctx.moveTo(760, 216); ctx.lineTo(780, 216); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(784, 216); ctx.lineTo(778, 213); ctx.lineTo(778, 219); ctx.fill();
+  ctx.beginPath(); ctx.roundRect(694, 202, 62, 30, 4); ctx.stroke();
+  ctx.font = '600 7px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('NIVEAU 1', 725, 211);
+  ctx.fillStyle = nuit ? '#b69be8' : '#8A3FE0';
+  ctx.font = '600 11px ui-monospace, Menlo, monospace';
+  ctx.fillText('×1', 725, 223);
+  ctx.restore();
+}
+
+function dessiner() {
+  ctx.setTransform(echelle * dpr, 0, 0, echelle * dpr, 0, 0);
+  dessinerFond();
+  dessinerBandeau();
+  dessinerCadre();
+  ctx.save();
+  ctx.beginPath(); ctx.roundRect(CADRE.x, CADRE.y, CADRE.w, CADRE.h, CADRE.r); ctx.clip();
+  dessinerObstacles();
+  dessinerNom();
+  dessinerGrains('derriere');
+  dessinerRelique();
+  dessinerSpectateur();
+  dessinerGrains('devant');
+  dessinerTirage();
+  ctx.restore();
+}
+
+/* ---- boucle a pas fixe ---- */
+let dernier = performance.now(), reste = 0;
+function image(t) {
+  const dt = Math.min(100, t - dernier); dernier = t;
+  reste += dt * (ralenti ? 0.3 : 1);
+  while (reste >= 1000 / 60) {
+    reste -= 1000 / 60;
+    if (pas < T.fin + 600) avancer();
+  }
+  dessiner();
+  requestAnimationFrame(image);
+}
+
+/* ---- commandes ---- */
+function rejouer() { iNom++; demarrer(); }
+document.getElementById('bRejouer').onclick = rejouer;
+cv.addEventListener('click', rejouer);
+const bR = document.getElementById('bRalenti');
+bR.onclick = () => { ralenti = !ralenti; bR.classList.toggle('actif', ralenti); };
+const bN = document.getElementById('bNuit');
+bN.onclick = () => { nuit = !nuit; bN.classList.toggle('actif', nuit); };
+const bS = document.getElementById('bSaison');
+bS.onclick = () => {
+  saison = ORDRE_SAISONS[(ORDRE_SAISONS.indexOf(saison) + 1) % 4];
+  bS.textContent = SAISONS[saison].nom;
+};
+
+demarrer();
+requestAnimationFrame(image);
+</script>
+</body>
+</html>
