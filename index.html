@@ -67,8 +67,8 @@
         visibility: hidden;
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-xsLsB4fl.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BaojP8zS.css">
+    <script type="module" crossorigin src="./assets/index-HBvkYyuW.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ChK4BMZK.css">
   </head>
   <body>
     <noscript>
@@ -548,8 +548,20 @@
 
         <div class="g-over" id="tawResult" role="status">
           <div class="g-over-title">Vol terminé</div>
-          <div class="g-over-score" id="tawScoreFinal"></div>
-          <div class="taw-filet" id="tawFilet"></div>
+          <!-- Le bilan (`bilanCarte.ts`) : a gauche le vol, a droite les defis reussis. -->
+          <div class="taw-bilan">
+            <div class="taw-bilan-vol">
+              <div class="taw-bilan-etq">Temps de vol</div>
+              <div class="taw-compte taw-duree" id="tawDureeFinale"></div>
+              <div class="taw-bilan-etq">Score</div>
+              <div class="g-over-score taw-compte" id="tawScoreFinal"></div>
+              <div class="taw-filet" id="tawFilet"></div>
+            </div>
+            <div class="taw-bilan-defis" id="tawReussis" hidden>
+              <div class="taw-bilan-etq">Défis réussis</div>
+              <ul class="taw-reussis" id="tawReussisListe"></ul>
+            </div>
+          </div>
           <button class="btn" id="tawAgainBtn" type="button">Rejouer</button>
           <button class="link taw-over-home" id="tawResultHome" type="button">accueil</button>
         </div>
