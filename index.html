@@ -67,8 +67,8 @@
         visibility: hidden;
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-D2de9QbT.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BAtjrBBo.css">
+    <script type="module" crossorigin src="./assets/index-HwQ8su5e.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BXT005KQ.css">
   </head>
   <body>
     <noscript>
@@ -555,7 +555,18 @@
               <div class="taw-stat">
                 <div class="taw-bilan-etq">Score</div>
                 <div class="g-over-score taw-compte" id="tawScoreFinal"></div>
-                <div class="taw-filet" id="tawFilet"></div>
+                <!-- le fil vers le record (`bilanCarte.ts`) : il avance avec le score jusqu'au cran du
+                     record ; dessous, le record vise, puis, a la fin, battu ou ce qui manquait -->
+                <div class="taw-fil" id="tawFil">
+                  <div class="taw-fil-trait" aria-hidden="true">
+                    <div class="taw-fil-plein"></div>
+                    <div class="taw-fil-cran"></div>
+                  </div>
+                  <div class="taw-fil-dit">
+                    <div class="taw-fil-record" id="tawFilRecord"></div>
+                    <div class="taw-filet" id="tawFilet"></div>
+                  </div>
+                </div>
                 <!-- les points d'un niveau gagne, venus de son anneau, qui se vident dans le score -->
                 <div class="taw-verse" id="tawVerse" aria-hidden="true"></div>
               </div>
