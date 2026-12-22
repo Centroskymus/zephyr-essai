@@ -67,8 +67,8 @@
         visibility: hidden;
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-DwQdi8_Z.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DuCVUvzm.css">
+    <script type="module" crossorigin src="./assets/index-CVbqCbLp.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-fSgN8XVI.css">
   </head>
   <body>
     <noscript>
@@ -548,33 +548,30 @@
 
         <div class="g-over" id="tawResult" role="status">
           <div class="g-over-title">Vol terminé</div>
-          <!-- Le bilan (`bilanCarte.ts`) : a gauche le vol, a droite les mini-jeux reussis, un a un ;
-               le dernier parti, le vol glisse au milieu. -->
+          <!-- Le bilan (`bilanCarte.ts`), en trois colonnes ou rien ne se deplace : les mini-jeux reussis,
+               un a un, le dernier restant ; le score ; le record. -->
           <div class="taw-bilan">
-            <div class="taw-bilan-vol">
-              <div class="taw-stat">
-                <div class="taw-bilan-etq">Score</div>
-                <div class="g-over-score taw-compte" id="tawScoreFinal"></div>
-                <!-- les points d'un niveau gagne, venus de son anneau, qui se vident dans le score -->
-                <div class="taw-verse" id="tawVerse" aria-hidden="true"></div>
-              </div>
-              <!-- le record, a la place du temps de vol (`bilanCarte.ts`) : le fil avance avec le score
-                   jusqu'au cran du record, ecrit dessous ; passe, le cran recule ; a la fin, battu ou
-                   ce qui manquait -->
-              <div class="taw-fil" id="tawFil">
-                <div class="taw-bilan-etq" id="tawFilNom">Record</div>
-                <div class="taw-fil-trait" aria-hidden="true">
-                  <div class="taw-fil-plein"></div>
-                  <div class="taw-fil-cran"></div>
-                </div>
-                <div class="taw-fil-sous"><div class="taw-fil-record" id="tawFilRecord"></div></div>
-                <div class="taw-filet" id="tawFilet"></div>
-              </div>
-            </div>
             <div class="taw-bilan-defis" id="tawReussis" hidden>
-              <div class="taw-bilan-etq">Niveaux mini-jeu gagnés</div>
+              <div class="taw-bilan-etq">Mini-jeux gagnés</div>
               <ul class="taw-reussis" id="tawReussisListe"></ul>
             </div>
+            <div class="taw-stat">
+              <div class="taw-bilan-etq">Score</div>
+              <div class="g-over-score taw-compte" id="tawScoreFinal"></div>
+              <!-- les points d'un niveau gagne, venus de son mini-jeu, qui se vident dans le score -->
+              <div class="taw-verse" id="tawVerse" aria-hidden="true"></div>
+            </div>
+            <!-- le fil avance avec le score jusqu'au cran du record, ecrit dessous ; passe, le cran recule -->
+            <div class="taw-fil" id="tawFil">
+              <div class="taw-bilan-etq" id="tawFilNom">Record</div>
+              <div class="taw-fil-trait" aria-hidden="true">
+                <div class="taw-fil-plein"></div>
+                <div class="taw-fil-cran"></div>
+              </div>
+              <div class="taw-fil-sous"><div class="taw-fil-record" id="tawFilRecord"></div></div>
+            </div>
+            <!-- « Nouveau record ! », seulement s'il est battu : sous le fil, ou sous le score au premier vol -->
+            <div class="taw-filet" id="tawFilet"></div>
           </div>
           <button class="btn" id="tawAgainBtn" type="button">Rejouer</button>
           <button class="link taw-over-home" id="tawResultHome" type="button">accueil</button>
