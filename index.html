@@ -56,7 +56,7 @@
 
     <!-- Rien ne parait avant l'accueil. Les feuilles arrivent avec le script
          (en developpement) ou apres lui, et le script pese plus d'un mega :
-         sans cela, les sept ecrans se lisaient un instant en HTML brut, a
+         sans cela, les neuf ecrans se lisaient un instant en HTML brut, a
          l'ouverture du site comme de l'icone. Le papier tient l'ecran, et
          `demarrer()` leve le masque une fois l'accueil dessine. -->
     <style>
@@ -67,8 +67,8 @@
         visibility: hidden;
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-B4waCfs8.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-fJ5ENadF.css">
+    <script type="module" crossorigin src="./assets/index-DLYrE947.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-J-AR6aG-.css">
   </head>
   <body>
     <noscript>
@@ -438,19 +438,49 @@
         <div class="g-foot"><button class="link" id="pa_backBtn">accueil</button></div>
       </section>
 
+      <!-- KAIROS -->
+      <section id="kairos">
+        <div class="g-head">
+          <h2>Kairos</h2>
+        </div>
+        <div class="g-bande">
+          <div class="g-hud">
+            <span class="a-remain" id="ka_remain" style="display: none; margin: 0"></span
+            ><span class="g-lives" id="ka_lives"></span>
+          </div>
+          <div class="g-timebar"></div>
+        </div>
+        <div class="g-cadre">
+          <canvas
+            class="ka-scene"
+            id="ka_scene"
+            role="img"
+            aria-label="Appuie quand la forme remplit son contour"
+          ></canvas>
+          <p class="ka-mot" id="ka_mot" aria-live="polite"></p>
+          <div class="g-over" id="ka_over">
+            <div class="g-over-title"></div>
+            <div class="g-over-score" id="ka_score"></div>
+            <p class="g-over-phrase" id="ka_phrase"></p>
+            <button class="btn" id="ka_againBtn">Rejouer</button>
+          </div>
+        </div>
+        <div class="g-foot"><button class="link" id="ka_backBtn">accueil</button></div>
+      </section>
+
       <!-- ZÉPHYR -->
       <section id="taw" aria-label="Zéphyr">
         <!-- Le nom du jeu reste en haut pendant le vol, comme celui des sept
              mini-jeux : c'est lui que le nom du defi vient remplacer a la
              metamorphose (`morphTitle`), et c'est sa hauteur qui pose le cadre
-             a la meme ordonnee sur les huit ecrans. -->
+             a la meme ordonnee sur les neuf ecrans. -->
         <div class="g-head">
           <h2>Zéphyr</h2>
         </div>
 
         <div class="taw-stage" id="tawStage">
           <!-- La bande au-dessus du cadre : bandeau et jauges. Sa hauteur est
-               fixe et commune aux sept ecrans — c'est elle qui fixe l'ordonnee
+               fixe et commune aux neuf ecrans — c'est elle qui fixe l'ordonnee
                du cadre, et donc le fait qu'il ne bouge pas d'un jeu a l'autre. -->
           <div class="g-bande">
             <div class="taw-hud">
