@@ -22,5 +22,15 @@ filtrage, volume.
   (OpenGameArt).
 - Choc, tambour étouffé, et cœur ramassé, tambour de bois : Versilian Studios,
   « VCSL » : https://github.com/sgossner/VCSL
+- Multiplicateur, étoffe : Kenney, « RPG Audio » : https://kenney.nl
+- Ralenti, corde : Ben Burnes, « Organic Wooshes ».
+- Bouclier, grande aile et vent : AntumDeluge, « Large Wings Flap », d'après dave.des ;
+  Kenney, « RPG Audio » ; m1chiboi, « Beansjam mobile soundpack » (OpenGameArt).
+- Trou noir, caverne : Longor, « Airvent Loop » (OpenGameArt) ; Ben Burnes,
+  « Chairmat ».
+- Grande cassure, roche : themightyglider, « Moving Boulder » ; bart, « 68 Workshop
+  Sounds » ; StarNinjas, « Cave In » (OpenGameArt).
+- Zéphyr en poussière, grains : Versilian Studios, « VCSL » ; m1chiboi, « Beansjam
+  mobile soundpack » (OpenGameArt).
 - Bombe, flamme et pétards : rubberduck, « 80 CC0 RPG SFX » et « 25 CC0 bang /
   firework SFX » (OpenGameArt).
