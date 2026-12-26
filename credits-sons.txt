@@ -42,5 +42,13 @@ filtrage, volume.
 - Bonne réponse, bois dans un bol, mauvaise réponse, bol reposé, et mise versée, noix
   dans un bol : Jan Schupke, « Fantasy Accessory SFX Library » (OpenGameArt).
 - Dernières secondes, pendule : AntumDeluge, « Ticking Clock » (OpenGameArt).
+- Passage vers le mini-jeu, page tournée : Ben Burnes, « Books, Paper, Writing ».
+- Temps écoulé, livre refermé : Kenney, « RPG Audio » ; Ben Burnes, « Books, Paper,
+  Writing » et « Paper Cutter ».
+- « Je passe », carte écartée : Kenney, « Casino Audio ».
+- Défi gagné, papiers : Luckius, « Various Paper Sound Effects » (OpenGameArt) ;
+  Ben Burnes, « Paper Cutter ».
+- Défi manqué, braise soufflée : Timopy, « Misc SFX Pack » ; AntumDeluge, « Fire
+  Crackling » (OpenGameArt).
 - Bombe, flamme et pétards : rubberduck, « 80 CC0 RPG SFX » et « 25 CC0 bang /
   firework SFX » (OpenGameArt).
