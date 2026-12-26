@@ -2,11 +2,12 @@ Crédits des sons de Zéphyr
 
 Pluie de l'automne
 ------------------
-- Enregistrement d'alex36917, https://freesound.org/people/alex36917/sounds/524605/
-  Édition de Porrumentzio, pour l'application Blanket :
-  https://github.com/rafaelmardojai/blanket
-  Licence Creative Commons Attribution (CC BY), dont la version est sur la page d'origine.
-  Modifiée pour le jeu : graves retirés, aigus adoucis, force égalisée, mise en boucle.
+- « Rain on leaves » et « Light rain », repris de l'application Moodist :
+  https://github.com/remvze/moodist
+  Sons sous licence Pixabay (https://pixabay.com/service/license-summary/)
+  ou CC0 (https://creativecommons.org/publicdomain/zero/1.0/), selon Moodist, qui ne
+  nomme pas leurs auteurs. Le crédit n'est pas exigé ; il est donné par courtoisie.
+  Modifiés pour le jeu : graves retirés, mélange, mise en boucle.
 
 Vent de l'automne
 -----------------
