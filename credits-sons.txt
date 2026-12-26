@@ -1,0 +1,13 @@
+Crédits des sons de Zéphyr
+
+Pluie de l'automne
+------------------
+- Enregistrement d'alex36917, https://freesound.org/people/alex36917/sounds/524605/
+  Édition de Porrumentzio, pour l'application Blanket :
+  https://github.com/rafaelmardojai/blanket
+  Licence Creative Commons Attribution (CC BY), dont la version est sur la page d'origine.
+  Modifiée pour le jeu : graves retirés, aigus adoucis, force égalisée, mise en boucle.
+
+Vent de l'automne
+-----------------
+- Son fabriqué par calcul pour le jeu, sans aucun enregistrement : aucun crédit à donner.

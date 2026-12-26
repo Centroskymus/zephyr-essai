@@ -67,8 +67,8 @@
         visibility: hidden;
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-ByMDCfXe.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C4ALPaVq.css">
+    <script type="module" crossorigin src="./assets/index-DquOcxYR.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-PHQOVDZ4.css">
   </head>
   <body>
     <noscript>
@@ -159,6 +159,21 @@
                 <path class="coupe-reflet fin" pathLength="1" d="M5.4 2.2H18.6" />
               </g>
             </g>
+          </svg>
+        </button>
+        <!-- Coupe la pluie et le vent (`ui/son/boutonSon.ts`) ; le meme en pause, `#tawPauseSon`. -->
+        <button
+          id="accueilSon"
+          class="btn-son accueil-son"
+          type="button"
+          data-sans-capteur
+          aria-label="Couper le son"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 9.5V14.5H7.2L11.5 18V6L7.2 9.5Z" />
+            <path class="son-onde" d="M14.8 9.3A4 4 0 0 1 14.8 14.7" />
+            <path class="son-onde" d="M17.3 6.8A7.6 7.6 0 0 1 17.3 17.2" />
+            <path class="son-barre" d="M15 9.5L20 14.5M20 9.5L15 14.5" />
           </svg>
         </button>
       </section>
@@ -521,6 +536,14 @@
             <div id="tawPauseOverlay" class="taw-pause-overlay">
               <span class="taw-pause-mot">PAUSE</span>
               <button class="link" id="tawPauseHome" type="button">accueil</button>
+              <button class="btn-son" id="tawPauseSon" type="button" aria-label="Couper le son">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M4 9.5V14.5H7.2L11.5 18V6L7.2 9.5Z" />
+                  <path class="son-onde" d="M14.8 9.3A4 4 0 0 1 14.8 14.7" />
+                  <path class="son-onde" d="M17.3 6.8A7.6 7.6 0 0 1 17.3 17.2" />
+                  <path class="son-barre" d="M15 9.5L20 14.5M20 9.5L15 14.5" />
+                </svg>
+              </button>
             </div>
 
             <!-- Couche d'injection d'un defi : le nom du mini-jeu se compose en
