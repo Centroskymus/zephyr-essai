@@ -2,12 +2,12 @@ Crédits des sons de Zéphyr
 
 Pluie de l'automne
 ------------------
-- « Rain on leaves » et « Light rain », repris de l'application Moodist :
+- « Light rain », repris de l'application Moodist :
   https://github.com/remvze/moodist
-  Sons sous licence Pixabay (https://pixabay.com/service/license-summary/)
+  Son sous licence Pixabay (https://pixabay.com/service/license-summary/)
   ou CC0 (https://creativecommons.org/publicdomain/zero/1.0/), selon Moodist, qui ne
-  nomme pas leurs auteurs. Le crédit n'est pas exigé ; il est donné par courtoisie.
-  Modifiés pour le jeu : graves retirés, mélange, mise en boucle.
+  nomme pas son auteur. Le crédit n'est pas exigé ; il est donné par courtoisie.
+  Modifiés pour le jeu : filtrage, volume, mise en boucle.
 
 Vent de l'automne
 -----------------
