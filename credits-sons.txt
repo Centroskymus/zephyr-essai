@@ -32,5 +32,12 @@ filtrage, volume.
   Sounds » ; StarNinjas, « Cave In » (OpenGameArt).
 - Zéphyr en poussière, grains : Versilian Studios, « VCSL » ; m1chiboi, « Beansjam
   mobile soundpack » (OpenGameArt).
+- Loterie prise, bois qui cède : AntumDeluge, « Tree Creaking » ; qubodup, « 35 wooden
+  cracks / hits / destructions », prises d'independent.nu ; Wuzzy, « Wooden dice on
+  wooden table roll » ; rubberduck, « 100 CC0 metal and wood SFX » (OpenGameArt).
+- Nuée d'encre, grains : Ben Burnes, « Pill Bottles » ; themightyglider, « Sow Seeds »
+  (OpenGameArt).
+- Cran de la roulette, bord de carte : Kenney, « Casino Audio ».
+- « Jouer », petit coffret de bois : rubberduck, « 100 CC0 metal and wood SFX ».
 - Bombe, flamme et pétards : rubberduck, « 80 CC0 RPG SFX » et « 25 CC0 bang /
   firework SFX » (OpenGameArt).
