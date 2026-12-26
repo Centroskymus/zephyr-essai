@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Zéphyr, tous les sons du vol</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <style>
+      :root {
+        color-scheme: light;
+        --papier: #f4f4f1;
+        --encre: #14140e;
+        --doux: #5c5c53;
+        --trait: #cfcfc6;
+        --pale: #e6e7e3;
+        --or: #a87600;
+        --vert: #1f7a4a;
+        --rouge: #b32338;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--papier);
+        color: var(--encre);
+        font:
+          16px/1.4 system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+        padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+          max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      }
+      button {
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.15;
+        font-family: inherit;
+        color: inherit;
+        background: none;
+        border: 1.5px solid var(--encre);
+        border-radius: 9px;
+        min-height: 44px;
+        padding: 6px 10px;
+        cursor: pointer;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:active {
+        background: var(--pale);
+      }
+      button:focus-visible,
+      textarea:focus-visible,
+      [role='slider']:focus-visible {
+        outline: 3px solid var(--or);
+        outline-offset: 2px;
+      }
+      button[aria-pressed='true'],
+      .plein {
+        background: var(--encre);
+        color: var(--papier);
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      .page {
+        max-width: 1180px;
+        margin: auto;
+        display: grid;
+        gap: 10px 16px;
+      }
+      .film {
+        position: relative;
+      }
+      video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 667 / 375;
+        background: #9aa3ae;
+        border-radius: 6px;
+      }
+      .passe {
+        position: absolute;
+        left: 50%;
+        bottom: 9%;
+        transform: translateX(-50%);
+        max-width: 92%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        background: rgb(244 244 241 / 0.88);
+        border-radius: 8px;
+        padding: 4px 12px;
+        font-weight: 600;
+        font-size: 15px;
+        opacity: 0;
+        transition: opacity 0.25s;
+        pointer-events: none;
+      }
+      .passe.la {
+        opacity: 1;
+      }
+      .frise {
+        position: relative;
+        height: 34px;
+        touch-action: none;
+        cursor: pointer;
+      }
+      .frise::before {
+        content: '';
+        position: absolute;
+        inset: 15px 0;
+        background: var(--trait);
+        border-radius: 2px;
+      }
+      .fait {
+        position: absolute;
+        left: 0;
+        top: 15px;
+        height: 4px;
+        background: var(--encre);
+        border-radius: 2px;
+      }
+      .cran {
+        position: absolute;
+        top: 9px;
+        width: 2px;
+        height: 16px;
+        margin-left: -1px;
+        background: var(--doux);
+      }
+      .chap {
+        position: absolute;
+        top: 3px;
+        width: 2px;
+        height: 28px;
+        margin-left: -1px;
+        background: var(--or);
+      }
+      .curseur {
+        position: absolute;
+        top: 9px;
+        width: 16px;
+        height: 16px;
+        margin-left: -8px;
+        border-radius: 50%;
+        background: var(--encre);
+      }
+      .commandes {
+        display: grid;
+        grid-template-columns: 1fr 0.8fr 1.3fr 0.8fr 1fr;
+        gap: 6px;
+      }
+      .ou {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        color: var(--doux);
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+      }
+      .carte {
+        display: grid;
+        gap: 8px;
+        align-content: start;
+      }
+      .carte h2 {
+        font-size: 20px;
+        line-height: 1.15;
+      }
+      .carte .quoi {
+        color: var(--doux);
+        font-size: 15px;
+      }
+      .rang {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .rang button {
+        flex: 1 1 0;
+      }
+      .titre {
+        font-size: 13px;
+        color: var(--doux);
+        font-weight: 600;
+      }
+      .force {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 6px;
+        align-items: center;
+      }
+      .force span {
+        text-align: center;
+        min-width: 88px;
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+      }
+      textarea {
+        width: 100%;
+        font-size: 16px;
+        line-height: 1.35;
+        font-family: inherit;
+        color: inherit;
+        background: #fff;
+        border: 1.5px solid var(--trait);
+        border-radius: 9px;
+        padding: 8px 10px;
+        resize: vertical;
+      }
+      .bas {
+        grid-column: 1 / -1;
+        display: grid;
+        gap: 14px;
+      }
+      .bas h2 {
+        font-size: 20px;
+        border-top: 1px solid var(--trait);
+        padding-top: 14px;
+      }
+      .liste {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 6px;
+      }
+      .liste button {
+        width: 100%;
+        text-align: left;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+        border-color: var(--trait);
+      }
+      .liste button.la {
+        border-color: var(--encre);
+      }
+      .liste small {
+        font-weight: 600;
+        font-size: 13px;
+        white-space: nowrap;
+        color: var(--doux);
+      }
+      .liste small.garder {
+        color: var(--vert);
+      }
+      .liste small.changer {
+        color: var(--rouge);
+      }
+      #dit {
+        min-height: 1.4em;
+        color: var(--doux);
+        font-size: 15px;
+      }
+      @media (min-width: 560px) and (orientation: landscape) {
+        .page {
+          grid-template-columns: minmax(0, min(58%, calc((100svh - 128px) * 1.78))) minmax(0, 1fr);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .passe {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <section class="gauche" aria-label="Le film du vol">
+        <div class="film">
+          <video id="film" src="film.mp4#t=0.1" playsinline preload="metadata"></video>
+          <div class="passe" id="passe"></div>
+        </div>
+        <div
+          class="frise"
+          id="frise"
+          role="slider"
+          tabindex="0"
+          aria-label="Avancer ou reculer dans le film"
+          aria-valuemin="0"
+        >
+          <div class="fait" id="fait"></div>
+          <div class="curseur" id="curseur"></div>
+        </div>
+        <div class="commandes">
+          <button id="precedent" aria-label="Son précédent">◂ Son</button>
+          <button id="recule" aria-label="Reculer de cinq secondes">−5 s</button>
+          <button id="lecture" class="plein">Lecture</button>
+          <button id="avance" aria-label="Avancer de cinq secondes">+5 s</button>
+          <button id="suivant" aria-label="Son suivant">Son ▸</button>
+        </div>
+        <div class="ou"><span id="chapitre"></span><span id="temps"></span></div>
+      </section>
+      <section class="carte" id="carte" aria-label="Le son en cours">
+        <div>
+          <h2 id="nom"></h2>
+          <p class="quoi" id="quoi"></p>
+        </div>
+        <div>
+          <p class="titre">L’écouter seul, à sa force du jeu</p>
+          <div class="rang" id="seul"></div>
+        </div>
+        <div>
+          <p class="titre">Sa force</p>
+          <div class="force">
+            <button id="moins">Moins fort</button><span id="force"></span
+            ><button id="plus">Plus fort</button>
+          </div>
+        </div>
+        <div class="rang">
+          <button id="garder">Garder</button><button id="changer">À changer</button>
+        </div>
+        <textarea
+          id="note"
+          rows="1"
+          placeholder="Une remarque, si tu veux"
+          aria-label="Une remarque sur ce son"
+        ></textarea>
+      </section>
+      <section class="bas">
+        <h2>Tous les sons</h2>
+        <p class="quoi">Touche un son : le film y va, et sa fiche s’ouvre.</p>
+        <ul class="liste" id="liste"></ul>
+        <h2>Mon message</h2>
+        <p class="quoi">
+          Tes avis sont gardés sur ce téléphone. Quand tu as fini, copie ce message et colle-le dans
+          la conversation.
+        </p>
+        <textarea id="message" rows="8" readonly aria-label="Le message à copier"></textarea>
+        <div class="rang"><button id="copier" class="plein">Copier le message</button></div>
+        <p id="dit" role="status"></p>
+      </section>
+    </main>
+    <script>
+      'use strict';
+      const D = {"sons":[{"cle":"pluie","n":"9","nom":"Pluie d’automne","quoi":"Une pluie fine, sous tout l’automne.","tient":true,"fichiers":[{"f":"pluie.mp3","v":0.473}]},{"cle":"vent","n":"8","nom":"Vent d’automne","quoi":"Le vent du vol et ses rafales, avec la pluie.","tient":true,"fichiers":[{"f":"vent.mp3","v":0.274}]},{"cle":"porte","n":"21","nom":"Porte franchie","quoi":"Un carillon de bois effleuré.","fichiers":[{"f":"bruits/porte-1.mp3","v":0.682},{"f":"bruits/porte-2.mp3","v":0.682},{"f":"bruits/porte-3.mp3","v":0.682},{"f":"bruits/porte-4.mp3","v":0.682},{"f":"bruits/porte-5.mp3","v":0.682}]},{"cle":"multiplicateur","n":"32","nom":"Multiplicateur","quoi":"Une étoffe qui bat, un battement de plus à chaque niveau.","fichiers":[{"f":"bruits/multiplicateur-1.mp3","v":0.394,"nom":"×2"},{"f":"bruits/multiplicateur-2.mp3","v":0.394,"nom":"×3"},{"f":"bruits/multiplicateur-3.mp3","v":0.394,"nom":"×4"},{"f":"bruits/multiplicateur-4.mp3","v":0.394,"nom":"×5"}]},{"cle":"meche","n":"25","nom":"Mèche de la bombe","quoi":"Une petite flamme qui monte.","tient":true,"fichiers":[{"f":"bruits/meche-1.mp3","v":0.136}]},{"cle":"eclat","n":"25","nom":"Bombe qui éclate","quoi":"Un pétard bref.","fichiers":[{"f":"bruits/eclat-1.mp3","v":0.73},{"f":"bruits/eclat-2.mp3","v":0.73},{"f":"bruits/eclat-3.mp3","v":0.73}]},{"cle":"choc","n":"19","nom":"Choc, cœur perdu","quoi":"Un tambour étouffé ; la pluie et le vent s’assourdissent.","fichiers":[{"f":"bruits/choc-1.mp3","v":0.171},{"f":"bruits/choc-2.mp3","v":0.171}]},{"cle":"coeur","n":"30","nom":"Cœur ramassé","quoi":"Deux coups feutrés, comme un cœur qui bat.","fichiers":[{"f":"bruits/coeur-1.mp3","v":0.412},{"f":"bruits/coeur-2.mp3","v":0.412}]},{"cle":"ralenti","n":"35","nom":"Ralenti","quoi":"Une corde qui tourne de plus en plus lentement.","fichiers":[{"f":"bruits/ralenti-1.mp3","v":0.267}]},{"cle":"bouclier","n":"37","nom":"Bouclier","quoi":"Une grande aile qui s’ouvre, puis le vent.","fichiers":[{"f":"bruits/bouclier-1.mp3","v":0.57}]},{"cle":"trou","n":"66","nom":"Trou noir","quoi":"Un grondement de caverne, tant qu’il est là.","tient":true,"fichiers":[{"f":"bruits/trou-1.mp3","v":0.289}]},{"cle":"loterie","n":"40","nom":"Loterie prise","quoi":"Un bois se tend, un silence, puis il cède.","fichiers":[{"f":"bruits/loterie-1.mp3","v":0.353}]},{"cle":"nuee","n":"42","nom":"La nuée passe, le nom paraît","quoi":"Des perles et des graines qui roulent.","fichiers":[{"f":"bruits/nuee-1.mp3","v":0.213}]},{"cle":"cran","n":"44","nom":"Molette, à chaque cran","quoi":"Le bord d’une carte sous le pouce.","fichiers":[{"f":"bruits/cran-1.mp3","v":0.406},{"f":"bruits/cran-2.mp3","v":0.406},{"f":"bruits/cran-3.mp3","v":0.406},{"f":"bruits/cran-4.mp3","v":0.406}]},{"cle":"jouer","n":"45","nom":"« Jouer »","quoi":"Une petite boîte de bois qu’on referme.","fichiers":[{"f":"bruits/jouer-1.mp3","v":0.435}]},{"cle":"passage","n":"46","nom":"Passage vers le mini-jeu","quoi":"Une grande page qu’on tourne.","fichiers":[{"f":"bruits/passage-1.mp3","v":0.3209}]},{"cle":"juste","n":"47","nom":"Bonne réponse","quoi":"Un bois posé dans un bol.","fichiers":[{"f":"bruits/juste-1.mp3","v":0.493},{"f":"bruits/juste-2.mp3","v":0.493},{"f":"bruits/juste-3.mp3","v":0.493}]},{"cle":"gagne","n":"53","nom":"Mini-jeu gagné, les confettis","quoi":"Une poignée de papiers lancée en l’air.","fichiers":[{"f":"bruits/gagne-1.mp3","v":0.347}]},{"cle":"mise","n":"55","nom":"La mise se verse","quoi":"Des noix versées dans un bol.","fichiers":[{"f":"bruits/mise-1.mp3","v":0.286,"nom":"Gagné"},{"f":"bruits/mise-2.mp3","v":0.286,"nom":"Un reste"}]},{"cle":"faux","n":"48","nom":"Mauvaise réponse","quoi":"Le bol qu’on repose.","fichiers":[{"f":"bruits/faux-1.mp3","v":0.344},{"f":"bruits/faux-2.mp3","v":0.344},{"f":"bruits/faux-3.mp3","v":0.344}]},{"cle":"passe","n":"51","nom":"« Je passe »","quoi":"Une carte qu’on écarte.","fichiers":[{"f":"bruits/passe-1.mp3","v":0.2728},{"f":"bruits/passe-2.mp3","v":0.2728},{"f":"bruits/passe-3.mp3","v":0.2728}]},{"cle":"manque","n":"54","nom":"Mini-jeu manqué, la carte brûle","quoi":"Un souffle sur la braise.","fichiers":[{"f":"bruits/manque-1.mp3","v":0.2477}]},{"cle":"pendule","n":"49","nom":"Les dernières secondes","quoi":"Une pendule, cinq coups, un peu plus près à chaque fois.","fichiers":[{"f":"bruits/pendule-1.mp3","v":0.181}]},{"cle":"ecoule","n":"50","nom":"Temps écoulé","quoi":"Un gros livre qu’on referme.","fichiers":[{"f":"bruits/ecoule-1.mp3","v":0.3387}]},{"cle":"acoup","n":"76","nom":"À-coup de la grande cassure","quoi":"De la roche qui cède, un peu plus à chaque coup.","fichiers":[{"f":"bruits/acoup-1.mp3","v":0.957,"nom":"1er"},{"f":"bruits/acoup-2.mp3","v":0.957,"nom":"2e"},{"f":"bruits/acoup-3.mp3","v":0.957,"nom":"3e"}]},{"cle":"hiver-fond","n":"11a","nom":"Fond de l’hiver","quoi":"Un vent froid qui file très loin.","tient":true,"fichiers":[{"f":"saisons/hiver-fond-1.mp3","v":0.22168},{"f":"saisons/hiver-fond-2.mp3","v":0.21518}]},{"cle":"hiver-passage","n":"11b","nom":"Coup de bise","quoi":"Une bise fine, avec les plus forts coups de vent.","fichiers":[{"f":"saisons/hiver-passage-1.mp3","v":0.1546},{"f":"saisons/hiver-passage-2.mp3","v":0.1546},{"f":"saisons/hiver-passage-3.mp3","v":0.1546}]},{"cle":"printemps-fond","n":"12a","nom":"Fond du printemps","quoi":"Une brise dans de jeunes feuilles.","tient":true,"fichiers":[{"f":"saisons/printemps-fond-1.mp3","v":0.16707},{"f":"saisons/printemps-fond-2.mp3","v":0.13898}]},{"cle":"printemps-passage","n":"12b","nom":"Oiseaux au loin","quoi":"Un merle, parfois une tourterelle.","fichiers":[{"f":"saisons/printemps-passage-1.mp3","v":0.0855},{"f":"saisons/printemps-passage-2.mp3","v":0.0855},{"f":"saisons/printemps-passage-3.mp3","v":0.0855},{"f":"saisons/printemps-passage-4.mp3","v":0.0855},{"f":"saisons/printemps-passage-5.mp3","v":0.0855}]},{"cle":"ete-fond","n":"13a","nom":"Fond de l’été","quoi":"De petites vagues sur la grève, et l’air tiède.","tient":true,"fichiers":[{"f":"saisons/ete-fond-1.mp3","v":0.39075},{"f":"saisons/ete-fond-2.mp3","v":0.10434}]},{"cle":"ete-passage","n":"13b","nom":"Mouettes","quoi":"Un long appel, du côté où on les voit.","fichiers":[{"f":"saisons/ete-passage-1.mp3","v":0.0646},{"f":"saisons/ete-passage-2.mp3","v":0.0646},{"f":"saisons/ete-passage-3.mp3","v":0.0646},{"f":"saisons/ete-passage-4.mp3","v":0.0646}]},{"cle":"poussiere","n":"87","nom":"Fin du vol, Zéphyr en poussière","quoi":"Des grains qui roulent et s’épuisent.","fichiers":[{"f":"bruits/poussiere-1.mp3","v":0.144}]}],"reperes":[{"t":0,"cle":"pluie","i":0},{"t":5,"cle":"vent","i":0},{"t":18.63,"cle":"porte","i":0},{"t":25.1,"cle":"porte","i":2},{"t":31.57,"cle":"porte","i":4},{"t":37.9,"cle":"multiplicateur","i":0},{"t":43.63,"cle":"multiplicateur","i":1},{"t":49.37,"cle":"multiplicateur","i":2},{"t":55.1,"cle":"multiplicateur","i":3},{"t":58.93,"cle":"meche","i":0},{"t":60.43,"cle":"eclat","i":1},{"t":68.17,"cle":"choc","i":0},{"t":75.97,"cle":"coeur","i":0},{"t":79,"cle":"ralenti","i":0},{"t":88.73,"cle":"bouclier","i":0},{"t":98.03,"cle":"trou","i":0},{"t":123.6,"cle":"loterie","i":0},{"t":127.68,"cle":"nuee","i":0},{"t":133.93,"cle":"cran","i":2},{"t":136.1,"cle":"cran","i":0},{"t":138.07,"cle":"jouer","i":0},{"t":139.09,"cle":"passage","i":0},{"t":142.63,"cle":"juste","i":0},{"t":146.43,"cle":"juste","i":2},{"t":150.23,"cle":"juste","i":1},{"t":152.25,"cle":"gagne","i":0},{"t":153.55,"cle":"mise","i":0},{"t":165.13,"cle":"loterie","i":0},{"t":169.22,"cle":"nuee","i":0},{"t":175.57,"cle":"cran","i":3},{"t":177.63,"cle":"cran","i":0},{"t":179.4,"cle":"jouer","i":0},{"t":180.7,"cle":"passage","i":0},{"t":183.13,"cle":"juste","i":0},{"t":187.13,"cle":"faux","i":2},{"t":192.83,"cle":"passe","i":0},{"t":195.05,"cle":"manque","i":0},{"t":196.35,"cle":"mise","i":1},{"t":207.53,"cle":"pendule","i":0},{"t":212.53,"cle":"ecoule","i":0},{"t":214.75,"cle":"manque","i":0},{"t":225.3,"cle":"acoup","i":0},{"t":229.3,"cle":"acoup","i":1},{"t":233.23,"cle":"acoup","i":2},{"t":240.87,"cle":"hiver-fond","i":0},{"t":261.93,"cle":"hiver-passage","i":0},{"t":267.83,"cle":"printemps-fond","i":0},{"t":271.03,"cle":"printemps-passage","i":4},{"t":300.13,"cle":"printemps-passage","i":2},{"t":304.93,"cle":"ete-fond","i":0},{"t":317.6,"cle":"ete-passage","i":2},{"t":326.67,"cle":"choc","i":0},{"t":327.97,"cle":"poussiere","i":0}],"chapitres":[{"t":0,"titre":"Automne, la nuit"},{"t":96.46666666666667,"titre":"Le trou noir"},{"t":117.2,"titre":"La loterie et un mini-jeu gagné"},{"t":158.73333333333332,"titre":"La loterie dorée et un mini-jeu manqué"},{"t":201.53333333333336,"titre":"Le temps écoulé"},{"t":220.79999999999998,"titre":"La grande cassure"},{"t":238.16666666666669,"titre":"L’hiver"},{"t":267.8,"titre":"Le printemps"},{"t":304.90000000000003,"titre":"L’été"},{"t":322.63333333333213,"titre":"La fin du vol"}],"duree":337.7};
+      const $ = (id) => document.getElementById(id);
+      const film = $('film');
+      /* on arrive un peu avant le son, pour l'entendre venir */
+      const AVANT = 1.5;
+      /* un cran de force vaut 2 dB, comme sur les pages d'ecoute precedentes */
+      const cran = (n) => Math.pow(10, (n * 2) / 20);
+      const son = (cle) => D.sons.find((s) => s.cle === cle);
+
+      /* ---- ce que l'auteur a dit ---- */
+      const CLE = 'zephyr-film-des-sons';
+      let avis = {};
+      try {
+        avis = JSON.parse(localStorage.getItem(CLE) || '{}');
+      } catch {
+        /* rien de garde */
+      }
+      const garderAvis = () => {
+        try {
+          localStorage.setItem(CLE, JSON.stringify(avis));
+        } catch {
+          /* prive */
+        }
+      };
+      const dit = (cle) => avis[cle] || {};
+      const juge = (a) => !!(a.verdict || a.force || (a.note || '').trim());
+      const enForce = (n) =>
+        n
+          ? `${n > 0 ? 'plus fort' : 'moins fort'} de ${Math.abs(n)} cran${Math.abs(n) > 1 ? 's' : ''}`
+          : '';
+      const enMots = (a) =>
+        [
+          a.verdict === 'garder' ? 'garder' : a.verdict === 'changer' ? 'à changer' : '',
+          enForce(a.force),
+        ]
+          .filter(Boolean)
+          .join(', ');
+
+      /* ---- la fiche ---- */
+      let cle = D.sons[0].cle;
+      function fiche(neuve) {
+        if (neuve) {
+          cle = neuve;
+          dernier = son(cle).tient ? -1 : 0;
+          taire();
+        }
+        const s = son(cle),
+          a = dit(cle);
+        if (neuve || !$('nom').textContent) {
+          $('nom').textContent = s.nom;
+          $('quoi').textContent = s.quoi;
+          $('note').value = a.note || '';
+          const seuls = s.tient
+            ? [{ nom: 'Écouter', i: -1 }]
+            : s.fichiers.map((f, i) => ({
+                nom: f.nom || (s.fichiers.length > 1 ? String(i + 1) : 'Écouter'),
+                i,
+              }));
+          $('seul').replaceChildren(
+            ...seuls.map(({ nom, i }) => {
+              const b = document.createElement('button');
+              b.textContent = nom;
+              if (/^\d$/.test(nom)) b.setAttribute('aria-label', `Variante ${nom}`);
+              b.onclick = () => ecouter(i, b);
+              return b;
+            }),
+          );
+        }
+        $('force').textContent = a.force
+          ? `${a.force > 0 ? '+' : '−'}${Math.abs(a.force)} cran${Math.abs(a.force) > 1 ? 's' : ''}`
+          : 'comme au jeu';
+        for (const v of ['garder', 'changer'])
+          $(v).setAttribute('aria-pressed', String(a.verdict === v));
+        for (const b of $('liste').querySelectorAll('button')) {
+          const x = dit(b.dataset.cle),
+            m = b.querySelector('small');
+          b.classList.toggle('la', b.dataset.cle === cle);
+          m.textContent = enMots(x) || ((x.note || '').trim() ? 'remarque' : '');
+          m.className = x.verdict || '';
+        }
+        message();
+      }
+      function noter(quoi) {
+        film.pause();
+        const a = { ...dit(cle), ...quoi };
+        if (juge(a)) avis[cle] = a;
+        else delete avis[cle];
+        garderAvis();
+        fiche();
+      }
+      function message() {
+        const dits = D.sons.filter((s) => juge(dit(s.cle)));
+        const reste = D.sons.filter((s) => !juge(dit(s.cle)));
+        const lignes = dits.map((s) => {
+          const a = dit(s.cle),
+            note = (a.note || '').trim();
+          return `${s.n}. ${s.nom} : ${[enMots(a), note && `« ${note} »`].filter(Boolean).join(' ; ')}`;
+        });
+        $('message').value = dits.length
+          ? `Mes avis sur les sons (${dits.length} sur ${D.sons.length})\n${lignes.join('\n')}${reste.length ? `\nSans avis : ${reste.map((s) => s.nom).join(', ')}` : ''}`
+          : 'Pas encore d’avis.';
+        $('copier').disabled = !dits.length;
+      }
+      $('garder').onclick = () => noter({ verdict: dit(cle).verdict === 'garder' ? '' : 'garder' });
+      $('changer').onclick = () =>
+        noter({ verdict: dit(cle).verdict === 'changer' ? '' : 'changer' });
+      const forcer = (n) => {
+        noter({ force: Math.max(-6, Math.min(6, (dit(cle).force || 0) + n)) });
+        ecouter(dernier);
+      };
+      $('moins').onclick = () => forcer(-1);
+      $('plus').onclick = () => forcer(1);
+      $('note').onfocus = () => film.pause();
+      $('note').oninput = () => noter({ note: $('note').value });
+      $('copier').onclick = async () => {
+        const m = $('message');
+        let fait = false;
+        try {
+          await navigator.clipboard.writeText(m.value);
+          fait = true;
+        } catch {
+          m.focus();
+          m.setSelectionRange(0, m.value.length);
+          fait = document.execCommand('copy');
+        }
+        $('dit').textContent = fait
+          ? 'Copié. Colle-le dans la conversation, et vérifie qu’il n’est pas vide avant d’envoyer.'
+          : 'La copie n’a pas marché : garde le doigt sur le message, puis « Tout sélectionner » et « Copier ».';
+      };
+
+      /* ---- l'ecoute seule ---- */
+      let ctx = null,
+        joue = [],
+        bouton = null,
+        dernier = -1,
+        demande = 0;
+      const tampons = new Map();
+      function taire() {
+        demande++;
+        for (const { s, g } of joue) {
+          try {
+            g.gain.setTargetAtTime(0, ctx.currentTime, 0.04);
+            s.stop(ctx.currentTime + 0.25);
+          } catch {
+            /* deja fini */
+          }
+        }
+        joue = [];
+        if (bouton) bouton.setAttribute('aria-pressed', 'false');
+        bouton = null;
+      }
+      async function ecouter(i, b) {
+        const encore = b && b === bouton;
+        taire();
+        if (encore) return;
+        film.pause();
+        dernier = i;
+        const moi = demande;
+        if (navigator.audioSession) navigator.audioSession.type = 'playback';
+        ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+        ctx.resume();
+        const s = son(cle),
+          force = cran(dit(cle).force || 0);
+        const choisis = i < 0 ? s.fichiers : [s.fichiers[i]];
+        bouton = b || $('seul').children[Math.max(0, i)];
+        bouton.setAttribute('aria-pressed', 'true');
+        try {
+          const prets = await Promise.all(
+            choisis.map(async ({ f }) => {
+              if (!tampons.has(f)) {
+                const r = await fetch(f);
+                if (!r.ok) throw new Error(f);
+                tampons.set(
+                  f,
+                  await new Promise((ok, ko) =>
+                    r
+                      .arrayBuffer()
+                      .then((o) => ctx.decodeAudioData(o, ok, ko))
+                      .catch(ko),
+                  ),
+                );
+              }
+              return tampons.get(f);
+            }),
+          );
+          if (moi !== demande) return;
+          prets.forEach((t, k) => {
+            const src = ctx.createBufferSource(),
+              g = ctx.createGain();
+            src.buffer = t;
+            if (s.tient) {
+              src.loop = true;
+              src.loopStart = Math.min(0.5, t.duration / 4);
+              src.loopEnd = t.duration - Math.min(0.5, t.duration / 4);
+            }
+            g.gain.value = choisis[k].v * force;
+            src.connect(g).connect(ctx.destination);
+            src.start(0, s.tient ? src.loopStart : 0);
+            src.onended = () => {
+              if (moi === demande) taire();
+            };
+            joue.push({ s: src, g });
+          });
+        } catch {
+          if (moi === demande) {
+            taire();
+            $('quoi').textContent =
+              'Ce son n’a pas pu se charger. Vérifie le réseau, puis réessaie.';
+          }
+        }
+      }
+
+      /* ---- le film ---- */
+      const duree = () => film.duration || D.duree;
+      const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+      const aller = (t) => {
+        film.currentTime = Math.max(0, Math.min(duree() - 0.1, t));
+        suivre();
+      };
+      /* un repere par son : les portes de suite n'en font qu'un */
+      const arrets = D.reperes.filter((r, i) => i === 0 || D.reperes[i - 1].cle !== r.cle);
+      const arret = (r) => Math.max(0, r.t - AVANT);
+      let vu = -1,
+        tenue = null;
+      function suivre() {
+        const t = film.currentTime;
+        $('fait').style.width = $('curseur').style.left = `${(100 * t) / duree()}%`;
+        $('temps').textContent = `${mmss(t)} / ${mmss(duree())}`;
+        $('frise').setAttribute('aria-valuemax', String(Math.round(duree())));
+        $('frise').setAttribute('aria-valuenow', String(Math.round(t)));
+        $('frise').setAttribute('aria-valuetext', mmss(t));
+        $('chapitre').textContent = (
+          D.chapitres.filter((c) => c.t <= t + 0.05).pop() || D.chapitres[0]
+        ).titre;
+        let k = -1;
+        D.reperes.forEach((r, i) => {
+          if (r.t <= t + 0.05) k = i;
+        });
+        const r = D.reperes[k];
+        $('passe').classList.toggle('la', !!r && t - r.t < 2.4);
+        if (r) $('passe').textContent = son(r.cle).nom;
+        /* le joueur vient de demander un son : sa fiche reste jusqu'a ce que le film y soit */
+        if (tenue !== null && t < tenue - 0.05 && t > tenue - AVANT - 0.6) return;
+        tenue = null;
+        if (k !== vu) {
+          vu = k;
+          if (r && r.cle !== cle) fiche(r.cle);
+        }
+      }
+      const vers = (r) => {
+        if (!r) return;
+        taire();
+        tenue = r.t;
+        vu = -1;
+        if (r.cle !== cle) fiche(r.cle);
+        aller(arret(r));
+      };
+      const lancer = () => {
+        taire();
+        if (navigator.audioSession) navigator.audioSession.type = 'playback';
+        film.play().catch(() => {});
+      };
+      $('lecture').onclick = () => (film.paused ? lancer() : film.pause());
+      $('film').onclick = () => $('lecture').click();
+      film.onplay = () => {
+        $('lecture').textContent = 'Pause';
+      };
+      film.onpause = () => {
+        $('lecture').textContent = 'Lecture';
+      };
+      $('recule').onclick = () => {
+        tenue = null;
+        aller(film.currentTime - 5);
+      };
+      $('avance').onclick = () => {
+        tenue = null;
+        aller(film.currentTime + 5);
+      };
+      /* le son ou l'on est : celui qu'on vient de demander, sinon le dernier passe */
+      const rang = () => {
+        const t = tenue ?? film.currentTime + 0.05;
+        let k = -1;
+        arrets.forEach((r, i) => {
+          if (r.t <= t) k = i;
+        });
+        return k;
+      };
+      $('suivant').onclick = () => vers(arrets[rang() + 1]);
+      $('precedent').onclick = () => {
+        const k = rang();
+        vers(arrets[Math.max(0, k - 1)]);
+      };
+      const tic = () => {
+        if (!film.paused) suivre();
+        requestAnimationFrame(tic);
+      };
+      requestAnimationFrame(tic);
+      for (const e of ['loadedmetadata', 'seeked', 'timeupdate', 'ended'])
+        film.addEventListener(e, suivre);
+
+      const frise = $('frise');
+      for (const [liste, classe] of [
+        [arrets, 'cran'],
+        [D.chapitres, 'chap'],
+      ])
+        for (const r of liste) {
+          const c = document.createElement('div');
+          c.className = classe;
+          c.style.left = `${(100 * r.t) / D.duree}%`;
+          frise.insertBefore(c, $('curseur'));
+        }
+      let glisse = false;
+      const auDoigt = (e) => {
+        const b = frise.getBoundingClientRect();
+        tenue = null;
+        aller(((e.clientX - b.left) / b.width) * duree());
+      };
+      frise.onpointerdown = (e) => {
+        glisse = true;
+        frise.setPointerCapture(e.pointerId);
+        auDoigt(e);
+      };
+      frise.onpointermove = (e) => {
+        if (glisse) auDoigt(e);
+      };
+      frise.onpointerup = frise.onpointercancel = () => {
+        glisse = false;
+      };
+      frise.onkeydown = (e) => {
+        const d = { ArrowLeft: -5, ArrowRight: 5 }[e.key];
+        if (d) {
+          e.preventDefault();
+          tenue = null;
+          aller(film.currentTime + d);
+        }
+      };
+
+      $('liste').append(
+        ...D.sons.map((s) => {
+          const li = document.createElement('li'),
+            b = document.createElement('button'),
+            n = document.createElement('span'),
+            m = document.createElement('small');
+          b.dataset.cle = s.cle;
+          n.textContent = s.nom;
+          b.append(n, m);
+          b.onclick = () => {
+            vers(D.reperes.find((r) => r.cle === s.cle));
+            lancer();
+            scrollTo({ top: 0 });
+          };
+          li.append(b);
+          return li;
+        }),
+      );
+      fiche();
+      suivre();
+    </script>
+  </body>
+</html>
