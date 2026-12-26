@@ -87,6 +87,13 @@
         background: #9aa3ae;
         border-radius: 6px;
       }
+      .versions {
+        margin: 4px 0 8px;
+      }
+      .commandes button {
+        padding: 6px 4px;
+        white-space: nowrap;
+      }
       .passe {
         position: absolute;
         left: 50%;
@@ -266,7 +273,7 @@
       }
       @media (min-width: 560px) and (orientation: landscape) {
         .page {
-          grid-template-columns: minmax(0, min(58%, calc((100svh - 128px) * 1.78))) minmax(0, 1fr);
+          grid-template-columns: minmax(0, min(58%, calc((100svh - 204px) * 1.78))) minmax(0, 1fr);
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -279,8 +286,13 @@
   <body>
     <main class="page">
       <section class="gauche" aria-label="Le film du vol">
+        <p class="titre">Les bruits : A, enveloppés ; B, presque sans impact</p>
+        <div class="rang versions" id="versions">
+          <button data-v="0">Actuels</button><button data-v="A">A</button
+          ><button data-v="B">B</button>
+        </div>
         <div class="film">
-          <video id="film" src="film.mp4#t=0.1" playsinline preload="metadata"></video>
+          <video id="film" playsinline preload="metadata"></video>
           <div class="passe" id="passe"></div>
         </div>
         <div
@@ -307,6 +319,7 @@
         <div>
           <h2 id="nom"></h2>
           <p class="quoi" id="quoi"></p>
+          <p class="titre" id="deux" hidden>Ce son a deux versions adoucies : change de version au-dessus du film.</p>
         </div>
         <div>
           <p class="titre">L’écouter seul, à sa force du jeu</p>
@@ -345,7 +358,20 @@
     </main>
     <script>
       'use strict';
-      const D = {"sons":[{"cle":"pluie","n":"9","nom":"Pluie d’automne","quoi":"Une pluie fine, sous tout l’automne.","tient":true,"fichiers":[{"f":"pluie.mp3","v":0.473}]},{"cle":"vent","n":"8","nom":"Vent d’automne","quoi":"Le vent du vol et ses rafales, avec la pluie.","tient":true,"fichiers":[{"f":"vent.mp3","v":0.274}]},{"cle":"porte","n":"21","nom":"Porte franchie","quoi":"Un carillon de bois effleuré.","fichiers":[{"f":"bruits/porte-1.mp3","v":0.682},{"f":"bruits/porte-2.mp3","v":0.682},{"f":"bruits/porte-3.mp3","v":0.682},{"f":"bruits/porte-4.mp3","v":0.682},{"f":"bruits/porte-5.mp3","v":0.682}]},{"cle":"multiplicateur","n":"32","nom":"Multiplicateur","quoi":"Une étoffe qui bat, un battement de plus à chaque niveau.","fichiers":[{"f":"bruits/multiplicateur-1.mp3","v":0.394,"nom":"×2"},{"f":"bruits/multiplicateur-2.mp3","v":0.394,"nom":"×3"},{"f":"bruits/multiplicateur-3.mp3","v":0.394,"nom":"×4"},{"f":"bruits/multiplicateur-4.mp3","v":0.394,"nom":"×5"}]},{"cle":"meche","n":"25","nom":"Mèche de la bombe","quoi":"Une petite flamme qui monte.","tient":true,"fichiers":[{"f":"bruits/meche-1.mp3","v":0.136}]},{"cle":"eclat","n":"25","nom":"Bombe qui éclate","quoi":"Un pétard bref.","fichiers":[{"f":"bruits/eclat-1.mp3","v":0.73},{"f":"bruits/eclat-2.mp3","v":0.73},{"f":"bruits/eclat-3.mp3","v":0.73}]},{"cle":"choc","n":"19","nom":"Choc, cœur perdu","quoi":"Un tambour étouffé ; la pluie et le vent s’assourdissent.","fichiers":[{"f":"bruits/choc-1.mp3","v":0.171},{"f":"bruits/choc-2.mp3","v":0.171}]},{"cle":"coeur","n":"30","nom":"Cœur ramassé","quoi":"Deux coups feutrés, comme un cœur qui bat.","fichiers":[{"f":"bruits/coeur-1.mp3","v":0.412},{"f":"bruits/coeur-2.mp3","v":0.412}]},{"cle":"ralenti","n":"35","nom":"Ralenti","quoi":"Une corde qui tourne de plus en plus lentement.","fichiers":[{"f":"bruits/ralenti-1.mp3","v":0.267}]},{"cle":"bouclier","n":"37","nom":"Bouclier","quoi":"Une grande aile qui s’ouvre, puis le vent.","fichiers":[{"f":"bruits/bouclier-1.mp3","v":0.57}]},{"cle":"trou","n":"66","nom":"Trou noir","quoi":"Un grondement de caverne, tant qu’il est là.","tient":true,"fichiers":[{"f":"bruits/trou-1.mp3","v":0.289}]},{"cle":"loterie","n":"40","nom":"Loterie prise","quoi":"Un bois se tend, un silence, puis il cède.","fichiers":[{"f":"bruits/loterie-1.mp3","v":0.353}]},{"cle":"nuee","n":"42","nom":"La nuée passe, le nom paraît","quoi":"Des perles et des graines qui roulent.","fichiers":[{"f":"bruits/nuee-1.mp3","v":0.213}]},{"cle":"cran","n":"44","nom":"Molette, à chaque cran","quoi":"Le bord d’une carte sous le pouce.","fichiers":[{"f":"bruits/cran-1.mp3","v":0.406},{"f":"bruits/cran-2.mp3","v":0.406},{"f":"bruits/cran-3.mp3","v":0.406},{"f":"bruits/cran-4.mp3","v":0.406}]},{"cle":"jouer","n":"45","nom":"« Jouer »","quoi":"Une petite boîte de bois qu’on referme.","fichiers":[{"f":"bruits/jouer-1.mp3","v":0.435}]},{"cle":"passage","n":"46","nom":"Passage vers le mini-jeu","quoi":"Une grande page qu’on tourne.","fichiers":[{"f":"bruits/passage-1.mp3","v":0.3209}]},{"cle":"juste","n":"47","nom":"Bonne réponse","quoi":"Un bois posé dans un bol.","fichiers":[{"f":"bruits/juste-1.mp3","v":0.493},{"f":"bruits/juste-2.mp3","v":0.493},{"f":"bruits/juste-3.mp3","v":0.493}]},{"cle":"gagne","n":"53","nom":"Mini-jeu gagné, les confettis","quoi":"Une poignée de papiers lancée en l’air.","fichiers":[{"f":"bruits/gagne-1.mp3","v":0.347}]},{"cle":"mise","n":"55","nom":"La mise se verse","quoi":"Des noix versées dans un bol.","fichiers":[{"f":"bruits/mise-1.mp3","v":0.286,"nom":"Gagné"},{"f":"bruits/mise-2.mp3","v":0.286,"nom":"Un reste"}]},{"cle":"faux","n":"48","nom":"Mauvaise réponse","quoi":"Le bol qu’on repose.","fichiers":[{"f":"bruits/faux-1.mp3","v":0.344},{"f":"bruits/faux-2.mp3","v":0.344},{"f":"bruits/faux-3.mp3","v":0.344}]},{"cle":"passe","n":"51","nom":"« Je passe »","quoi":"Une carte qu’on écarte.","fichiers":[{"f":"bruits/passe-1.mp3","v":0.2728},{"f":"bruits/passe-2.mp3","v":0.2728},{"f":"bruits/passe-3.mp3","v":0.2728}]},{"cle":"manque","n":"54","nom":"Mini-jeu manqué, la carte brûle","quoi":"Un souffle sur la braise.","fichiers":[{"f":"bruits/manque-1.mp3","v":0.2477}]},{"cle":"pendule","n":"49","nom":"Les dernières secondes","quoi":"Une pendule, cinq coups, un peu plus près à chaque fois.","fichiers":[{"f":"bruits/pendule-1.mp3","v":0.181}]},{"cle":"ecoule","n":"50","nom":"Temps écoulé","quoi":"Un gros livre qu’on referme.","fichiers":[{"f":"bruits/ecoule-1.mp3","v":0.3387}]},{"cle":"acoup","n":"76","nom":"À-coup de la grande cassure","quoi":"De la roche qui cède, un peu plus à chaque coup.","fichiers":[{"f":"bruits/acoup-1.mp3","v":0.957,"nom":"1er"},{"f":"bruits/acoup-2.mp3","v":0.957,"nom":"2e"},{"f":"bruits/acoup-3.mp3","v":0.957,"nom":"3e"}]},{"cle":"hiver-fond","n":"11a","nom":"Fond de l’hiver","quoi":"Un vent froid qui file très loin.","tient":true,"fichiers":[{"f":"saisons/hiver-fond-1.mp3","v":0.22168},{"f":"saisons/hiver-fond-2.mp3","v":0.21518}]},{"cle":"hiver-passage","n":"11b","nom":"Coup de bise","quoi":"Une bise fine, avec les plus forts coups de vent.","fichiers":[{"f":"saisons/hiver-passage-1.mp3","v":0.1546},{"f":"saisons/hiver-passage-2.mp3","v":0.1546},{"f":"saisons/hiver-passage-3.mp3","v":0.1546}]},{"cle":"printemps-fond","n":"12a","nom":"Fond du printemps","quoi":"Un vent très bas, avec de vrais calmes.","tient":true,"fichiers":[{"f":"saisons/printemps-fond-1.mp3","v":0.10509},{"f":"saisons/printemps-fond-2.mp3","v":0.08133}]},{"cle":"printemps-passage","n":"12b","nom":"Oiseaux au loin","quoi":"Un merle, parfois une tourterelle.","fichiers":[{"f":"saisons/printemps-passage-1.mp3","v":0.0855},{"f":"saisons/printemps-passage-2.mp3","v":0.0855},{"f":"saisons/printemps-passage-3.mp3","v":0.0855},{"f":"saisons/printemps-passage-4.mp3","v":0.0855},{"f":"saisons/printemps-passage-5.mp3","v":0.0855}]},{"cle":"printemps-souffle","n":"12d","nom":"Souffle du printemps","quoi":"Une vraie rafale, avec le coup de vent qui emporte les pétales.","fichiers":[{"f":"saisons/printemps-souffle-1.mp3","v":0.17629},{"f":"saisons/printemps-souffle-2.mp3","v":0.17629},{"f":"saisons/printemps-souffle-3.mp3","v":0.17629},{"f":"saisons/printemps-souffle-4.mp3","v":0.17629},{"f":"saisons/printemps-souffle-5.mp3","v":0.17629}]},{"cle":"ete-fond","n":"13a","nom":"Fond de l’été","quoi":"De petites vagues sur la grève, et l’air tiède.","tient":true,"fichiers":[{"f":"saisons/ete-fond-1.mp3","v":0.39075},{"f":"saisons/ete-fond-2.mp3","v":0.10434}]},{"cle":"ete-passage","n":"13b","nom":"Mouettes","quoi":"Un long appel, du côté où on les voit.","fichiers":[{"f":"saisons/ete-passage-1.mp3","v":0.0646},{"f":"saisons/ete-passage-2.mp3","v":0.0646},{"f":"saisons/ete-passage-3.mp3","v":0.0646},{"f":"saisons/ete-passage-4.mp3","v":0.0646}]},{"cle":"poussiere","n":"87","nom":"Fin du vol, Zéphyr en poussière","quoi":"Des grains qui roulent et s’épuisent.","fichiers":[{"f":"bruits/poussiere-1.mp3","v":0.144}]}],"reperes":[{"t":0,"cle":"pluie","i":0},{"t":5,"cle":"vent","i":0},{"t":18.63,"cle":"porte","i":0},{"t":25.1,"cle":"porte","i":2},{"t":31.57,"cle":"porte","i":4},{"t":37.9,"cle":"multiplicateur","i":0},{"t":43.63,"cle":"multiplicateur","i":1},{"t":49.37,"cle":"multiplicateur","i":2},{"t":55.1,"cle":"multiplicateur","i":3},{"t":58.93,"cle":"meche","i":0},{"t":60.43,"cle":"eclat","i":1},{"t":68.17,"cle":"choc","i":0},{"t":75.97,"cle":"coeur","i":0},{"t":79,"cle":"ralenti","i":0},{"t":88.73,"cle":"bouclier","i":0},{"t":98.03,"cle":"trou","i":0},{"t":123.6,"cle":"loterie","i":0},{"t":127.68,"cle":"nuee","i":0},{"t":133.93,"cle":"cran","i":2},{"t":136.1,"cle":"cran","i":0},{"t":138.07,"cle":"jouer","i":0},{"t":139.09,"cle":"passage","i":0},{"t":142.63,"cle":"juste","i":0},{"t":146.43,"cle":"juste","i":2},{"t":150.23,"cle":"juste","i":1},{"t":152.25,"cle":"gagne","i":0},{"t":153.55,"cle":"mise","i":0},{"t":165.13,"cle":"loterie","i":0},{"t":169.22,"cle":"nuee","i":0},{"t":175.57,"cle":"cran","i":3},{"t":177.63,"cle":"cran","i":0},{"t":179.4,"cle":"jouer","i":0},{"t":180.7,"cle":"passage","i":0},{"t":183.13,"cle":"juste","i":0},{"t":187.13,"cle":"faux","i":2},{"t":192.83,"cle":"passe","i":0},{"t":195.05,"cle":"manque","i":0},{"t":196.35,"cle":"mise","i":1},{"t":207.53,"cle":"pendule","i":0},{"t":212.53,"cle":"ecoule","i":0},{"t":214.75,"cle":"manque","i":0},{"t":225.3,"cle":"acoup","i":0},{"t":229.3,"cle":"acoup","i":1},{"t":233.23,"cle":"acoup","i":2},{"t":240.87,"cle":"hiver-fond","i":0},{"t":261.93,"cle":"hiver-passage","i":0},{"t":267.83,"cle":"printemps-fond","i":0},{"t":272.87,"cle":"printemps-passage","i":2},{"t":275.53,"cle":"printemps-souffle","i":2},{"t":302.67,"cle":"printemps-souffle","i":3},{"t":309.53,"cle":"printemps-passage","i":0},{"t":317.57,"cle":"printemps-souffle","i":1},{"t":322.97,"cle":"ete-fond","i":0},{"t":335.63,"cle":"ete-passage","i":2},{"t":344.7,"cle":"choc","i":0},{"t":346,"cle":"poussiere","i":0}],"chapitres":[{"t":0,"titre":"Automne, la nuit"},{"t":96.46666666666667,"titre":"Le trou noir"},{"t":117.2,"titre":"La loterie et un mini-jeu gagné"},{"t":158.73333333333332,"titre":"La loterie dorée et un mini-jeu manqué"},{"t":201.53333333333336,"titre":"Le temps écoulé"},{"t":220.79999999999998,"titre":"La grande cassure"},{"t":238.16666666666669,"titre":"L’hiver"},{"t":267.8,"titre":"Le printemps"},{"t":322.93333333333334,"titre":"L’été"},{"t":340.66666666666544,"titre":"La fin du vol"}],"duree":355.73};
+      const D = {"sons":[{"cle":"pluie","n":"9","nom":"Pluie d’automne","quoi":"Une pluie fine, sous tout l’automne.","tient":true,"fichiers":[{"f":"pluie.mp3","v":0.473}]},{"cle":"vent","n":"8","nom":"Vent d’automne","quoi":"Le vent du vol et ses rafales, avec la pluie.","tient":true,"fichiers":[{"f":"vent.mp3","v":0.274}]},{"cle":"porte","n":"21","nom":"Porte franchie","quoi":"Un carillon de bois effleuré.","fichiers":[{"f":"bruits/porte-1.mp3","v":0.682},{"f":"bruits/porte-2.mp3","v":0.682},{"f":"bruits/porte-3.mp3","v":0.682},{"f":"bruits/porte-4.mp3","v":0.682},{"f":"bruits/porte-5.mp3","v":0.682}]},{"cle":"multiplicateur","n":"32","nom":"Multiplicateur","quoi":"Une étoffe qui bat, un battement de plus à chaque niveau.","fichiers":[{"f":"bruits/multiplicateur-1.mp3","v":0.394,"nom":"×2"},{"f":"bruits/multiplicateur-2.mp3","v":0.394,"nom":"×3"},{"f":"bruits/multiplicateur-3.mp3","v":0.394,"nom":"×4"},{"f":"bruits/multiplicateur-4.mp3","v":0.394,"nom":"×5"}]},{"cle":"meche","n":"25","nom":"Mèche de la bombe","quoi":"Une petite flamme qui monte.","tient":true,"fichiers":[{"f":"bruits/meche-1.mp3","v":0.136}]},{"cle":"eclat","n":"25","nom":"Bombe qui éclate","quoi":"Un pétard bref.","fichiers":[{"f":"bruits/eclat-1.mp3","v":0.73},{"f":"bruits/eclat-2.mp3","v":0.73},{"f":"bruits/eclat-3.mp3","v":0.73}]},{"cle":"choc","n":"19","nom":"Choc, cœur perdu","quoi":"Un tambour étouffé ; la pluie et le vent s’assourdissent.","fichiers":[{"f":"bruits/choc-1.mp3","v":0.171},{"f":"bruits/choc-2.mp3","v":0.171}]},{"cle":"coeur","n":"30","nom":"Cœur ramassé","quoi":"Deux coups feutrés, comme un cœur qui bat.","fichiers":[{"f":"bruits/coeur-1.mp3","v":0.412},{"f":"bruits/coeur-2.mp3","v":0.412}]},{"cle":"ralenti","n":"35","nom":"Ralenti","quoi":"Une corde qui tourne de plus en plus lentement.","fichiers":[{"f":"bruits/ralenti-1.mp3","v":0.267}]},{"cle":"bouclier","n":"37","nom":"Bouclier","quoi":"Une grande aile qui s’ouvre, puis le vent.","fichiers":[{"f":"bruits/bouclier-1.mp3","v":0.57}]},{"cle":"trou","n":"66","nom":"Trou noir","quoi":"Un grondement de caverne, tant qu’il est là.","tient":true,"fichiers":[{"f":"bruits/trou-1.mp3","v":0.289}]},{"cle":"loterie","n":"40","nom":"Loterie prise","quoi":"Un bois se tend, un silence, puis il cède.","fichiers":[{"f":"bruits/loterie-1.mp3","v":0.353}]},{"cle":"nuee","n":"42","nom":"La nuée passe, le nom paraît","quoi":"Des perles et des graines qui roulent.","fichiers":[{"f":"bruits/nuee-1.mp3","v":0.213}]},{"cle":"cran","n":"44","nom":"Molette, à chaque cran","quoi":"Le bord d’une carte sous le pouce.","fichiers":[{"f":"bruits/cran-1.mp3","v":0.406},{"f":"bruits/cran-2.mp3","v":0.406},{"f":"bruits/cran-3.mp3","v":0.406},{"f":"bruits/cran-4.mp3","v":0.406}]},{"cle":"jouer","n":"45","nom":"« Jouer »","quoi":"Une petite boîte de bois qu’on referme.","fichiers":[{"f":"bruits/jouer-1.mp3","v":0.435}]},{"cle":"passage","n":"46","nom":"Passage vers le mini-jeu","quoi":"Une grande page qu’on tourne.","fichiers":[{"f":"bruits/passage-1.mp3","v":0.3209}]},{"cle":"juste","n":"47","nom":"Bonne réponse","quoi":"Un bois posé dans un bol.","fichiers":[{"f":"bruits/juste-1.mp3","v":0.493},{"f":"bruits/juste-2.mp3","v":0.493},{"f":"bruits/juste-3.mp3","v":0.493}]},{"cle":"gagne","n":"53","nom":"Mini-jeu gagné, les confettis","quoi":"Une poignée de papiers lancée en l’air.","fichiers":[{"f":"bruits/gagne-1.mp3","v":0.347}]},{"cle":"mise","n":"55","nom":"La mise se verse","quoi":"Des noix versées dans un bol.","fichiers":[{"f":"bruits/mise-1.mp3","v":0.286,"nom":"Gagné"},{"f":"bruits/mise-2.mp3","v":0.286,"nom":"Un reste"}]},{"cle":"faux","n":"48","nom":"Mauvaise réponse","quoi":"Le bol qu’on repose.","fichiers":[{"f":"bruits/faux-1.mp3","v":0.344},{"f":"bruits/faux-2.mp3","v":0.344},{"f":"bruits/faux-3.mp3","v":0.344}]},{"cle":"passe","n":"51","nom":"« Je passe »","quoi":"Une carte qu’on écarte.","fichiers":[{"f":"bruits/passe-1.mp3","v":0.2728},{"f":"bruits/passe-2.mp3","v":0.2728},{"f":"bruits/passe-3.mp3","v":0.2728}]},{"cle":"manque","n":"54","nom":"Mini-jeu manqué, la carte brûle","quoi":"Un souffle sur la braise.","fichiers":[{"f":"bruits/manque-1.mp3","v":0.2477}]},{"cle":"pendule","n":"49","nom":"Les dernières secondes","quoi":"Une pendule, cinq coups, un peu plus près à chaque fois.","fichiers":[{"f":"bruits/pendule-1.mp3","v":0.181}]},{"cle":"ecoule","n":"50","nom":"Temps écoulé","quoi":"Un gros livre qu’on referme.","fichiers":[{"f":"bruits/ecoule-1.mp3","v":0.3387}]},{"cle":"acoup","n":"76","nom":"À-coup de la grande cassure","quoi":"De la roche qui cède, un peu plus à chaque coup.","fichiers":[{"f":"bruits/acoup-1.mp3","v":0.957,"nom":"1er"},{"f":"bruits/acoup-2.mp3","v":0.957,"nom":"2e"},{"f":"bruits/acoup-3.mp3","v":0.957,"nom":"3e"}]},{"cle":"hiver-fond","n":"11a","nom":"Fond de l’hiver","quoi":"Un vent froid qui file très loin.","tient":true,"fichiers":[{"f":"saisons/hiver-fond-1.mp3","v":0.22168},{"f":"saisons/hiver-fond-2.mp3","v":0.21518}]},{"cle":"hiver-passage","n":"11b","nom":"Coup de bise","quoi":"Une bise fine, avec les plus forts coups de vent.","fichiers":[{"f":"saisons/hiver-passage-1.mp3","v":0.1546},{"f":"saisons/hiver-passage-2.mp3","v":0.1546},{"f":"saisons/hiver-passage-3.mp3","v":0.1546}]},{"cle":"printemps-fond","n":"12a","nom":"Fond du printemps","quoi":"Un vent très bas, avec de vrais calmes.","tient":true,"fichiers":[{"f":"saisons/printemps-fond-1.mp3","v":0.10509},{"f":"saisons/printemps-fond-2.mp3","v":0.08133}]},{"cle":"printemps-passage","n":"12b","nom":"Oiseaux au loin","quoi":"Un merle, parfois une tourterelle.","fichiers":[{"f":"saisons/printemps-passage-1.mp3","v":0.0855},{"f":"saisons/printemps-passage-2.mp3","v":0.0855},{"f":"saisons/printemps-passage-3.mp3","v":0.0855},{"f":"saisons/printemps-passage-4.mp3","v":0.0855},{"f":"saisons/printemps-passage-5.mp3","v":0.0855}]},{"cle":"printemps-souffle","n":"12d","nom":"Souffle du printemps","quoi":"Une vraie rafale, avec le coup de vent qui emporte les pétales.","fichiers":[{"f":"saisons/printemps-souffle-1.mp3","v":0.17629},{"f":"saisons/printemps-souffle-2.mp3","v":0.17629},{"f":"saisons/printemps-souffle-3.mp3","v":0.17629},{"f":"saisons/printemps-souffle-4.mp3","v":0.17629},{"f":"saisons/printemps-souffle-5.mp3","v":0.17629}]},{"cle":"ete-fond","n":"13a","nom":"Fond de l’été","quoi":"De petites vagues sur la grève, et l’air tiède.","tient":true,"fichiers":[{"f":"saisons/ete-fond-1.mp3","v":0.39075},{"f":"saisons/ete-fond-2.mp3","v":0.10434}]},{"cle":"ete-passage","n":"13b","nom":"Mouettes","quoi":"Un long appel, du côté où on les voit.","fichiers":[{"f":"saisons/ete-passage-1.mp3","v":0.0646},{"f":"saisons/ete-passage-2.mp3","v":0.0646},{"f":"saisons/ete-passage-3.mp3","v":0.0646},{"f":"saisons/ete-passage-4.mp3","v":0.0646}]},{"cle":"poussiere","n":"87","nom":"Fin du vol, Zéphyr en poussière","quoi":"Des grains qui roulent et s’épuisent.","fichiers":[{"f":"bruits/poussiere-1.mp3","v":0.144}]}],"reperes":[{"t":0,"cle":"pluie","i":0},{"t":5,"cle":"vent","i":0},{"t":18.63,"cle":"porte","i":0},{"t":25.1,"cle":"porte","i":2},{"t":31.57,"cle":"porte","i":4},{"t":37.9,"cle":"multiplicateur","i":0},{"t":43.63,"cle":"multiplicateur","i":1},{"t":49.37,"cle":"multiplicateur","i":2},{"t":55.1,"cle":"multiplicateur","i":3},{"t":58.93,"cle":"meche","i":0},{"t":60.43,"cle":"eclat","i":1},{"t":68.17,"cle":"choc","i":0},{"t":75.97,"cle":"coeur","i":0},{"t":79,"cle":"ralenti","i":0},{"t":88.73,"cle":"bouclier","i":0},{"t":98.03,"cle":"trou","i":0},{"t":123.6,"cle":"loterie","i":0},{"t":127.68,"cle":"nuee","i":0},{"t":133.93,"cle":"cran","i":2},{"t":136.1,"cle":"cran","i":0},{"t":138.07,"cle":"jouer","i":0},{"t":139.09,"cle":"passage","i":0},{"t":142.63,"cle":"juste","i":0},{"t":146.43,"cle":"juste","i":2},{"t":150.23,"cle":"juste","i":1},{"t":152.25,"cle":"gagne","i":0},{"t":153.55,"cle":"mise","i":0},{"t":165.13,"cle":"loterie","i":0},{"t":169.22,"cle":"nuee","i":0},{"t":175.57,"cle":"cran","i":3},{"t":177.63,"cle":"cran","i":0},{"t":179.4,"cle":"jouer","i":0},{"t":180.7,"cle":"passage","i":0},{"t":183.13,"cle":"juste","i":0},{"t":187.13,"cle":"faux","i":2},{"t":192.83,"cle":"passe","i":0},{"t":195.05,"cle":"manque","i":0},{"t":196.35,"cle":"mise","i":1},{"t":207.53,"cle":"pendule","i":0},{"t":212.53,"cle":"ecoule","i":0},{"t":214.75,"cle":"manque","i":0},{"t":225.3,"cle":"acoup","i":0},{"t":229.3,"cle":"acoup","i":1},{"t":233.23,"cle":"acoup","i":2},{"t":240.87,"cle":"hiver-fond","i":0},{"t":261.93,"cle":"hiver-passage","i":0},{"t":267.83,"cle":"printemps-fond","i":0},{"t":275.53,"cle":"printemps-souffle","i":2},{"t":276.83,"cle":"printemps-passage","i":2},{"t":302.67,"cle":"printemps-souffle","i":3},{"t":304.27,"cle":"printemps-passage","i":4},{"t":317.57,"cle":"printemps-souffle","i":1},{"t":322.97,"cle":"ete-fond","i":0},{"t":335.63,"cle":"ete-passage","i":2},{"t":344.7,"cle":"choc","i":0},{"t":346,"cle":"poussiere","i":0}],"chapitres":[{"t":0,"titre":"Automne, la nuit"},{"t":96.46666666666667,"titre":"Le trou noir"},{"t":117.2,"titre":"La loterie et un mini-jeu gagné"},{"t":158.73333333333332,"titre":"La loterie dorée et un mini-jeu manqué"},{"t":201.53333333333336,"titre":"Le temps écoulé"},{"t":220.79999999999998,"titre":"La grande cassure"},{"t":238.16666666666669,"titre":"L’hiver"},{"t":267.8,"titre":"Le printemps"},{"t":322.93333333333334,"titre":"L’été"},{"t":340.66666666666544,"titre":"La fin du vol"}],"duree":355.73};
+      const ADOUCIS = {"A": {"porte": [{"f": "adoucis/porte-A-1.mp3", "v": 0.2271}, {"f": "adoucis/porte-A-2.mp3", "v": 0.2271}, {"f": "adoucis/porte-A-3.mp3", "v": 0.2271}, {"f": "adoucis/porte-A-4.mp3", "v": 0.2271}, {"f": "adoucis/porte-A-5.mp3", "v": 0.2271}], "choc": [{"f": "adoucis/choc-A-1.mp3", "v": 0.0798}, {"f": "adoucis/choc-A-2.mp3", "v": 0.0798}], "coeur": [{"f": "adoucis/coeur-A-1.mp3", "v": 0.2664}, {"f": "adoucis/coeur-A-2.mp3", "v": 0.2664}], "eclat": [{"f": "adoucis/eclat-A-1.mp3", "v": 0.3124}, {"f": "adoucis/eclat-A-2.mp3", "v": 0.3124}, {"f": "adoucis/eclat-A-3.mp3", "v": 0.3124}], "multiplicateur": [{"f": "adoucis/multiplicateur-A-1.mp3", "v": 0.2365}, {"f": "adoucis/multiplicateur-A-2.mp3", "v": 0.2365}, {"f": "adoucis/multiplicateur-A-3.mp3", "v": 0.2365}, {"f": "adoucis/multiplicateur-A-4.mp3", "v": 0.2365}], "cran": [{"f": "adoucis/cran-A-1.mp3", "v": 0.2105}, {"f": "adoucis/cran-A-2.mp3", "v": 0.2105}, {"f": "adoucis/cran-A-3.mp3", "v": 0.2105}, {"f": "adoucis/cran-A-4.mp3", "v": 0.2105}], "jouer": [{"f": "adoucis/jouer-A-1.mp3", "v": 0.1731}], "juste": [{"f": "adoucis/juste-A-1.mp3", "v": 0.1393}, {"f": "adoucis/juste-A-2.mp3", "v": 0.1393}, {"f": "adoucis/juste-A-3.mp3", "v": 0.1393}], "faux": [{"f": "adoucis/faux-A-1.mp3", "v": 0.1624}, {"f": "adoucis/faux-A-2.mp3", "v": 0.1624}, {"f": "adoucis/faux-A-3.mp3", "v": 0.1624}], "passe": [{"f": "adoucis/passe-A-1.mp3", "v": 0.1295}, {"f": "adoucis/passe-A-2.mp3", "v": 0.1295}, {"f": "adoucis/passe-A-3.mp3", "v": 0.1295}], "ecoule": [{"f": "adoucis/ecoule-A-1.mp3", "v": 0.2016}], "passage": [{"f": "adoucis/passage-A-1.mp3", "v": 0.1273}]}, "B": {"porte": [{"f": "adoucis/porte-B-1.mp3", "v": 0.2223}, {"f": "adoucis/porte-B-2.mp3", "v": 0.2223}, {"f": "adoucis/porte-B-3.mp3", "v": 0.2223}, {"f": "adoucis/porte-B-4.mp3", "v": 0.2223}, {"f": "adoucis/porte-B-5.mp3", "v": 0.2223}], "choc": [{"f": "adoucis/choc-B-1.mp3", "v": 0.0802}, {"f": "adoucis/choc-B-2.mp3", "v": 0.0802}], "coeur": [{"f": "adoucis/coeur-B-1.mp3", "v": 0.1654}, {"f": "adoucis/coeur-B-2.mp3", "v": 0.1654}], "eclat": [{"f": "adoucis/eclat-B-1.mp3", "v": 0.2524}, {"f": "adoucis/eclat-B-2.mp3", "v": 0.2524}, {"f": "adoucis/eclat-B-3.mp3", "v": 0.2524}], "multiplicateur": [{"f": "adoucis/multiplicateur-B-1.mp3", "v": 0.1465}, {"f": "adoucis/multiplicateur-B-2.mp3", "v": 0.1465}, {"f": "adoucis/multiplicateur-B-3.mp3", "v": 0.1465}, {"f": "adoucis/multiplicateur-B-4.mp3", "v": 0.1465}], "cran": [{"f": "adoucis/cran-B-1.mp3", "v": 0.2512}, {"f": "adoucis/cran-B-2.mp3", "v": 0.2512}, {"f": "adoucis/cran-B-3.mp3", "v": 0.2512}, {"f": "adoucis/cran-B-4.mp3", "v": 0.2512}], "jouer": [{"f": "adoucis/jouer-B-1.mp3", "v": 0.1739}], "juste": [{"f": "adoucis/juste-B-1.mp3", "v": 0.0991}, {"f": "adoucis/juste-B-2.mp3", "v": 0.0991}, {"f": "adoucis/juste-B-3.mp3", "v": 0.0991}], "faux": [{"f": "adoucis/faux-B-1.mp3", "v": 0.1536}, {"f": "adoucis/faux-B-2.mp3", "v": 0.1536}, {"f": "adoucis/faux-B-3.mp3", "v": 0.1536}], "passe": [{"f": "adoucis/passe-B-1.mp3", "v": 0.1172}, {"f": "adoucis/passe-B-2.mp3", "v": 0.1172}, {"f": "adoucis/passe-B-3.mp3", "v": 0.1172}], "ecoule": [{"f": "adoucis/ecoule-B-1.mp3", "v": 0.1202}], "passage": [{"f": "adoucis/passage-B-1.mp3", "v": 0.127}]}};
+      const NOMS = { 0: 'les sons actuels', A: 'la version A', B: 'la version B' };
+      let version = 'A';
+      try {
+        version = localStorage.getItem('zephyr-film-version') || 'A';
+      } catch {
+        /* prive */
+      }
+      if (!NOMS[version]) version = 'A';
+      const adouci = (cle) => !!ADOUCIS.A[cle];
+      /** Les fichiers d'un son dans la version ecoutee. */
+      const fichiersDe = (s) =>
+        s.fichiers.map((x, i) => ({ ...x, ...((ADOUCIS[version] || {})[s.cle] || [])[i] }));
       const $ = (id) => document.getElementById(id);
       const film = $('film');
       /* on arrive un peu avant le son, pour l'entendre venir */
@@ -370,6 +396,7 @@
         }
       };
       const dit = (cle) => avis[cle] || {};
+      const sienne = (a) => (a.version || '0') === version;
       const juge = (a) => !!(a.verdict || a.force || (a.note || '').trim());
       const enForce = (n) =>
         n
@@ -377,7 +404,7 @@
           : '';
       const enMots = (a) =>
         [
-          a.verdict === 'garder' ? 'garder' : a.verdict === 'changer' ? 'à changer' : '',
+          a.verdict === 'garder' ? (a.version && a.version !== '0' ? `garder ${a.version}` : a.adouci ? 'garder l’actuel' : 'garder') : a.verdict === 'changer' ? (a.adouci ? `à changer (${NOMS[a.version || '0'].replace(/^les sons actuels$/, 'l’actuel').replace('la version ', '')})` : 'à changer') : '',
           enForce(a.force),
         ]
           .filter(Boolean)
@@ -417,12 +444,14 @@
           ? `${a.force > 0 ? '+' : '−'}${Math.abs(a.force)} cran${Math.abs(a.force) > 1 ? 's' : ''}`
           : 'comme au jeu';
         for (const v of ['garder', 'changer'])
-          $(v).setAttribute('aria-pressed', String(a.verdict === v));
+          $(v).setAttribute('aria-pressed', String(a.verdict === v && (!adouci(cle) || sienne(a))));
+        $('garder').textContent = !adouci(cle) ? 'Garder' : version === '0' ? 'Garder l’actuel' : `Garder ${version}`;
+        $('deux').hidden = !adouci(cle);
         for (const b of $('liste').querySelectorAll('button')) {
           const x = dit(b.dataset.cle),
             m = b.querySelector('small');
           b.classList.toggle('la', b.dataset.cle === cle);
-          m.textContent = enMots(x) || ((x.note || '').trim() ? 'remarque' : '');
+          m.textContent = enMots(x) || ((x.note || '').trim() ? 'remarque' : adouci(b.dataset.cle) ? 'adouci' : '');
           m.className = x.verdict || '';
         }
         message();
@@ -430,6 +459,10 @@
       function noter(quoi) {
         film.pause();
         const a = { ...dit(cle), ...quoi };
+        if (adouci(cle)) {
+          a.version = version;
+          a.adouci = 1;
+        }
         if (juge(a)) avis[cle] = a;
         else delete avis[cle];
         garderAvis();
@@ -448,9 +481,13 @@
           : 'Pas encore d’avis.';
         $('copier').disabled = !dits.length;
       }
-      $('garder').onclick = () => noter({ verdict: dit(cle).verdict === 'garder' ? '' : 'garder' });
+      const basculer = (v) => {
+        const a = dit(cle);
+        noter({ verdict: a.verdict === v && (!adouci(cle) || sienne(a)) ? '' : v });
+      };
+      $('garder').onclick = () => basculer('garder');
       $('changer').onclick = () =>
-        noter({ verdict: dit(cle).verdict === 'changer' ? '' : 'changer' });
+        basculer('changer');
       const forcer = (n) => {
         noter({ force: Math.max(-6, Math.min(6, (dit(cle).force || 0) + n)) });
         ecouter(dernier);
@@ -508,7 +545,7 @@
         ctx.resume();
         const s = son(cle),
           force = cran(dit(cle).force || 0);
-        const choisis = i < 0 ? s.fichiers : [s.fichiers[i]];
+        const choisis = i < 0 ? fichiersDe(s) : [fichiersDe(s)[i]];
         bouton = b || $('seul').children[Math.max(0, i)];
         bouton.setAttribute('aria-pressed', 'true');
         try {
@@ -700,7 +737,36 @@
           return li;
         }),
       );
-      fiche();
+      /* ---- la version des bruits ---- */
+      const choisir = (v, joue) => {
+        const t = film.currentTime || 0;
+        version = v;
+        try {
+          localStorage.setItem('zephyr-film-version', v);
+        } catch {
+          /* prive */
+        }
+        for (const b of $('versions').children)
+          b.setAttribute('aria-pressed', String(b.dataset.v === v));
+        taire();
+        film.src = `film-${v === '0' ? 'actuel' : v}.mp4#t=${Math.max(0.1, t)}`;
+        film.addEventListener(
+          'loadedmetadata',
+          () => {
+            film.currentTime = Math.max(0.1, t);
+          },
+          { once: true },
+        );
+        film.load();
+        /* dans le geste meme : un telephone ne lance rien plus tard */
+        if (joue) film.play().catch(() => {});
+        fiche();
+      };
+      for (const b of $('versions').children)
+        b.onclick = () => {
+          if (b.dataset.v !== version) choisir(b.dataset.v, !film.paused);
+        };
+      choisir(version, false);
       suivre();
     </script>
   </body>
