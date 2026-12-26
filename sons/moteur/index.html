@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Le moteur de Zéphyr</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex">
+<style>
+      :root {
+        color-scheme: light;
+        --papier: #f4f4f1;
+        --encre: #14140e;
+        --doux: #5c5c53;
+        --trait: #cfcfc6;
+        --pale: #e6e7e3;
+        --or: #a87600;
+        --vert: #1f7a4a;
+        --rouge: #b32338;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--papier);
+        color: var(--encre);
+        font:
+          16px/1.4 system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+        padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+          max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      }
+      button {
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.15;
+        font-family: inherit;
+        color: inherit;
+        background: none;
+        border: 1.5px solid var(--encre);
+        border-radius: 9px;
+        min-height: 44px;
+        padding: 6px 10px;
+        cursor: pointer;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:active {
+        background: var(--pale);
+      }
+      button:focus-visible,
+      textarea:focus-visible,
+      [role='slider']:focus-visible {
+        outline: 3px solid var(--or);
+        outline-offset: 2px;
+      }
+      button[aria-pressed='true'],
+      .plein {
+        background: var(--encre);
+        color: var(--papier);
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      .page {
+        max-width: 1180px;
+        margin: auto;
+        display: grid;
+        gap: 10px 16px;
+      }
+      .film {
+        position: relative;
+      }
+      video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 667 / 375;
+        background: #9aa3ae;
+        border-radius: 6px;
+      }
+      .passe {
+        position: absolute;
+        left: 50%;
+        bottom: 9%;
+        transform: translateX(-50%);
+        max-width: 92%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        background: rgb(244 244 241 / 0.88);
+        border-radius: 8px;
+        padding: 4px 12px;
+        font-weight: 600;
+        font-size: 15px;
+        opacity: 0;
+        transition: opacity 0.25s;
+        pointer-events: none;
+      }
+      .passe.la {
+        opacity: 1;
+      }
+      .frise {
+        position: relative;
+        height: 34px;
+        touch-action: none;
+        cursor: pointer;
+      }
+      .frise::before {
+        content: '';
+        position: absolute;
+        inset: 15px 0;
+        background: var(--trait);
+        border-radius: 2px;
+      }
+      .fait {
+        position: absolute;
+        left: 0;
+        top: 15px;
+        height: 4px;
+        background: var(--encre);
+        border-radius: 2px;
+      }
+      .cran {
+        position: absolute;
+        top: 9px;
+        width: 2px;
+        height: 16px;
+        margin-left: -1px;
+        background: var(--doux);
+      }
+      .chap {
+        position: absolute;
+        top: 3px;
+        width: 2px;
+        height: 28px;
+        margin-left: -1px;
+        background: var(--or);
+      }
+      .curseur {
+        position: absolute;
+        top: 9px;
+        width: 16px;
+        height: 16px;
+        margin-left: -8px;
+        border-radius: 50%;
+        background: var(--encre);
+      }
+      .commandes {
+        display: grid;
+        grid-template-columns: 1fr 0.8fr 1.3fr 0.8fr 1fr;
+        gap: 6px;
+      }
+      .ou {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        color: var(--doux);
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+      }
+      .carte {
+        display: grid;
+        gap: 8px;
+        align-content: start;
+      }
+      .carte h2 {
+        font-size: 20px;
+        line-height: 1.15;
+      }
+      .carte .quoi {
+        color: var(--doux);
+        font-size: 15px;
+      }
+      .rang {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .rang button {
+        flex: 1 1 0;
+      }
+      .titre {
+        font-size: 13px;
+        color: var(--doux);
+        font-weight: 600;
+      }
+      .force {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 6px;
+        align-items: center;
+      }
+      .force span {
+        text-align: center;
+        min-width: 88px;
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+      }
+      textarea {
+        width: 100%;
+        font-size: 16px;
+        line-height: 1.35;
+        font-family: inherit;
+        color: inherit;
+        background: #fff;
+        border: 1.5px solid var(--trait);
+        border-radius: 9px;
+        padding: 8px 10px;
+        resize: vertical;
+      }
+      .bas {
+        grid-column: 1 / -1;
+        display: grid;
+        gap: 14px;
+      }
+      .bas h2 {
+        font-size: 20px;
+        border-top: 1px solid var(--trait);
+        padding-top: 14px;
+      }
+      .liste {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 6px;
+      }
+      .liste button {
+        width: 100%;
+        text-align: left;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+        border-color: var(--trait);
+      }
+      .liste button.la {
+        border-color: var(--encre);
+      }
+      .liste small {
+        font-weight: 600;
+        font-size: 13px;
+        white-space: nowrap;
+        color: var(--doux);
+      }
+      .liste small.garder {
+        color: var(--vert);
+      }
+      .liste small.changer {
+        color: var(--rouge);
+      }
+      #dit {
+        min-height: 1.4em;
+        color: var(--doux);
+        font-size: 15px;
+      }
+      @media (min-width: 560px) and (orientation: landscape) {
+        .page {
+          grid-template-columns: minmax(0, min(58%, calc((100svh - 128px) * 1.78))) minmax(0, 1fr);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .passe {
+          transition: none;
+        }
+      }
+    
+.page{grid-template-columns:minmax(0,1fr)}
+.rang button{flex:1 1 0}
+.bloc{display:grid;gap:4px;margin-bottom:8px}
+.commandes{grid-template-columns:.8fr 1.4fr .8fr}
+.commandes button{white-space:nowrap;padding:6px 4px}
+.fumee{display:block;width:100%;height:46px;touch-action:none;cursor:pointer}
+.fumee path{fill:var(--trait)}.fumee .fait path{fill:var(--encre)}
+.chaps{display:grid;gap:6px}.chaps button{text-align:left;border-color:var(--trait)}.chaps button.la{border-color:var(--encre)}
+@media (min-width:560px) and (orientation:landscape){.page{grid-template-columns:minmax(0,min(60%,calc((100svh - 150px)*1.78))) minmax(0,1fr)}.bas{grid-column:1/-1}}
+</style></head><body><main class="page">
+<section aria-label="Le film">
+ <div class="film"><video id="film" playsinline preload="metadata"></video></div>
+ <svg class="fumee" id="fumee" preserveAspectRatio="none" role="slider" tabindex="0" aria-label="Avancer ou reculer dans le film" aria-valuemin="0"><path id="tout"/><g class="fait"><clipPath id="c"><rect id="cr" x="0" y="0" height="46"/></clipPath><path id="noir" clip-path="url(#c)"/></g></svg>
+ <div class="commandes"><button id="recule">−5 s</button><button id="lecture" class="plein">Lecture</button><button id="avance">+5 s</button></div>
+ <div class="ou"><span id="chapitre"></span><span id="temps"></span></div>
+</section>
+<section class="carte" aria-label="Le moteur">
+ <div class="bloc"><p class="titre">Le moteur</p><div class="rang" id="v"><button data-x="A">A, le souffle</button><button data-x="B">B, le poêle</button><button data-x="0">Sans</button></div></div>
+ <div class="bloc"><p class="titre">Sa force</p><div class="rang" id="f"><button data-x="1">Discret</button><button data-x="2">Plus présent</button><button data-x="0">Seul, fort</button></div></div>
+ <p class="quoi" id="dit"></p>
+ <textarea id="note" rows="2" placeholder="Une remarque, si tu veux" aria-label="Une remarque"></textarea>
+ <div class="rang"><button id="copier" class="plein">Copier mon choix</button></div><p class="quoi" id="copie" role="status"></p>
+</section>
+<section class="bas"><h2>Les passages</h2><p class="quoi">La bande sous le film montre la fumée : basse en ligne droite, haute quand une pointe pousse, vide quand il n’y en a pas.</p><div class="chaps" id="chaps"></div></section>
+</main><script>
+'use strict';
+const D={"chapitres": [{"t": 0, "titre": "Automne : portes et \u00e9tincelles"}, {"t": 53.4, "titre": "Choc, c\u0153ur, ralenti, bouclier"}, {"t": 92.5, "titre": "Le trou noir"}, {"t": 113.2, "titre": "La loterie prise"}, {"t": 123.5, "titre": "Printemps, un coup de vent"}, {"t": 132.5, "titre": "La fin du vol"}], "duree": 149.5, "jet": [0.0, 0.0, 0.0, 1.18, 1.18, 1.18, 1.18, 1.18, 0.65, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 1.18, 1.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 1.18, 1.18, 1.18, 0.18, 1.18, 1.18, 0.31, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 1.18, 1.18, 1.18, 0.25, 1.18, 1.18, 1.18, 0.38, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 1.18, 1.18, 1.05, 0.25, 1.18, 1.18, 1.18, 0.78, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 1.18, 1.18, 0.91, 0.18, 0.45, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.45, 0.18, 0.18, 0.18, 1.18, 1.18, 1.18, 0.25, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 1.18, 1.18, 1.18, 1.11, 1.18, 1.18, 1.18, 0.38, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 1.18, 1.18, 1.18, 0.18, 0.71, 0.31, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 1.18, 1.18, 1.18, 0.98, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 1.18, 1.18, 1.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.58, 0.25, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 1.18, 1.18, 1.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 1.18, 1.18, 1.05, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 1.18, 1.18, 1.11, 1.11, 1.05, 1.05, 0.31, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 1.18, 1.18, 1.18, 1.18, 1.18, 1.18, 1.18, 1.18, 1.18, 1.18, 1.18, 1.18, 1.18, 1.18, 0.71, 0.71, 0.71, 0.71, 0.78, 0.78, 0.78, 0.78, 0.78, 0.78, 0.78, 0.78, 0.78, 0.78, 0.71, 0.71, 0.65, 0.65, 0.58, 0.51, 0.45, 0.45, 0.38, 0.31, 0.31, 0.25, 0.25, 0.18, 0.18, 0.18, 0.18, 0.18, 1.18, 1.18, 1.18, 0.91, 0.25, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.98, 0.31, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.98, 0.38, 0.18, 0.18, 0.18, 0.18, 0.18, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.85, 0.58, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]};
+const $=(i)=>document.getElementById(i),film=$('film');
+const e={v:'A',f:'1'};let note='';
+try{Object.assign(e,JSON.parse(localStorage.getItem('zephyr-moteur')||'{}'))}catch{}
+const DIT={A:'De l’air dans un tuyau étroit : un filet très bas, qui s’ouvre quand Zéphyr monte ou descend.',B:'Le même souffle, avec un petit feu qui ronronne derrière et s’emballe un peu quand il pousse.',0:'Le vol tel qu’il est aujourd’hui, pour comparer.'};
+const nomDe=()=>e.v==='0'?'sans':e.v+e.f;
+function montrer(){for(const[k,id]of[['v','v'],['f','f']])for(const b of $(id).children)b.setAttribute('aria-pressed',String(b.dataset.x===e[k]));for(const b of $('f').children)b.disabled=e.v==='0';$('f').style.opacity=e.v==='0'?.4:1;$('dit').textContent=DIT[e.v]+(e.v!=='0'&&e.f==='0'?' Ici seul et bien plus fort que dans le jeu, pour le voir marcher avec la fumée.':'')}
+function choisir(joue){const t=film.currentTime||0;try{localStorage.setItem('zephyr-moteur',JSON.stringify(e))}catch{}montrer();film.src=nomDe()+'.mp4#t='+Math.max(.1,t);film.addEventListener('loadedmetadata',()=>{film.currentTime=Math.max(.1,t)},{once:true});film.load();if(joue)film.play().catch(()=>{})}
+for(const k of['v','f'])for(const b of $(k).children)b.onclick=()=>{if(e[k]===b.dataset.x)return;e[k]=b.dataset.x;choisir(!film.paused)};
+const N=D.jet.length,W=N;const svg=$('fumee');svg.setAttribute('viewBox',`0 0 ${W} 46`);
+{let d='';D.jet.forEach((v,i)=>{if(v>0){const h=4+v*32;d+=`M${i} ${23-h/2}h1v${h}h-1z`}});$('tout').setAttribute('d',d);$('noir').setAttribute('d',d)}
+const mmss=(s)=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`,duree=()=>film.duration||D.duree;
+const btn=D.chapitres.map((c)=>{const b=document.createElement('button');b.textContent=`${mmss(c.t)}  ${c.titre}`;b.onclick=()=>{film.currentTime=c.t+.1;lancer();scrollTo({top:0})};$('chaps').append(b);return b});
+function suivre(){const t=film.currentTime;$('cr').setAttribute('width',String(W*t/duree()));$('temps').textContent=`${mmss(t)} / ${mmss(duree())}`;let k=0;D.chapitres.forEach((c,i)=>{if(c.t<=t+.05)k=i});$('chapitre').textContent=D.chapitres[k].titre;btn.forEach((b,i)=>b.classList.toggle('la',i===k));svg.setAttribute('aria-valuemax',String(Math.round(duree())));svg.setAttribute('aria-valuenow',String(Math.round(t)));svg.setAttribute('aria-valuetext',mmss(t))}
+const lancer=()=>{if(navigator.audioSession)navigator.audioSession.type='playback';film.play().catch(()=>{})};
+$('lecture').onclick=film.onclick=()=>film.paused?lancer():film.pause();film.onplay=()=>{$('lecture').textContent='Pause'};film.onpause=()=>{$('lecture').textContent='Lecture'};
+const aller=(t)=>{film.currentTime=Math.max(0,Math.min(duree()-.1,t));suivre()};
+$('recule').onclick=()=>aller(film.currentTime-5);$('avance').onclick=()=>aller(film.currentTime+5);
+let g=false;const doigt=(x)=>{const b=svg.getBoundingClientRect();aller((x.clientX-b.left)/b.width*duree())};
+svg.onpointerdown=(x)=>{g=true;svg.setPointerCapture(x.pointerId);doigt(x)};svg.onpointermove=(x)=>{if(g)doigt(x)};svg.onpointerup=svg.onpointercancel=()=>{g=false};
+svg.onkeydown=(x)=>{const d={ArrowLeft:-5,ArrowRight:5}[x.key];if(d){x.preventDefault();aller(film.currentTime+d)}};
+for(const x of['loadedmetadata','seeked','timeupdate','ended'])film.addEventListener(x,suivre);
+(function tic(){if(!film.paused)suivre();requestAnimationFrame(tic)})();
+const message=()=>{const V={A:'A, le souffle',B:'B, le poêle',0:'sans moteur'}[e.v],F={1:', discret',2:', plus présent',0:''}[e.f],n=$('note').value.trim();return `Moteur de Zéphyr : ${V}${e.v==='0'?'':F}.${n?` Remarque : ${n}`:''}`};
+$('copier').onclick=async()=>{const m=message();let ok=false;try{await navigator.clipboard.writeText(m);ok=true}catch{const a=document.createElement('textarea');a.value=m;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}$('copie').textContent=ok?'Copié : « '+m+' »':'La copie n’a pas marché. Écris-moi : « '+m+' »'};
+choisir(false);suivre();
+</script></body></html>
