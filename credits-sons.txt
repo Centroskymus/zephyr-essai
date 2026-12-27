@@ -13,55 +13,11 @@ Vent de l'automne
 -----------------
 - Son fabriqué par calcul pour le jeu, sans aucun enregistrement : aucun crédit à donner.
 
-Hiver
------
-- Air froid : suonho, « ELEMENTS_WIND_01 Outdoor Windy Ambience »
-  (https://freesound.org/s/17727/), sous licence Creative Commons Attribution 4.0
-  (https://creativecommons.org/licenses/by/4.0/deed.fr). Modifié pour le jeu : coupe,
-  filtrage, volume, mise en boucle. Le crédit est exigé.
-- Bise dans les flocons : Luke.RUSTLTD, « wind1 » (OpenGameArt), CC0.
-
-Printemps
----------
-- Vent et rafales : felix.blume, « Wind on bushes »
-  (https://freesound.org/s/711106/), CC0.
-- Merle : Joseph Sardin (bigsoundbank.com) ; tourterelle : naturenotesuk (freesound), CC0.
-
-Été
----
-- Petites vagues : Noted451 (https://freesound.org/s/531015/) ; air tiède :
-  felix.blume, « Wind on bushes » (https://freesound.org/s/711106/), CC0.
-- Mouettes : pdsounds.org, « Herring gull », domaine public.
-
 Sons de l'auteur du jeu
 -----------------------
-- Multiplicateur (chute, tours et prise), explosion des bombes, notes des portes, trou
-  noir, loterie (saut et impact), nuée d'encre, cercle blanc de la grande cassure,
-  chronomètre et piano du Dédale.
-
-Bruits du vol et des mini-jeux
-------------------------------
-Tous sous licence CC0 (https://creativecommons.org/publicdomain/zero/1.0/) : le crédit
-n'est pas exigé, il est donné par courtoisie. Modifiés pour le jeu : coupe, léger
-filtrage, volume.
-- Choc, tambour étouffé, et cœur ramassé, tambour de bois : Versilian Studios,
-  « VCSL » : https://github.com/sgossner/VCSL
-- Ralenti, corde : Ben Burnes, « Organic Wooshes ».
-- Bouclier, grande aile et vent : AntumDeluge, « Large Wings Flap », d'après dave.des ;
-  Kenney, « RPG Audio », https://kenney.nl ; m1chiboi, « Beansjam mobile soundpack » (OpenGameArt).
-- Zéphyr en poussière, grains : Versilian Studios, « VCSL » ; m1chiboi, « Beansjam
-  mobile soundpack » (OpenGameArt).
-- Cran de la roulette, bord de carte : Kenney, « Casino Audio ».
-- « Jouer », petit coffret de bois : rubberduck, « 100 CC0 metal and wood SFX ».
-- Bonne réponse, bois dans un bol, mauvaise réponse, bol reposé, et mise versée, noix
-  dans un bol : Jan Schupke, « Fantasy Accessory SFX Library » (OpenGameArt).
-- Dernières secondes, pendule : AntumDeluge, « Ticking Clock » (OpenGameArt).
-- Passage vers le mini-jeu, page tournée : Ben Burnes, « Books, Paper, Writing ».
-- Temps écoulé, livre refermé : Kenney, « RPG Audio » ; Ben Burnes, « Books, Paper,
-  Writing » et « Paper Cutter ».
-- « Je passe », carte écartée : Kenney, « Casino Audio ».
-- Défi gagné, papiers : Luckius, « Various Paper Sound Effects » (OpenGameArt) ;
-  Ben Burnes, « Paper Cutter ».
-- Défi manqué, braise soufflée : Timopy, « Misc SFX Pack » ; AntumDeluge, « Fire
-  Crackling » (OpenGameArt).
-- Bombe, flamme de la mèche : rubberduck, « 80 CC0 RPG SFX » (OpenGameArt).
+- Tous les bruits du vol : multiplicateur (chute, tours et prise), explosion des bombes,
+  notes des portes, trou noir, loterie (saut et impact), nuée d'encre, cercle blanc de la
+  grande cassure, chronomètre et piano du Dédale.
+- Le grondement du trou noir reprend une version antérieure du jeu, faite de sons CC0 :
+  Longor, « Airvent Loop » (OpenGameArt), et Ben Burnes, « Chairmat ». Le crédit n'est
+  pas exigé ; il est donné par courtoisie.
