@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Zéphyr, le moteur en haut et en bas</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <!-- Page d'essai, a cote du jeu : le moteur de Zephyr suit sa place, avec ou sans la hauteur. Rien ici n'est dans le
+         jeu ; les valeurs du jeu y sont recopiees de reglages/son.ts (moteur, BOUCLES, MOTEUR_RECUL, PLACE_DU_BRUIT). -->
+    <style>
+      :root {
+        color-scheme: light;
+        --papier: #f4f4f1;
+        --encre: #16160f;
+        --doux: #5c5c53;
+        --trait: #cfcfc6;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: var(--papier);
+        color: var(--encre);
+        font:
+          16px/1.4 system-ui,
+          sans-serif;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+      }
+      main {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        height: 100svh;
+        padding: calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right))
+          calc(10px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+      }
+      .choix {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+      }
+      .choix button {
+        min-height: 44px;
+        padding: 0 16px;
+        border: 1px solid var(--trait);
+        border-radius: 22px;
+        background: none;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+      }
+      .choix button[aria-pressed='true'] {
+        border-color: var(--encre);
+        background: var(--encre);
+        color: var(--papier);
+      }
+      button:focus-visible {
+        outline: 2px solid var(--encre);
+        outline-offset: 3px;
+      }
+      #cadre {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+        border: 1.5px solid var(--encre);
+        border-radius: 10px;
+        overflow: hidden;
+        touch-action: none;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      #depart {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 16px;
+        border: 0;
+        background: var(--papier);
+        color: inherit;
+        font: inherit;
+        text-align: center;
+        cursor: pointer;
+      }
+      #depart strong {
+        font-size: 22px;
+      }
+      #depart span {
+        max-width: 30em;
+        color: var(--doux);
+      }
+      #depart[hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="choix" role="group" aria-label="La hauteur">
+        <button type="button" data-hauteur="0" aria-pressed="true">Sans hauteur</button>
+        <button type="button" data-hauteur="1" aria-pressed="false">Hauteur légère</button>
+        <button type="button" data-hauteur="2" aria-pressed="false">Hauteur marquée</button>
+      </div>
+      <div id="cadre">
+        <canvas id="vol" aria-label="Zéphyr, à déplacer au doigt"></canvas>
+        <button type="button" id="depart">
+          <strong id="mot">Appuie pour écouter</strong>
+          <span id="aide">
+            Mets un casque, puis promène Zéphyr au doigt, d’un coin à l’autre. Compare avec les
+            trois boutons du haut.
+          </span>
+        </button>
+      </div>
+    </main>
+    <script>
+      const VOLUME = 0.3446;
+      const ECART = 0.7;
+      const RECUL = 0.35;
+      const PLACE = 0.06;
+      const BOUCLE = {
+        duree: 95.722,
+        marge: 0.5,
+        naissante: 0.447,
+        pleine: 1.95,
+        suit: 0.08,
+        baisse: 0.22,
+      };
+      /* La hauteur, par la note : un peu plus aigu en haut, un peu plus grave en bas, tel quel au milieu ; en
+         demi-tons au bord. Le timbre seul ne s'entend pas : ce moteur tient presque tout entre 500 et 700 Hz. */
+      const HAUTEURS = [0, 1, 2.5];
+      const GLISSE = 0.12;
+
+      const borne = (v, a, b) => Math.min(b, Math.max(a, v));
+
+      const $ = (id) => document.getElementById(id);
+      const toile = $('vol');
+      const c = toile.getContext('2d');
+      const cadre = $('cadre');
+      let hauteur = 0;
+      let l = 0;
+      let H = 0;
+      const oiseau = { x: 0, y: 0, vx: 0, vy: 0 };
+      let but = null;
+      let son = null;
+
+      function mesurer() {
+        const r = cadre.getBoundingClientRect();
+        const d = Math.min(3, devicePixelRatio || 1);
+        const [fx, fy] = l ? [oiseau.x / l, oiseau.y / H] : [1 / 3, 1 / 2];
+        l = r.width;
+        H = r.height;
+        toile.width = Math.round(l * d);
+        toile.height = Math.round(H * d);
+        c.setTransform(d, 0, 0, d, 0, 0);
+        oiseau.x = fx * l;
+        oiseau.y = fy * H;
+        but = null;
+      }
+
+      /** Un pas du vol, a 60 par seconde : il rejoint le doigt a l'allure qu'il a dans le jeu. */
+      function avancer() {
+        const V = Math.max(3, l / 220);
+        let dx = 0;
+        let dy = 0;
+        if (but) {
+          dx = but.x - oiseau.x;
+          dy = but.y - oiseau.y;
+          const loin = Math.hypot(dx, dy);
+          const pas = Math.min(V, loin * 0.18);
+          if (loin > 0.5) {
+            dx = (dx / loin) * pas;
+            dy = (dy / loin) * pas;
+          } else dx = dy = 0;
+        }
+        const x = borne(oiseau.x + dx, 24, l - 24);
+        const y = borne(oiseau.y + dy, 24, H - 24);
+        oiseau.vx = (x - oiseau.x) / V;
+        oiseau.vy = (y - oiseau.y) / V;
+        oiseau.x = x;
+        oiseau.y = y;
+      }
+
+      function sonner() {
+        if (!son) return;
+        const { ctx, source, force, place } = son;
+        const t = ctx.currentTime;
+        const allure = Math.hypot(oiseau.vx, oiseau.vy);
+        const recul = allure ? Math.max(0, -oiseau.vx) / allure : 0;
+        const f = Math.min(1, allure) * (1 - (1 - RECUL) * recul);
+        const part = BOUCLE.naissante + (BOUCLE.pleine - BOUCLE.naissante) * f;
+        const en = part < son.part ? BOUCLE.baisse : part > son.part ? BOUCLE.suit : son.en;
+        son.part = part;
+        son.en = en;
+        force.gain.setTargetAtTime(VOLUME * part, t, en);
+        place?.pan.setTargetAtTime(borne((2 * oiseau.x) / l - 1, -1, 1) * ECART, t, PLACE);
+        const h = borne(1 - (2 * oiseau.y) / H, -1, 1);
+        source.playbackRate.setTargetAtTime(2 ** ((HAUTEURS[hauteur] * h) / 12), t, GLISSE);
+      }
+
+      async function ouvrir() {
+        const ctx = new AudioContext();
+        /* une page d'ecoute : elle s'entend meme en mode silencieux */
+        if (navigator.audioSession) navigator.audioSession.type = 'playback';
+        void ctx.resume();
+        const lu = await fetch('moteur-1.mp3');
+        if (!lu.ok) throw new Error('moteur introuvable');
+        const tampon = await ctx.decodeAudioData(await lu.arrayBuffer());
+        const source = ctx.createBufferSource();
+        source.buffer = tampon;
+        source.loop = true;
+        source.loopStart = BOUCLE.marge / 2;
+        source.loopEnd = BOUCLE.marge / 2 + BOUCLE.duree;
+        const force = ctx.createGain();
+        force.gain.value = 0;
+        const place = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+        source.connect(force);
+        if (place) force.connect(place).connect(ctx.destination);
+        else force.connect(ctx.destination);
+        source.start(0, BOUCLE.marge / 2);
+        son = { ctx, source, force, place, part: 0, en: BOUCLE.suit };
+      }
+
+      const css = getComputedStyle(document.documentElement);
+      const ENCRE = css.getPropertyValue('--encre');
+      const PAPIER = css.getPropertyValue('--papier');
+
+      function dessiner() {
+        c.clearRect(0, 0, l, H);
+        /* les milieux, en pointille : au centre, rien ne penche */
+        c.strokeStyle = 'rgb(22 22 15 / 14%)';
+        c.setLineDash([3, 7]);
+        c.beginPath();
+        c.moveTo(l / 2, 0);
+        c.lineTo(l / 2, H);
+        c.moveTo(0, H / 2);
+        c.lineTo(l, H / 2);
+        c.stroke();
+        c.setLineDash([]);
+        c.save();
+        c.translate(oiseau.x, oiseau.y);
+        c.rotate(oiseau.vy * 0.35);
+        c.scale(1.5, 1.5);
+        c.fillStyle = ENCRE;
+        c.beginPath();
+        c.moveTo(-3, -10);
+        c.ellipse(-3, 0, 14, 10, 0, -Math.PI / 2, Math.PI / 2);
+        c.quadraticCurveTo(-2, 3, -9, 2);
+        c.quadraticCurveTo(-13, 0, -9, -2);
+        c.quadraticCurveTo(-2, -3, -3, -10);
+        c.fill();
+        for (const cote of [-5, 5]) {
+          c.fillStyle = PAPIER;
+          c.beginPath();
+          c.arc(2, cote, 3.5, 0, 7);
+          c.fill();
+          c.fillStyle = ENCRE;
+          c.beginPath();
+          c.arc(2 + borne(oiseau.vx, -1, 1), cote + borne(oiseau.vy, -1, 1), 1.5, 0, 7);
+          c.fill();
+        }
+        c.restore();
+      }
+
+      let avant = 0;
+      let reste = 0;
+      function image(t) {
+        reste = Math.min(100, reste + (t - avant));
+        avant = t;
+        while (reste >= 1000 / 60) {
+          reste -= 1000 / 60;
+          avancer();
+        }
+        sonner();
+        dessiner();
+        requestAnimationFrame(image);
+      }
+
+      const viser = (e) => {
+        const r = toile.getBoundingClientRect();
+        but = { x: e.clientX - r.left, y: e.clientY - r.top };
+      };
+      toile.addEventListener('pointerdown', (e) => {
+        toile.setPointerCapture(e.pointerId);
+        viser(e);
+      });
+      toile.addEventListener('pointermove', (e) => {
+        if (toile.hasPointerCapture(e.pointerId)) viser(e);
+      });
+      for (const fin of ['pointerup', 'pointercancel'])
+        toile.addEventListener(fin, () => {
+          but = null;
+        });
+
+      for (const bouton of document.querySelectorAll('[data-hauteur]'))
+        bouton.addEventListener('click', () => {
+          hauteur = Number(bouton.dataset.hauteur);
+          for (const autre of document.querySelectorAll('[data-hauteur]'))
+            autre.setAttribute('aria-pressed', String(autre === bouton));
+        });
+
+      $('depart').addEventListener('click', async () => {
+        $('mot').textContent = 'Le moteur arrive…';
+        $('depart').disabled = true;
+        try {
+          await ouvrir();
+          $('depart').hidden = true;
+        } catch {
+          $('mot').textContent = 'Le son n’a pas pu se charger. Appuie pour réessayer.';
+          $('depart').disabled = false;
+        }
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (!son) return;
+        void (document.hidden ? son.ctx.suspend() : son.ctx.resume());
+      });
+      /* l'iPhone coupe le son apres un appel ou un autre lecteur : le toucher suivant le rend */
+      document.addEventListener('pointerup', () => {
+        if (son && son.ctx.state !== 'running') void son.ctx.resume();
+      });
+
+      addEventListener('resize', mesurer);
+      mesurer();
+      requestAnimationFrame((t) => {
+        avant = t;
+        image(t);
+      });
+    </script>
+  </body>
+</html>
