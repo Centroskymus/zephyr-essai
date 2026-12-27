@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Zéphyr, le vol d’automne avec tes sons</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <style>
+      :root {
+        color-scheme: light;
+        --papier: #f4f4f1;
+        --encre: #14140e;
+        --doux: #5c5c53;
+        --trait: #cfcfc6;
+        --pale: #e6e7e3;
+        --auteur: #6a35b8;
+        --jeu: #1f62a8;
+        --neuf: #b34e00;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--papier);
+        color: var(--encre);
+        font:
+          16px/1.4 system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+        padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+          max(24px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      }
+      .page {
+        max-width: 900px;
+        margin: auto;
+        display: grid;
+        gap: 12px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 21px;
+        line-height: 1.2;
+      }
+      h2 {
+        font-size: 19px;
+        margin-top: 14px;
+      }
+      h3 {
+        font-size: 16px;
+        line-height: 1.25;
+      }
+      .doux {
+        color: var(--doux);
+        font-size: 14px;
+      }
+      button {
+        font: 600 15px/1.15 inherit;
+        font-family: inherit;
+        color: inherit;
+        background: none;
+        border: 1.5px solid currentColor;
+        border-radius: 9px;
+        min-height: 44px;
+        padding: 6px 12px;
+        cursor: pointer;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:active {
+        background: var(--pale);
+      }
+      button:focus-visible,
+      textarea:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid var(--neuf);
+        outline-offset: 2px;
+      }
+      button[aria-pressed='true'] {
+        background: var(--encre);
+        border-color: var(--encre);
+        color: var(--papier);
+      }
+      video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1334 / 940;
+        background: var(--pale);
+        border-radius: 6px;
+      }
+      .trois {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+      .rang {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+      }
+      .auteur {
+        color: var(--auteur);
+      }
+      .jeu {
+        color: var(--jeu);
+      }
+      .neuf {
+        color: var(--neuf);
+      }
+      details {
+        border: 1.5px solid var(--trait);
+        border-radius: 9px;
+        padding: 0 12px;
+      }
+      summary {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      details[open] {
+        padding-bottom: 12px;
+      }
+      .scenes {
+        display: grid;
+        gap: 6px;
+      }
+      .scenes button {
+        text-align: left;
+        border-color: var(--trait);
+        font-weight: 500;
+      }
+      .son {
+        border-top: 1px solid var(--trait);
+        padding: 12px 0;
+        display: grid;
+        gap: 8px;
+      }
+      .son .heure {
+        border-color: var(--trait);
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+      }
+      textarea {
+        font: inherit;
+        width: 100%;
+        min-height: 44px;
+        padding: 9px;
+        border: 1.5px solid var(--trait);
+        border-radius: 9px;
+        background: #fff;
+        color: inherit;
+      }
+      #texte {
+        min-height: 130px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <h1>Le vol d’automne avec tes sons</h1>
+      <p class="doux">
+        Au bas de l’image, chaque son est nommé quand il sonne :
+        <b class="auteur">violet, les tiens</b> ;
+        <b class="jeu">bleu, ceux de Claude déjà dans le jeu</b> ;
+        <b class="neuf">orange, ceux que Claude vient de créer</b>. Écoute avec un casque :
+        plusieurs de tes sons sont très graves, un haut-parleur de téléphone ne les rend presque
+        pas.
+      </p>
+      <video id="film" controls playsinline preload="metadata" src="film-tout.mp4"></video>
+      <div class="trois" id="pistes" role="group" aria-label="Ce qu’on entend">
+        <button data-piste="tout" aria-pressed="true">Tout</button>
+        <button data-piste="auteur" aria-pressed="false">Tes sons seuls</button>
+        <button data-piste="claude" aria-pressed="false">Claude seul</button>
+      </div>
+      <details>
+        <summary>Aller à une scène</summary>
+        <div class="scenes" id="scenes"></div>
+      </details>
+      <div id="listes"></div>
+      <h2>Tes réponses</h2>
+      <p class="doux">Elles restent dans ce téléphone. Copie-les, puis colle-les à Claude.</p>
+      <button id="copier">Copier mes réponses</button>
+      <textarea id="texte" readonly aria-label="Tes réponses"></textarea>
+    </main>
+    <script>
+      const D = {"sons": [{"cle": "temps", "qui": "auteur", "n": "8, 9", "nom": "Temps d’automne", "quoi": "Le fond du vol, à la place de la pluie et du vent.", "f": ["seuls/temps-1.mp3"], "t": [0.1, 73.4, 94.1, 145.8, 169.9, 190.6, 222.3, 249.1, 265.7, 300.9, 343.2, 456.8]}, {"cle": "moteur", "qui": "auteur", "n": "16", "nom": "Moteur de Zéphyr", "quoi": "Plus fort quand il accélère, plus doux quand il ralentit.", "f": ["seuls/moteur-1.mp3"], "t": [0.1, 73.4, 94.1, 145.8, 169.9, 190.6, 222.3, 249.1, 265.7, 300.9, 362.0, 456.8]}, {"cle": "note", "qui": "auteur", "n": "21", "nom": "Porte : une note de la gamme", "quoi": "Une des huit notes au hasard, jamais deux fois la même de suite.", "f": ["seuls/note-1.mp3", "seuls/note-2.mp3", "seuls/note-3.mp3", "seuls/note-4.mp3", "seuls/note-5.mp3", "seuls/note-6.mp3", "seuls/note-7.mp3", "seuls/note-8.mp3"], "t": [13.8, 19.1, 24.3, 29.6, 34.9, 40.1, 46.4, 47.5, 48.6]}, {"cle": "saut", "qui": "auteur", "n": "32", "nom": "Le multiplicateur saute", "quoi": "À chacun de ses petits sauts.", "f": ["seuls/saut-1.mp3"], "t": [96.1, 97.8, 99.0, 100.4, 102.6, 103.7, 104.8, 107.1, 108.7, 110.2, 111.6]}, {"cle": "tourne", "qui": "auteur", "n": "32", "nom": "Le multiplicateur tourne", "quoi": "À chacun de ses tours.", "f": ["seuls/tourne-1.mp3", "seuls/tourne-2.mp3", "seuls/tourne-3.mp3", "seuls/tourne-4.mp3", "seuls/tourne-5.mp3"], "t": [95.7, 96.2, 96.9, 98.6, 99.5, 101.4, 101.9, 103.1, 104.2, 105.5, 107.0, 108.0, 108.8, 109.6, 111.1]}, {"cle": "prise", "qui": "auteur", "n": "32", "nom": "Multiplicateur attrapé", "quoi": "", "f": ["seuls/prise-1.mp3"], "t": [100.4, 106.0, 111.7]}, {"cle": "trouClaude", "qui": "auteur", "n": "66", "nom": "Trou noir : grondement", "quoi": "Les trois ensemble, tant que le trou noir est là.", "f": ["seuls/trouClaude-1.mp3"], "t": [171.3]}, {"cle": "trouElectrique", "qui": "auteur", "n": "66", "nom": "Trou noir : électrique", "quoi": "", "f": ["seuls/trouElectrique-1.mp3"], "t": [171.3]}, {"cle": "trouPiano", "qui": "auteur", "n": "66", "nom": "Trou noir : piano", "quoi": "", "f": ["seuls/trouPiano-1.mp3"], "t": [171.3]}, {"cle": "dedaleChrono", "qui": "auteur", "n": "72", "nom": "Dédale : chronomètre", "quoi": "Avec le piano, tant que le décompte court.", "f": ["seuls/dedaleChrono-1.mp3"], "t": [200.8, 232.4]}, {"cle": "dedalePiano", "qui": "auteur", "n": "72", "nom": "Dédale : piano", "quoi": "", "f": ["seuls/dedalePiano-1.mp3"], "t": [200.8, 232.4]}, {"cle": "sautZephyr", "qui": "auteur", "n": "40", "nom": "Loterie : Zéphyr saute", "quoi": "Juste avant la nuée.", "f": ["seuls/sautZephyr-1.mp3"], "t": [271.9, 307.1]}, {"cle": "impactZephyr", "qui": "auteur", "n": "40", "nom": "Loterie : il retombe", "quoi": "La nuée part.", "f": ["seuls/impactZephyr-1.mp3"], "t": [274.0, 309.2]}, {"cle": "nuee", "qui": "auteur", "n": "42", "nom": "La nuée", "quoi": "", "f": ["seuls/nuee-1.mp3"], "t": [276.0, 311.2]}, {"cle": "avantCercle", "qui": "auteur", "n": "76", "nom": "Juste avant le cercle blanc", "quoi": "Il monte et finit sur l’impact.", "f": ["seuls/avantCercle-1.mp3"], "t": [365.5, 369.5, 373.4]}, {"cle": "impactCercle", "qui": "auteur", "n": "76", "nom": "Impact du cercle blanc", "quoi": "Trois fois, de plus en plus fort.", "f": ["seuls/impactCercle-1.mp3"], "t": [366.4, 370.4, 374.3]}, {"cle": "choc", "qui": "jeu", "n": "19", "nom": "Choc, un cœur perdu", "quoi": "", "f": ["seuls/choc-1.mp3", "seuls/choc-2.mp3"], "t": [117.8, 125.5, 467.9]}, {"cle": "meche", "qui": "jeu", "n": "25", "nom": "La mèche de la bombe", "quoi": "", "f": ["seuls/meche-1.mp3"], "t": [74.8, 78.2, 82.0, 250.6]}, {"cle": "eclat", "qui": "jeu", "n": "25", "nom": "L’explosion", "quoi": "", "f": ["seuls/eclat-1.mp3", "seuls/eclat-2.mp3", "seuls/eclat-3.mp3"], "t": [75.9, 79.6, 83.3, 84.2, 254.2, 254.3, 254.9, 255.8, 255.9, 256.3, 256.5, 257.7, 257.8, 258.1, 258.6, 259.2, 260.0, 260.5, 260.8, 261.9, 262.4, 263.0, 263.4, 263.7, 263.8]}, {"cle": "coeur", "qui": "jeu", "n": "30", "nom": "Cœur attrapé", "quoi": "", "f": ["seuls/coeur-1.mp3", "seuls/coeur-2.mp3"], "t": [134.8, 141.7]}, {"cle": "ralenti", "qui": "jeu", "n": "35", "nom": "Le ralenti part", "quoi": "", "f": ["seuls/ralenti-1.mp3"], "t": [149.5]}, {"cle": "bouclier", "qui": "jeu", "n": "37", "nom": "Le bouclier part", "quoi": "", "f": ["seuls/bouclier-1.mp3"], "t": [161.4]}, {"cle": "cran", "qui": "jeu", "n": "44", "nom": "La roulette tourne", "quoi": "", "f": ["seuls/cran-1.mp3", "seuls/cran-2.mp3", "seuls/cran-3.mp3", "seuls/cran-4.mp3"], "t": [282.3, 317.6, 319.5]}, {"cle": "jouer", "qui": "jeu", "n": "45", "nom": "Appui sur « Jouer »", "quoi": "", "f": ["seuls/jouer-1.mp3"], "t": [283.9, 321.0]}, {"cle": "passage", "qui": "jeu", "n": "46", "nom": "Vers le mini-jeu", "quoi": "", "f": ["seuls/passage-1.mp3"], "t": [284.9, 321.2]}, {"cle": "juste", "qui": "jeu", "n": "47", "nom": "Bonne réponse", "quoi": "", "f": ["seuls/juste-1.mp3", "seuls/juste-2.mp3", "seuls/juste-3.mp3"], "t": [287.2, 289.7, 292.2]}, {"cle": "faux", "qui": "jeu", "n": "48", "nom": "Mauvaise réponse", "quoi": "", "f": ["seuls/faux-1.mp3", "seuls/faux-2.mp3", "seuls/faux-3.mp3"], "t": [323.6, 337.0]}, {"cle": "passe", "qui": "jeu", "n": "51", "nom": "« Je passe »", "quoi": "", "f": ["seuls/passe-1.mp3", "seuls/passe-2.mp3", "seuls/passe-3.mp3"], "t": [333.0]}, {"cle": "pendule", "qui": "jeu", "n": "49", "nom": "Les dernières secondes", "quoi": "", "f": ["seuls/pendule-1.mp3"], "t": [349.1]}, {"cle": "ecoule", "qui": "jeu", "n": "50", "nom": "Temps écoulé", "quoi": "", "f": ["seuls/ecoule-1.mp3"], "t": [354.1]}, {"cle": "gagne", "qui": "jeu", "n": "53", "nom": "Mini-jeu gagné", "quoi": "", "f": ["seuls/gagne-1.mp3"], "t": [294.2]}, {"cle": "mise", "qui": "jeu", "n": "55", "nom": "La mise est versée", "quoi": "", "f": ["seuls/mise-1.mp3", "seuls/mise-2.mp3"], "t": [294.2]}, {"cle": "manque", "qui": "jeu", "n": "54", "nom": "Mini-jeu manqué", "quoi": "", "f": ["seuls/manque-1.mp3"], "t": [339.2, 356.3]}, {"cle": "poussiere", "qui": "jeu", "n": "87", "nom": "Fin du vol, la poussière", "quoi": "", "f": ["seuls/poussiere-1.mp3"], "t": [467.9]}, {"cle": "feuilles", "qui": "neuf", "n": "10", "nom": "Tourbillon de feuilles", "quoi": "De vraies feuilles sèches.", "f": ["seuls/feuilles-1.mp3", "seuls/feuilles-2.mp3"], "t": [47.4, 137.6]}, {"cle": "serie", "qui": "neuf", "n": "22", "nom": "Trois portes d’affilée", "quoi": "Quatre notes qui montent.", "f": ["seuls/serie-1.mp3"], "t": [48.6]}, {"cle": "frole", "qui": "neuf", "n": "29", "nom": "Obstacle frôlé", "quoi": "Un petit souffle. Risque de « parasite » : à toi de voir.", "f": ["seuls/frole-1.mp3"], "t": [56.0]}, {"cle": "repart", "qui": "neuf", "n": "24", "nom": "Obstacle qui repart", "quoi": "Un souffle à l’envers.", "f": ["seuls/repart-1.mp3"], "t": [64.4]}, {"cle": "murTremble", "qui": "neuf", "n": "23", "nom": "Le mur tremble", "quoi": "Bois qui craque, gravier.", "f": ["seuls/murTremble-1.mp3"], "t": [68.8]}, {"cle": "murFend", "qui": "neuf", "n": "23", "nom": "Le mur se fend", "quoi": "Pierre et bois qui cassent.", "f": ["seuls/murFend-1.mp3"], "t": [69.2]}, {"cle": "eclatCarre", "qui": "neuf", "n": "26", "nom": "Bombe carrée", "quoi": "Un grave ajouté à l’explosion.", "f": ["seuls/eclatCarre-1.mp3"], "t": [79.7, 254.2, 254.3, 254.9, 256.0, 256.3, 256.5, 257.8, 258.1, 258.6, 259.2, 260.1, 260.5, 260.8, 263.1, 263.8, 263.9]}, {"cle": "eclatGigogne", "qui": "neuf", "n": "27", "nom": "Bombe gigogne", "quoi": "Un crépitement ajouté au premier éclat.", "f": ["seuls/eclatGigogne-1.mp3"], "t": [83.4, 255.9, 262.4]}, {"cle": "tensionFleche", "qui": "neuf", "n": "28", "nom": "Bombe à flèche : elle vise", "quoi": "Un bois qui se tend.", "f": ["seuls/tensionFleche-1.mp3"], "t": [87.5]}, {"cle": "tir", "qui": "neuf", "n": "28", "nom": "Bombe à flèche : elle tire", "quoi": "Un sifflement.", "f": ["seuls/tir-1.mp3"], "t": [90.7]}, {"cle": "ferveurPerdue", "qui": "neuf", "n": "33", "nom": "Multiplicateur perdu", "quoi": "Une étincelle qui s’éteint.", "f": ["seuls/ferveurPerdue-1.mp3"], "t": [118.3]}, {"cle": "dernierCoeur", "qui": "neuf", "n": "20", "nom": "Dernier cœur", "quoi": "Quatre battements, qui s’éloignent.", "f": ["seuls/dernierCoeur-1.mp3"], "t": [126.5, 463.4]}, {"cle": "content", "qui": "neuf", "n": "18", "nom": "Zéphyr est content", "quoi": "Deux petites notes.", "f": ["seuls/content-1.mp3", "seuls/content-2.mp3"], "t": [135.2, 142.1]}, {"cle": "coeurRare", "qui": "neuf", "n": "31", "nom": "Cœur rare", "quoi": "Des notes en plus du cœur ordinaire.", "f": ["seuls/coeurRare-1.mp3"], "t": [141.8]}, {"cle": "jaugeBleue", "qui": "neuf", "n": "34", "nom": "Ralenti prêt", "quoi": "Deux notes de verre.", "f": ["seuls/jaugeBleue-1.mp3"], "t": [147.2]}, {"cle": "finRalenti", "qui": "neuf", "n": "36", "nom": "Fin du ralenti", "quoi": "Le son remonte.", "f": ["seuls/finRalenti-1.mp3"], "t": [155.6]}, {"cle": "jaugeRouge", "qui": "neuf", "n": "34", "nom": "Bouclier prêt", "quoi": "Deux petits gongs.", "f": ["seuls/jaugeRouge-1.mp3"], "t": [158.2]}, {"cle": "repousse", "qui": "neuf", "n": "38", "nom": "Le bouclier repousse", "quoi": "Un choc de bois mat.", "f": ["seuls/repousse-1.mp3", "seuls/repousse-2.mp3"], "t": [163.8, 163.9]}, {"cle": "murBrise", "qui": "neuf", "n": "38", "nom": "Mur brisé par le bouclier", "quoi": "Pierre et bois.", "f": ["seuls/murBrise-1.mp3"], "t": [163.9]}, {"cle": "finBouclier", "qui": "neuf", "n": "39", "nom": "Fin du bouclier", "quoi": "La bulle éclate doucement.", "f": ["seuls/finBouclier-1.mp3"], "t": [167.2]}, {"cle": "trouAnnonce", "qui": "neuf", "n": "65", "nom": "Le trou noir s’annonce", "quoi": "Un grave qui monte.", "f": ["seuls/trouAnnonce-1.mp3"], "t": [171.3]}, {"cle": "peur", "qui": "neuf", "n": "17", "nom": "Zéphyr a peur", "quoi": "Un souffle qui tremble.", "f": ["seuls/peur-1.mp3"], "t": [172.2]}, {"cle": "avale", "qui": "neuf", "n": "67", "nom": "Le trou avale un obstacle", "quoi": "Aspiration, craquement.", "f": ["seuls/avale-1.mp3", "seuls/avale-2.mp3", "seuls/avale-3.mp3"], "t": [174.8, 178.5, 179.4, 180.5, 183.5, 185.2]}, {"cle": "avaleZephyr", "qui": "neuf", "n": "68", "nom": "Le trou avale Zéphyr", "quoi": "Tout est aspiré, puis le silence.", "f": ["seuls/avaleZephyr-1.mp3"], "t": [177.7]}, {"cle": "coeursAccrochent", "qui": "neuf", "n": "69", "nom": "Deux cœurs viennent le sauver", "quoi": "Deux doubles battements.", "f": ["seuls/coeursAccrochent-1.mp3"], "t": [179.2]}, {"cle": "coeursPortent", "qui": "neuf", "n": "69", "nom": "Ils le remontent", "quoi": "Quatre notes qui montent.", "f": ["seuls/coeursPortent-1.mp3"], "t": [179.8]}, {"cle": "repose", "qui": "neuf", "n": "69", "nom": "Il est reposé", "quoi": "", "f": ["seuls/repose-1.mp3"], "t": [182.1]}, {"cle": "dedaleArrive", "qui": "neuf", "n": "70", "nom": "Les murs du Dédale arrivent", "quoi": "De la pierre qui glisse.", "f": ["seuls/dedaleArrive-1.mp3"], "t": [196.8, 228.5]}, {"cle": "devientBille", "qui": "neuf", "n": "71", "nom": "Zéphyr devient une bille", "quoi": "", "f": ["seuls/devientBille-1.mp3"], "t": [198.1, 229.7]}, {"cle": "bille", "qui": "neuf", "n": "71", "nom": "La bille roule", "quoi": "Plus fort quand elle va vite.", "f": ["seuls/bille-1.mp3"], "t": [198.8, 230.5]}, {"cle": "billeCogne", "qui": "neuf", "n": "71", "nom": "La bille cogne", "quoi": "De petits chocs de bois.", "f": ["seuls/billeCogne-1.mp3", "seuls/billeCogne-2.mp3", "seuls/billeCogne-3.mp3", "seuls/billeCogne-4.mp3"], "t": [200.2, 207.2, 209.3, 216.3, 216.9, 231.9, 232.6, 233.7, 234.3, 235.5, 236.9, 237.5, 238.3, 239.2, 239.6, 239.9, 240.0, 240.4]}, {"cle": "dedaleReussi", "qui": "neuf", "n": "73", "nom": "Dédale réussi", "quoi": "", "f": ["seuls/dedaleReussi-1.mp3"], "t": [216.9]}, {"cle": "dedaleRecrache", "qui": "neuf", "n": "73", "nom": "La porte le rend", "quoi": "", "f": ["seuls/dedaleRecrache-1.mp3"], "t": [219.1]}, {"cle": "dedaleEffondre", "qui": "neuf", "n": "73", "nom": "Le Dédale s’effondre", "quoi": "Un vrai éboulement.", "f": ["seuls/dedaleEffondre-1.mp3"], "t": [240.4]}, {"cle": "dedaleHisse", "qui": "neuf", "n": "73", "nom": "Un cœur le remonte", "quoi": "", "f": ["seuls/dedaleHisse-1.mp3"], "t": [243.9]}, {"cle": "salve", "qui": "neuf", "n": "74", "nom": "La Salve", "quoi": "Des percussions qui se resserrent.", "f": ["seuls/salve-1.mp3"], "t": [250.6]}, {"cle": "repit", "qui": "neuf", "n": "75", "nom": "Le répit", "quoi": "Un grand calme.", "f": ["seuls/repit-1.mp3"], "t": [260.6]}, {"cle": "accroche", "qui": "neuf", "n": "43", "nom": "Zéphyr s’accroche en haut", "quoi": "Un frottement.", "f": ["seuls/accroche-1.mp3"], "t": [281.0, 316.2]}, {"cle": "doree", "qui": "neuf", "n": "41", "nom": "La loterie dorée approche", "quoi": "Un scintillement.", "f": ["seuls/doree-1.mp3"], "t": [302.3]}, {"cle": "effrite", "qui": "neuf", "n": "77", "nom": "Le ciel s’effrite", "quoi": "Verre et sable.", "f": ["seuls/effrite-1.mp3"], "t": [374.6]}, {"cle": "toutSEffondre", "qui": "neuf", "n": "77", "nom": "Tout s’effondre", "quoi": "", "f": ["seuls/toutSEffondre-1.mp3"], "t": [382.8]}, {"cle": "entreeDuTube", "qui": "neuf", "n": "78", "nom": "L’entrée du tube", "quoi": "", "f": ["seuls/entreeDuTube-1.mp3"], "t": [384.3]}, {"cle": "tube", "qui": "neuf", "n": "79", "nom": "Dans le tube", "quoi": "Une balle sur du verre, dans un grand espace.", "f": ["seuls/tube-1.mp3"], "t": [385.3, 409.7]}, {"cle": "looping", "qui": "neuf", "n": "80", "nom": "Looping", "quoi": "Un air qui tourne.", "f": ["seuls/looping-1.mp3"], "t": [393.7, 401.1, 406.5, 409.7]}, {"cle": "chuteDuTube", "qui": "neuf", "n": "80", "nom": "La chute", "quoi": "Un son qui tombe.", "f": ["seuls/chuteDuTube-1.mp3"], "t": [406.7]}, {"cle": "tubeEnEtoiles", "qui": "neuf", "n": "81", "nom": "Le tube devient étoiles", "quoi": "Des tintements.", "f": ["seuls/tubeEnEtoiles-1.mp3"], "t": [411.1]}, {"cle": "choixDuTrace", "qui": "neuf", "n": "82", "nom": "Les tracés paraissent", "quoi": "Un éventail de cartes.", "f": ["seuls/choixDuTrace-1.mp3"], "t": [415.1, 429.4]}, {"cle": "carteTourne", "qui": "neuf", "n": "82", "nom": "Tourner les tracés", "quoi": "Une carte glisse.", "f": ["seuls/carteTourne-1.mp3", "seuls/carteTourne-2.mp3", "seuls/carteTourne-3.mp3"], "t": [421.5, 422.5, 423.5, 430.4, 431.5, 432.5, 433.5, 434.6]}, {"cle": "traceCoche", "qui": "neuf", "n": "82", "nom": "Tracé coché", "quoi": "", "f": ["seuls/traceCoche-1.mp3"], "t": [424.6, 435.6]}, {"cle": "traceFaux", "qui": "neuf", "n": "82", "nom": "Mauvais tracé", "quoi": "", "f": ["seuls/traceFaux-1.mp3"], "t": [425.4]}, {"cle": "traceJuste", "qui": "neuf", "n": "82", "nom": "Bon tracé", "quoi": "", "f": ["seuls/traceJuste-1.mp3"], "t": [436.4]}, {"cle": "mondeRevient", "qui": "neuf", "n": "83", "nom": "Le monde revient", "quoi": "", "f": ["seuls/mondeRevient-1.mp3"], "t": [442.1]}, {"cle": "recompense", "qui": "neuf", "n": "83", "nom": "La récompense", "quoi": "", "f": ["seuls/recompense-1.mp3"], "t": [453.5]}, {"cle": "pause", "qui": "neuf", "n": "86", "nom": "Pause", "quoi": "Tout s’éloigne.", "f": ["seuls/pause-1.mp3"], "t": [458.2]}, {"cle": "reprise", "qui": "neuf", "n": "86", "nom": "Reprise", "quoi": "Tout revient.", "f": ["seuls/reprise-1.mp3"], "t": [460.8]}, {"cle": "scoreDefile", "qui": "neuf", "n": "88", "nom": "Le score défile", "quoi": "Des grains de bois.", "f": ["seuls/scoreDefile-1.mp3"], "t": [470.4]}, {"cle": "scoreFige", "qui": "neuf", "n": "88", "nom": "Le score s’arrête", "quoi": "", "f": ["seuls/scoreFige-1.mp3"], "t": [474.4]}, {"cle": "miniJeuCompte", "qui": "neuf", "n": "89", "nom": "Un mini-jeu compté", "quoi": "", "f": ["seuls/miniJeuCompte-1.mp3", "seuls/miniJeuCompte-2.mp3", "seuls/miniJeuCompte-3.mp3"], "t": [475.0, 476.2]}, {"cle": "record", "qui": "neuf", "n": "90", "nom": "Nouveau record", "quoi": "Le grand moment.", "f": ["seuls/record-1.mp3"], "t": [477.1]}], "chapitres": [[0, "Le vol d’automne : la pluie, le moteur, les portes"], [41.4, "Trois portes d’affilée"], [51.13, "Les obstacles : frôlé, qui repart, mur qui se fend"], [73.23, "Les bombes : ronde, carrée, gigogne, à flèche"], [93.93, "Le multiplicateur : il saute, il tourne, on l’attrape"], [113.07, "Le choc, le multiplicateur perdu, le dernier cœur"], [130.03, "Le cœur, puis le cœur rare"], [145.63, "Le ralenti : jauge pleine, départ, fin"], [158.1, "Le bouclier : jauge pleine, départ, murs brisés, fin"], [169.77, "Le trou noir : annonce, présence, ce qu’il avale"], [176.73, "Le trou noir avale Zéphyr, deux cœurs le sauvent"], [190.5, "Le Dédale réussi"], [222.17, "Le Dédale perdu : il s’effondre, un cœur remonte Zéphyr"], [249.0, "La Salve de bombes, puis le répit"], [265.53, "La loterie, la nuée, un mini-jeu gagné"], [300.73, "La loterie dorée, un mini-jeu manqué"], [343.1, "Les dernières secondes, le temps écoulé"], [361.87, "La grande cassure : le cercle blanc, trois impacts"], [373.77, "Le ciel s’effrite"], [382.8, "Tout s’effondre, l’entrée du tube"], [388.77, "Dans le tube : la course, la chute"], [409.63, "Le tube devient étoiles, puis le choix du tracé"], [442.07, "Le monde revient, dans une autre saison"], [456.7, "La pause, puis la reprise"], [463.33, "La fin du vol : la poussière, le score, le record"]], "duree": 484.9};
+      const CLE = 'zephyr:vol-automne';
+      const TITRES = {
+        auteur: 'Tes sons',
+        jeu: 'De Claude, déjà dans le jeu',
+        neuf: 'De Claude, nouveaux',
+      };
+      const AVIS = ['Je garde', 'À revoir', 'À enlever'];
+      const FORCES = ['Moins fort', 'Plus fort'];
+      const ici = (id) => document.getElementById(id);
+      const film = ici('film');
+      let dits = {};
+      try {
+        dits = JSON.parse(localStorage.getItem(CLE)) || {};
+      } catch {
+        /* rien de garde */
+      }
+      const heure = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+      const creer = (nom, classe, texte) => {
+        const n = document.createElement(nom);
+        if (classe) n.className = classe;
+        if (texte) n.textContent = texte;
+        return n;
+      };
+
+      /* les trois films ont les memes images : on change de son sans perdre sa place */
+      for (const b of ici('pistes').children)
+        b.onclick = () => {
+          const t = film.currentTime;
+          const joue = !film.paused;
+          for (const x of ici('pistes').children) x.setAttribute('aria-pressed', String(x === b));
+          film.src = `film-${b.dataset.piste}.mp4`;
+          film.addEventListener(
+            'loadedmetadata',
+            () => {
+              film.currentTime = t;
+              if (joue) film.play();
+            },
+            { once: true },
+          );
+          film.load();
+          if (joue) film.play().catch(() => {});
+        };
+      const aller = (t) => {
+        seul.pause();
+        film.currentTime = Math.max(0, t - 0.8);
+        film.play();
+        film.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      };
+      for (const [t, titre] of D.chapitres) {
+        const b = creer('button', '', `${heure(t)}  ${titre}`);
+        b.onclick = () => aller(t + 0.8);
+        ici('scenes').append(b);
+      }
+
+      const seul = new Audio();
+      film.addEventListener('play', () => seul.pause());
+      const tours = {};
+      const ecouter = (s) => {
+        film.pause();
+        const i = tours[s.cle] ?? 0;
+        tours[s.cle] = (i + 1) % s.f.length;
+        seul.src = s.f[i];
+        seul.play();
+      };
+
+      const garder = () => {
+        try {
+          localStorage.setItem(CLE, JSON.stringify(dits));
+        } catch {
+          /* tant pis : le texte reste a l'ecran */
+        }
+        const lignes = [];
+        for (const s of D.sons) {
+          const d = dits[s.cle];
+          if (!d || !(d.avis || d.force || d.note)) continue;
+          lignes.push(
+            `- ${s.nom} (n° ${s.n}, ${s.qui === 'auteur' ? 'mon son' : 'Claude'}) : ${[d.avis, d.force, d.note].filter(Boolean).join(' ; ')}`,
+          );
+        }
+        ici('texte').value = lignes.length
+          ? `Mes réponses sur le vol d’automne :\n${lignes.join('\n')}`
+          : 'Aucune réponse pour l’instant.';
+      };
+      const choix = (s, champ, noms) =>
+        noms.map((nom) => {
+          const b = creer('button', '', nom);
+          const peindre = () =>
+            b.setAttribute('aria-pressed', String((dits[s.cle] || {})[champ] === nom));
+          b.onclick = () => {
+            const d = (dits[s.cle] ||= {});
+            d[champ] = d[champ] === nom ? '' : nom;
+            garder();
+            for (const f of b.parentNode.peintres) f();
+          };
+          return [b, peindre];
+        });
+
+      for (const [qui, titre] of Object.entries(TITRES)) {
+        const siens = D.sons.filter((s) => s.qui === qui);
+        const bloc = creer('details');
+        bloc.open = qui === 'auteur';
+        bloc.append(creer('summary', qui, `${titre} (${siens.length})`));
+        for (const s of siens) {
+          const carte = creer('div', 'son');
+          carte.append(creer('h3', qui, s.nom));
+          if (s.quoi) carte.append(creer('p', 'doux', s.quoi));
+          const jouer = creer('div', 'rang');
+          const b = creer(
+            'button',
+            '',
+            s.f.length > 1 ? `Écouter seul (${s.f.length} versions)` : 'Écouter seul',
+          );
+          b.onclick = () => ecouter(s);
+          jouer.append(b);
+          for (const t of s.t.slice(0, 4)) {
+            const h = creer('button', 'heure', heure(t));
+            h.setAttribute('aria-label', `${s.nom}, dans le film à ${heure(t)}`);
+            h.onclick = () => aller(t);
+            jouer.append(h);
+          }
+          const dire = creer('div', 'rang');
+          const tous = [...choix(s, 'avis', AVIS), ...choix(s, 'force', FORCES)];
+          dire.peintres = tous.map(([, f]) => f);
+          dire.append(...tous.map(([x]) => x));
+          for (const f of dire.peintres) f();
+          const note = creer('textarea');
+          note.rows = 1;
+          note.placeholder = 'Une remarque';
+          note.setAttribute('aria-label', `Remarque sur : ${s.nom}`);
+          note.value = (dits[s.cle] || {}).note || '';
+          note.oninput = () => {
+            (dits[s.cle] ||= {}).note = note.value.trim();
+            garder();
+          };
+          carte.append(jouer, dire, note);
+          bloc.append(carte);
+        }
+        const boite = creer('div');
+        boite.style.marginTop = '12px';
+        boite.append(bloc);
+        ici('listes').append(boite);
+      }
+      ici('copier').onclick = async () => {
+        const t = ici('texte');
+        try {
+          await navigator.clipboard.writeText(t.value);
+        } catch {
+          t.select();
+          document.execCommand('copy');
+        }
+        ici('copier').textContent = 'Copié';
+        setTimeout(() => (ici('copier').textContent = 'Copier mes réponses'), 1800);
+      };
+      garder();
+    </script>
+  </body>
+</html>
