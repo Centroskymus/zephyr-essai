@@ -35,31 +35,22 @@ Printemps
 
 Sons de l'auteur du jeu
 -----------------------
-- Multiplicateur (chute, tours et prise), explosion des bombes.
+- Multiplicateur (chute, tours et prise), explosion des bombes, notes des portes, trou
+  noir, loterie (saut et impact), nuée d'encre, cercle blanc de la grande cassure,
+  chronomètre et piano du Dédale.
 
 Bruits du vol et des mini-jeux
 ------------------------------
 Tous sous licence CC0 (https://creativecommons.org/publicdomain/zero/1.0/) : le crédit
 n'est pas exigé, il est donné par courtoisie. Modifiés pour le jeu : coupe, léger
 filtrage, volume.
-- Porte franchie, carillon de bois : Jan Schupke, « Tinysized SFX Library »
-  (OpenGameArt).
 - Choc, tambour étouffé, et cœur ramassé, tambour de bois : Versilian Studios,
   « VCSL » : https://github.com/sgossner/VCSL
 - Ralenti, corde : Ben Burnes, « Organic Wooshes ».
 - Bouclier, grande aile et vent : AntumDeluge, « Large Wings Flap », d'après dave.des ;
   Kenney, « RPG Audio », https://kenney.nl ; m1chiboi, « Beansjam mobile soundpack » (OpenGameArt).
-- Trou noir, caverne : Longor, « Airvent Loop » (OpenGameArt) ; Ben Burnes,
-  « Chairmat ».
-- Grande cassure, roche : themightyglider, « Moving Boulder » ; bart, « 68 Workshop
-  Sounds » ; StarNinjas, « Cave In » (OpenGameArt).
 - Zéphyr en poussière, grains : Versilian Studios, « VCSL » ; m1chiboi, « Beansjam
   mobile soundpack » (OpenGameArt).
-- Loterie prise, bois qui cède : AntumDeluge, « Tree Creaking » ; qubodup, « 35 wooden
-  cracks / hits / destructions », prises d'independent.nu ; Wuzzy, « Wooden dice on
-  wooden table roll » ; rubberduck, « 100 CC0 metal and wood SFX » (OpenGameArt).
-- Nuée d'encre, grains : Ben Burnes, « Pill Bottles » ; themightyglider, « Sow Seeds »
-  (OpenGameArt).
 - Cran de la roulette, bord de carte : Kenney, « Casino Audio ».
 - « Jouer », petit coffret de bois : rubberduck, « 100 CC0 metal and wood SFX ».
 - Bonne réponse, bois dans un bol, mauvaise réponse, bol reposé, et mise versée, noix
