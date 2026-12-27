@@ -15,7 +15,7 @@ Vent de l'automne
 
 Sons de l'auteur du jeu
 -----------------------
-- Tous les bruits du vol : moteur de Zéphyr et ses virages, cœurs gagnés et perdus, bouclier, multiplicateur (chute, tours et prise), explosion des bombes,
+- Tous les bruits du vol : les deux moteurs de Zéphyr, cœurs gagnés et perdus, bouclier, multiplicateur (chute, tours et prise), explosion des bombes,
   notes des portes, trou noir, loterie (trèfle, saut et impact), nuée d'encre, cercle blanc de la
   grande cassure, chronomètre et piano du Dédale.
 - Le grondement du trou noir reprend une version antérieure du jeu, faite de sons CC0 :
