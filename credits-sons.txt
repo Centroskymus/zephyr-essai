@@ -33,9 +33,9 @@ Printemps
   felix.blume, « Wind on bushes » (https://freesound.org/s/711106/), CC0.
 - Mouettes : pdsounds.org, « Herring gull », domaine public.
 
-Multiplicateur
---------------
-- Chute, tours et prise : sons de l'auteur du jeu.
+Sons de l'auteur du jeu
+-----------------------
+- Multiplicateur (chute, tours et prise), explosion des bombes.
 
 Bruits du vol et des mini-jeux
 ------------------------------
@@ -73,5 +73,4 @@ filtrage, volume.
   Ben Burnes, « Paper Cutter ».
 - Défi manqué, braise soufflée : Timopy, « Misc SFX Pack » ; AntumDeluge, « Fire
   Crackling » (OpenGameArt).
-- Bombe, flamme et pétards : rubberduck, « 80 CC0 RPG SFX » et « 25 CC0 bang /
-  firework SFX » (OpenGameArt).
+- Bombe, flamme de la mèche : rubberduck, « 80 CC0 RPG SFX » (OpenGameArt).
