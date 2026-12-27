@@ -33,6 +33,10 @@ Printemps
   felix.blume, « Wind on bushes » (https://freesound.org/s/711106/), CC0.
 - Mouettes : pdsounds.org, « Herring gull », domaine public.
 
+Multiplicateur
+--------------
+- Chute, tours et prise : sons de l'auteur du jeu.
+
 Bruits du vol et des mini-jeux
 ------------------------------
 Tous sous licence CC0 (https://creativecommons.org/publicdomain/zero/1.0/) : le crédit
@@ -42,10 +46,9 @@ filtrage, volume.
   (OpenGameArt).
 - Choc, tambour étouffé, et cœur ramassé, tambour de bois : Versilian Studios,
   « VCSL » : https://github.com/sgossner/VCSL
-- Multiplicateur, étoffe : Kenney, « RPG Audio » : https://kenney.nl
 - Ralenti, corde : Ben Burnes, « Organic Wooshes ».
 - Bouclier, grande aile et vent : AntumDeluge, « Large Wings Flap », d'après dave.des ;
-  Kenney, « RPG Audio » ; m1chiboi, « Beansjam mobile soundpack » (OpenGameArt).
+  Kenney, « RPG Audio », https://kenney.nl ; m1chiboi, « Beansjam mobile soundpack » (OpenGameArt).
 - Trou noir, caverne : Longor, « Airvent Loop » (OpenGameArt) ; Ben Burnes,
   « Chairmat ».
 - Grande cassure, roche : themightyglider, « Moving Boulder » ; bart, « 68 Workshop
