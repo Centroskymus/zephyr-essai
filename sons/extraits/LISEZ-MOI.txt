@@ -1,0 +1,195 @@
+ZÉPHYR : LES EXTRAITS, UN PAR BRUIT
+
+149 extraits muets, 8 minutes en tout. Chacun montre un seul bruit quand c'est possible.
+Ceux marqués MÊLÉ en montrent plusieurs qui se croisent dans le jeu : à garder pour la fin, ou à refaire bruit par bruit.
+
+POUR S'EN SERVIR DANS MIRELO
+1. Commence par les cinq extraits « À essayer d’abord », en haut de la page (dans le paquet : le dossier 00-a-essayer-d-abord).
+2. Un extrait à la fois. Choisis les bruitages seuls et les sons séparés (« stems »), sans musique.
+3. Colle ce texte s'il y a une place pour une consigne (la pluie et le vent se voient à l'image, il faut lui dire de les ignorer) :
+
+One single dry, close, realistic sound effect for the main action only. No music, no voice, no reverb, no echo. No background ambience: ignore the rain, the wind, the snow and the sea visible in the picture.
+
+4. Récupère du WAV, puis pose chaque son sur sa piste dans Logic.
+
+COMMENT LIRE LA LISTE
+« fort à » : l'instant important, compté depuis le début de l'extrait, en secondes.
+« pris à » : d'où vient le début de l'extrait. « vol entier » est zephyr-entier.mp4, « Logic » est la vidéo de ton projet Logic.
+Pour remettre un son en place : pose le début du fichier à cet endroit.
+
+01-ACCUEIL
+- ouverture-tout-ensemble : MÊLÉ : la coupe descend, Zéphyr tombe et rebondit, le nom s’écrit, la coupe se pose. Dure 4,60 s, fort à 0,30 ; 0,50 ; 1,10 ; 1,30 ; 2,90 s, pris à 0:00,00 (vol entier)
+- carnet-s-ouvre : la coupe est touchée, le carnet s’ouvre. Dure 2,50 s, fort à 0,50 s, pris à 0:06,60 (vol entier)
+- mot-retour-petite-porte : une lettre saute par la petite porte, qui claque. Dure 3,30 s, fort à 0,40 s, pris à 0:08,90 (vol entier)
+- page-du-carnet : une page se tourne. Dure 2,20 s, fort à 0,50 s, pris à 0:12,40 (vol entier)
+- carnet-se-ferme : le carnet se ferme. Dure 2,10 s, fort à 0,50 s, pris à 0:15,50 (vol entier)
+- zephyr-s-envole : Zéphyr est touché, il s’envole. Dure 3,00 s, fort à 0,50 s, pris à 0:17,30 (vol entier)
+- le-vol-commence : le vol commence. Dure 2,50 s, fort à 0,40 s, pris à 0:20,10 (vol entier)
+
+02-VOL
+- zephyr-monte : Zéphyr monte. Dure 2,00 s, fort à 0,50 s, pris à 0:22,40 (vol entier)
+- zephyr-plonge : Zéphyr plonge. Dure 3,00 s, fort à 0,30 s, pris à 0:24,20 (vol entier)
+- zephyr-accelere : Zéphyr accélère. Dure 2,40 s, fort à 0,50 s, pris à 0:27,10 (vol entier)
+- zephyr-freine : Zéphyr freine et recule. Dure 3,70 s, fort à 0,30 s, pris à 0:29,30 (vol entier)
+- moteur-qui-dure : le moteur, pour un son qui dure (il suit la vitesse). Dure 12,00 s, pris à 0:22,00 (vol entier)
+- porte-franchie : une porte est franchie. Dure 3,20 s, fort à 1,10 s, pris à 4:07,20 (Logic)
+- trois-portes-d-affilee : trois portes d’affilée. Dure 5,00 s, fort à 0,60 ; 1,70 ; 2,80 s, pris à 1:00,20 (vol entier)
+- obstacle-frole : un obstacle est frôlé. Dure 3,00 s, fort à 1,00 s, pris à 1:15,30 (vol entier)
+- obstacle-qui-repart : un obstacle repart. Dure 3,10 s, fort à 1,00 s, pris à 1:27,90 (vol entier)
+- mur-tremble-puis-se-fend : le mur tremble, puis se fend (deux bruits qui se suivent). Dure 3,80 s, fort à 0,80 ; 1,20 s, pris à 1:32,20 (vol entier)
+- choc-obstacle : choc contre un obstacle. Dure 3,30 s, fort à 0,70 s, pris à 5:27,30 (Logic)
+- choc-porte : choc contre une porte. Dure 3,30 s, fort à 0,70 s, pris à 5:35,30 (Logic)
+- choc-mur : choc contre un mur. Dure 2,10 s, fort à 0,70 s, pris à 5:43,30 (Logic)
+- multiplicateur-perdu : choc, le multiplicateur retombe (avec le choc). Dure 3,30 s, fort à 0,70 s, pris à 5:47,30 (Logic)
+- dernier-coeur : dernier cœur (avec le choc). Dure 3,80 s, fort à 0,70 s, pris à 16:34,80 (vol entier)
+- retour-au-vol : le vol revient après un mini-jeu. Dure 2,90 s, fort à 0,40 s, pris à 4:32,50 (vol entier)
+- bouton-pause : le bouton « Pause ». Dure 2,10 s, fort à 0,60 s, pris à 16:18,50 (vol entier)
+- bouton-son-coupe : le bouton du haut-parleur coupe le son. Dure 1,30 s, fort à 0,40 s, pris à 16:20,30 (vol entier)
+- bouton-son-rendu : le bouton du haut-parleur rend le son. Dure 1,40 s, fort à 0,30 s, pris à 16:21,40 (vol entier)
+- le-vol-reprend : le vol reprend. Dure 3,00 s, fort à 0,30 s, pris à 16:22,60 (vol entier)
+
+03-BOMBES
+- meche-qui-brule : la mèche seule, avant l’explosion. Dure 2,10 s, pris à 4:43,30 (Logic)
+- explosion-ronde : la bombe ronde explose. Dure 3,40 s, fort à 0,30 s, pris à 4:45,20 (Logic)
+- explosion-carree : la bombe carrée explose. Dure 3,40 s, fort à 0,30 s, pris à 4:53,20 (Logic)
+- explosion-sans-fleches : la bombe sans flèches explose. Dure 3,40 s, fort à 0,30 s, pris à 5:01,20 (Logic)
+- gigogne-s-ouvre : la gigogne s’ouvre et libère une petite bombe. Dure 1,50 s, fort à 0,30 s, pris à 5:09,20 (Logic)
+- petite-bombe-explose : la petite bombe explose. Dure 3,10 s, fort à 0,30 s, pris à 5:10,50 (Logic)
+- bombe-fleche-vise : la bombe à flèche vise. Dure 3,90 s, pris à 5:15,60 (Logic)
+- bombe-fleche-tire : la bombe à flèche tire. Dure 3,30 s, fort à 0,32 s, pris à 5:19,30 (Logic)
+- la-salve-arrive : la Salve s’annonce. Dure 3,70 s, fort à 0,50 s, pris à 10:53,30 (vol entier)
+- la-salve-en-entier : MÊLÉ : neuf explosions, et le répit à la fin. Dure 9,80 s, fort à 0,40 ; 1,00 ; 1,70 ; 3,40 ; 4,90 ; 5,60 ; 6,80 ; 7,70 ; 9,00 s, pris à 10:56,80 (vol entier)
+
+04-COEURS
+- coeur-attrape : un cœur est attrapé, Zéphyr est content. Dure 3,30 s, fort à 0,70 s, pris à 5:55,30 (Logic)
+- coeur-rare : le cœur rare est attrapé. Dure 3,30 s, fort à 0,70 s, pris à 6:07,30 (Logic)
+
+05-ETINCELLE
+- petit-saut : un petit saut (l’instant fort : elle touche le sol). Dure 3,00 s, fort à 0,84 s, pris à 2:07,40 (Logic)
+- grand-saut : un grand saut. Dure 3,00 s, fort à 0,96 s, pris à 2:19,40 (Logic)
+- tour-court : un demi-tour (l’instant fort : elle tourne le plus vite). Dure 3,00 s, fort à 0,84 s, pris à 2:27,40 (Logic)
+- tour-moyen : un tour entier. Dure 3,00 s, fort à 1,00 s, pris à 2:43,40 (Logic)
+- tour-long : un tour et demi. Dure 3,00 s, fort à 1,16 s, pris à 2:59,40 (Logic)
+- sauts-en-tournant : deux sauts en tournant. Dure 3,00 s, fort à 0,93 ; 1,19 s, pris à 3:19,40 (Logic)
+- etincelle-attrapee : le multiplicateur est attrapé. Dure 3,20 s, fort à 0,40 s, pris à 3:47,60 (Logic)
+- brisee-par-le-trou-noir : elle tremble, puis le trou noir la brise. Dure 2,80 s, fort à 0,20 s, pris à 12:06,80 (vol entier)
+
+06-TREFLE
+- petit-saut : un petit saut (l’instant fort : il touche le sol). Dure 3,00 s, fort à 0,84 s, pris à 0:03,40 (Logic)
+- grand-saut : un grand saut. Dure 3,00 s, fort à 0,96 s, pris à 0:15,40 (Logic)
+- tour-court : un demi-tour (l’instant fort : il tourne le plus vite). Dure 3,00 s, fort à 0,83 s, pris à 0:23,40 (Logic)
+- tour-moyen : un tour entier. Dure 3,00 s, fort à 1,00 s, pris à 0:39,40 (Logic)
+- tour-long : un tour et demi. Dure 3,00 s, fort à 1,15 s, pris à 0:55,40 (Logic)
+- sauts-en-tournant : deux sauts en tournant. Dure 3,00 s, fort à 0,93 ; 1,19 s, pris à 1:15,40 (Logic)
+- trefle-dore-qui-scintille : le trèfle doré entre et scintille (il saute aussi). Dure 5,20 s, fort à 0,80 s, pris à 14:37,90 (vol entier)
+- brise-par-le-trou-noir : il tremble, puis le trou noir le brise. Dure 2,80 s, fort à 0,20 s, pris à 14:19,10 (vol entier)
+
+07-LOTERIE
+- 1-trefle-attrape : le trèfle est attrapé, Zéphyr saute de joie. Dure 2,55 s, fort à 0,60 s, pris à 1:49,40 (Logic)
+- 2-tout-eclate : tout le décor éclate en poussière. Dure 2,20 s, fort à 0,25 s, pris à 1:51,75 (Logic)
+- 3-la-nuee-ecrit-le-nom : la nuée d’encre vole et écrit le nom. Dure 5,30 s, pris à 1:53,70 (Logic)
+- 4-zephyr-s-accroche : Zéphyr s’accroche en haut. Dure 2,30 s, fort à 0,40 s, pris à 1:58,60 (Logic)
+- 5-roulette-un-cran : la roulette des niveaux tourne d’un cran. Dure 1,80 s, fort à 0,50 s, pris à 5:16,90 (vol entier)
+- 5-roulette-des-jeux-un-cran : la roulette des mini-jeux tourne d’un cran (loterie dorée). Dure 2,00 s, fort à 0,60 s, pris à 14:54,70 (vol entier)
+- 6-bouton-jouer : le bouton « Jouer ». Dure 1,40 s, fort à 0,50 s, pris à 5:18,40 (vol entier)
+- 7-vers-le-mini-jeu : le vol laisse la place au mini-jeu, qui se met en place. Dure 1,80 s, fort à 0,30 ; 1,10 s, pris à 5:19,60 (vol entier)
+
+08-POUVOIRS
+- ralenti-pret : le ralenti est prêt. Dure 2,70 s, fort à 0,50 s, pris à 3:06,40 (vol entier)
+- ralenti-part : le ralenti part. Dure 3,70 s, fort à 0,70 s, pris à 6:31,30 (Logic)
+- ralenti-finit : le monde repart. Dure 3,80 s, fort à 0,78 s, pris à 6:37,20 (Logic)
+- bouclier-pret : le bouclier est prêt. Dure 1,80 s, fort à 0,50 s, pris à 9:47,40 (vol entier)
+- bouclier-part-et-brule : le bouclier part et brûle autour de Zéphyr. Dure 3,10 s, fort à 0,50 s, pris à 3:18,60 (vol entier)
+- bouclier-brise-un-mur : le bouclier repousse, le mur se brise. Dure 3,10 s, fort à 0,40 s, pris à 3:21,40 (vol entier)
+- bouclier-finit : le bouclier s’éteint. Dure 2,40 s, fort à 0,50 s, pris à 3:24,60 (vol entier)
+- obstacle-givre-sur-le-bouclier : un obstacle givré arrive sur le bouclier. Dure 1,50 s, fort à 0,50 s, pris à 9:50,20 (vol entier)
+
+09-MINI-JEUX
+- oracle-indice-parait : Oracle : un indice paraît. Dure 1,50 s, fort à 0,40 s, pris à 3:44,70 (vol entier)
+- oracle-indice-s-en-va : Oracle : un indice s’en va. Dure 1,20 s, fort à 0,40 s, pris à 3:54,70 (vol entier)
+- touches-du-clavier : trois touches du clavier. Dure 1,50 s, fort à 0,40 ; 0,70 ; 0,90 s, pris à 5:22,70 (vol entier)
+- bonne-reponse : une réponse est choisie, elle est juste (joyau vert). Dure 1,30 s, fort à 0,30 s, pris à 5:24,10 (vol entier)
+- mauvaise-reponse : mauvaise réponse (joyau rouge). Dure 3,50 s, fort à 0,30 s, pris à 11:29,80 (vol entier)
+- je-passe : « Je passe ». Dure 2,50 s, fort à 0,40 s, pris à 11:33,10 (vol entier)
+- pendule-des-dernieres-secondes : la pendule des dernières secondes. Dure 5,10 s, pris à 4:24,00 (vol entier)
+- temps-ecoule : le temps est écoulé. Dure 2,50 s, fort à 0,30 s, pris à 4:28,90 (vol entier)
+- perdu-la-carte-brule : perdu : la carte brûle, les points partent en cendres. Dure 1,60 s, fort à 0,30 s, pris à 4:31,20 (vol entier)
+- gagne-confettis : gagné : confettis, les points se versent. Dure 1,60 s, fort à 0,30 s, pris à 5:34,20 (vol entier)
+- meridien-pays-parait : Méridien : un pays paraît. Dure 1,90 s, fort à 0,40 s, pris à 5:25,10 (vol entier)
+- reminiscence-grille-parait : Réminiscence : la grille paraît. Dure 2,40 s, fort à 0,30 s, pris à 6:25,10 (vol entier)
+- reminiscence-grille-se-cache : Réminiscence : la grille se cache. Dure 1,30 s, fort à 0,30 s, pris à 6:27,30 (vol entier)
+- reminiscence-couleurs-posees : trois couleurs se posent. Dure 1,50 s, fort à 0,30 ; 0,60 ; 0,90 s, pris à 6:28,40 (vol entier)
+- bouton-valider : le bouton « Valider » (et la bonne réponse). Dure 2,20 s, fort à 0,30 s, pris à 6:29,70 (vol entier)
+- arcane-pions-poses : Arcane : trois pions se posent. Dure 2,00 s, fort à 0,40 ; 0,90 ; 1,30 s, pris à 10:16,10 (vol entier)
+- arcane-indices-de-la-ligne : Arcane : « Valider », les indices paraissent. Dure 1,80 s, fort à 0,30 s, pris à 10:21,20 (vol entier)
+- abaque-touche : Abaque : une touche de chiffre. Dure 0,95 s, fort à 0,70 s, pris à 11:26,20 (vol entier)
+- clepsydre-3-2-1 : Clepsydre : le décompte 3, 2, 1. Dure 3,30 s, fort à 0,40 s, pris à 13:18,00 (vol entier)
+- clepsydre-duree-commence : Clepsydre : la durée à retenir commence. Dure 3,00 s, fort à 0,30 s, pris à 13:21,10 (vol entier)
+- clepsydre-duree-finit : Clepsydre : la durée finit, une onde part. Dure 1,70 s, fort à 0,50 s, pris à 13:26,40 (vol entier)
+- clepsydre-premier-appui : Clepsydre : premier appui. Dure 3,00 s, fort à 0,30 s, pris à 13:27,90 (vol entier)
+- clepsydre-second-appui : Clepsydre : second appui (et la bonne réponse). Dure 1,50 s, fort à 0,40 s, pris à 13:33,30 (vol entier)
+- pansophie-question-parait : Pansophie : une question et ses réponses paraissent. Dure 2,40 s, fort à 0,40 s, pris à 15:09,40 (vol entier)
+- kairos-trop-tot : Kairos : appui trop tôt. Dure 2,80 s, fort à 0,60 s, pris à 15:39,80 (vol entier)
+- kairos-bon-moment : Kairos : appui au bon moment. Dure 3,00 s, fort à 0,80 s, pris à 15:56,30 (vol entier)
+
+10-TROU-NOIR
+- s-annonce : le trou noir s’annonce. Dure 1,90 s, fort à 0,50 s, pris à 4:38,50 (vol entier)
+- avale-un-obstacle : il avale un obstacle. Dure 1,20 s, fort à 0,60 s, pris à 10:41,10 (vol entier)
+- gronde-et-avale-tout : MÊLÉ : il gronde (son qui dure) et avale les obstacles. Dure 14,00 s, pris à 10:36,00 (vol entier)
+- avale-zephyr : il avale Zéphyr. Dure 2,00 s, fort à 0,50 s, pris à 4:44,50 (vol entier)
+- deux-coeurs-le-sauvent : deux cœurs viennent le chercher et le remontent. Dure 3,00 s, fort à 0,30 ; 0,90 s, pris à 4:46,30 (vol entier)
+- zephyr-repose : Zéphyr est reposé. Dure 2,90 s, fort à 0,30 s, pris à 4:49,10 (vol entier)
+- le-trou-s-en-va : le trou noir s’éteint. Dure 4,00 s, pris à 4:51,00 (vol entier)
+- vol-perdu : il engloutit Zéphyr, le vol est perdu. Dure 4,40 s, fort à 0,60 s, pris à 17:10,80 (vol entier)
+
+11-DEDALE
+- les-murs-arrivent : les murs du Dédale arrivent. Dure 1,70 s, fort à 0,50 s, pris à 5:42,30 (vol entier)
+- zephyr-devient-une-bille : Zéphyr devient une bille. Dure 2,90 s, fort à 0,30 s, pris à 5:43,80 (vol entier)
+- la-bille-roule : la bille roule (son qui dure ; le compte à rebours se voit aussi). Dure 10,00 s, pris à 5:49,00 (vol entier)
+- la-bille-cogne : la bille cogne. Dure 2,00 s, fort à 0,60 s, pris à 12:39,50 (vol entier)
+- dedale-reussi : Dédale réussi. Dure 2,60 s, fort à 0,50 s, pris à 6:01,40 (vol entier)
+- la-porte-le-rend : la porte rend Zéphyr. Dure 3,20 s, fort à 0,30 s, pris à 6:03,80 (vol entier)
+- tout-s-effondre : le Dédale s’effondre. Dure 3,70 s, fort à 0,40 s, pris à 12:42,10 (vol entier)
+- un-coeur-le-remonte : un cœur le remonte. Dure 4,40 s, fort à 0,40 s, pris à 12:45,60 (vol entier)
+
+12-GRANDE-CASSURE
+- 01-point-blanc : un point blanc paraît. Dure 2,70 s, fort à 0,50 s, pris à 6:50,80 (vol entier)
+- 02-se-charge-et-frappe : le cercle blanc se charge, puis frappe. Dure 4,20 s, fort à 0,40 ; 1,00 s, pris à 6:57,20 (vol entier)
+- 03-le-ciel-s-effrite : le ciel s’effrite. Dure 7,70 s, fort à 0,30 s, pris à 7:02,90 (vol entier)
+- 04-tout-s-effondre : tout s’effondre. Dure 1,75 s, fort à 0,30 s, pris à 7:10,40 (vol entier)
+- 05-entree-du-tube : l’entrée du tube. Dure 3,70 s, fort à 0,30 s, pris à 7:11,90 (vol entier)
+- 06-etoile-touchee : une étoile est touchée, la course commence. Dure 3,50 s, fort à 0,50 s, pris à 7:15,30 (vol entier)
+- 07-la-sphere-file : la sphère file dans le tube (son qui dure). Dure 8,00 s, pris à 7:28,00 (vol entier)
+- 08-looping : un looping. Dure 3,60 s, fort à 0,80 s, pris à 7:43,40 (vol entier)
+- 09-la-chute : la chute. Dure 3,80 s, fort à 0,40 s, pris à 7:24,80 (vol entier)
+- 10-le-tube-devient-etoiles : le tube devient étoiles. Dure 4,20 s, fort à 0,40 s, pris à 8:05,70 (vol entier)
+- 11-les-traces-paraissent : les tracés paraissent. Dure 5,80 s, fort à 0,40 s, pris à 8:09,70 (vol entier)
+- 12-tourner-les-traces : on tourne les tracés, deux fois. Dure 2,10 s, fort à 0,40 ; 1,40 s, pris à 8:16,10 (vol entier)
+- 13-trace-coche : un tracé est coché. Dure 1,15 s, fort à 0,40 s, pris à 8:18,00 (vol entier)
+- 14-mauvais-trace : validé : mauvais tracé. Dure 3,10 s, fort à 0,30 s, pris à 8:18,90 (vol entier)
+- 15-bon-trace : validé : bon tracé. Dure 5,70 s, fort à 0,30 s, pris à 8:39,80 (vol entier)
+- 16-le-monde-revient : le monde revient. Dure 8,00 s, fort à 0,40 s, pris à 8:45,40 (vol entier)
+- 17-la-recompense : la récompense. Dure 3,20 s, fort à 0,50 s, pris à 8:56,60 (vol entier)
+- 18-cinq-dernieres-secondes : les cinq dernières secondes. Dure 5,20 s, fort à 0,30 s, pris à 17:45,20 (vol entier)
+- 19-temps-ecoule-perdu : le temps est écoulé, le vol est perdu. Dure 4,20 s, fort à 0,30 s, pris à 17:50,20 (vol entier)
+- 20-rejouer-la-sphere-se-referme : « Rejouer » : la sphère se referme, Zéphyr en jaillit. Dure 3,50 s, fort à 0,30 s, pris à 17:54,30 (vol entier)
+
+13-SAISONS
+- bonhomme-lance-une-boule : un bonhomme de neige lance une boule. Dure 1,60 s, fort à 0,40 s, pris à 9:33,70 (vol entier)
+- boule-s-ecrase : la boule s’écrase. Dure 2,50 s, fort à 0,40 s, pris à 9:35,10 (vol entier)
+- zephyr-rit : Zéphyr rit. Dure 1,90 s, fort à 0,40 s, pris à 9:45,90 (vol entier)
+- bonhomme-saute-un-obstacle : un bonhomme saute par-dessus un obstacle. Dure 1,90 s, fort à 0,30 s, pris à 9:43,50 (vol entier)
+- guirlandes : Zéphyr passe entre les guirlandes. Dure 3,20 s, fort à 1,00 s, pris à 9:14,30 (vol entier)
+- reverbere : Zéphyr passe près d’un réverbère. Dure 1,60 s, fort à 0,60 s, pris à 9:20,90 (vol entier)
+- papillons : des papillons passent. Dure 4,20 s, fort à 0,60 s, pris à 12:00,00 (vol entier)
+- abeille : une abeille traverse l’écran. Dure 6,00 s, fort à 0,50 s, pris à 11:40,00 (vol entier)
+- branche-de-cerisier : Zéphyr frôle une branche de cerisier. Dure 3,20 s, fort à 1,00 s, pris à 11:49,20 (vol entier)
+- rameau-d-olivier : Zéphyr frôle un rameau d’olivier. Dure 3,20 s, fort à 1,00 s, pris à 14:01,50 (vol entier)
+
+14-FIN-DU-VOL
+- 1-zephyr-en-poussiere : Zéphyr se défait en poussière (avec le choc). Dure 2,70 s, fort à 0,70 s, pris à 6:47,30 (Logic)
+- 2-le-score-defile : le score défile. Dure 3,90 s, pris à 6:50,40 (Logic)
+- 3-le-score-se-fige-record : le score se fige, record battu. Dure 3,80 s, fort à 0,27 s, pris à 6:54,20 (Logic)
+- 4-un-mini-jeu-compte : un mini-jeu est compté. Dure 1,55 s, fort à 0,40 s, pris à 16:49,40 (vol entier)
+- 5-lumiere-sur-la-carte : la carte est complète, une lumière passe. Dure 4,00 s, fort à 0,30 s, pris à 16:55,10 (vol entier)
+- 6-bouton-rejouer : « Rejouer », un nouveau vol commence. Dure 2,50 s, fort à 0,40 s, pris à 17:03,00 (vol entier)

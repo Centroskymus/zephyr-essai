@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Zéphyr, les extraits, un par bruit</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <style>
+      :root {
+        color-scheme: light;
+        --papier: #f4f4f1;
+        --encre: #14140e;
+        --doux: #5c5c53;
+        --trait: #cfcfc6;
+        --pale: #e6e7e3;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--papier);
+        color: var(--encre);
+        font:
+          16px/1.45 system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+        padding: 16px max(14px, env(safe-area-inset-right)) 32px max(14px, env(safe-area-inset-left));
+      }
+      .page {
+        max-width: 900px;
+        margin: auto;
+        display: grid;
+        gap: 14px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 21px;
+      }
+      h2 {
+        font-size: 18px;
+        margin-top: 10px;
+      }
+      .doux {
+        color: var(--doux);
+        font-size: 14px;
+      }
+      video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1334 / 750;
+        background: var(--pale);
+        border-radius: 6px;
+      }
+      .boutons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      a.bouton,
+      button {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 6px 14px;
+        border: 1.5px solid var(--encre);
+        border-radius: 9px;
+        background: none;
+        color: inherit;
+        font: 600 15px/1.2 system-ui, sans-serif;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      pre {
+        margin: 0;
+        padding: 12px;
+        max-height: 60vh;
+        overflow: auto;
+        border: 1px solid var(--trait);
+        border-radius: 6px;
+        font: 14px/1.5 system-ui, sans-serif;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+    
+      details { border-top: 1px solid var(--trait); padding-top: 10px; }
+      summary { min-height: 44px; display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 600; cursor: pointer; }
+      summary::before { content: '+'; width: 14px; }
+      details[open] > summary::before { content: '–'; }
+      .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 18px 14px; margin-top: 12px; }
+      .extrait { display: grid; gap: 6px; align-content: start; }
+      .extrait video { object-fit: contain; }
+      .extrait a { color: inherit; min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; }
+      .extrait p { overflow-wrap: anywhere; }
+      :focus-visible { outline: 2px solid var(--encre); outline-offset: 2px; }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <h1>Zéphyr, les extraits, un par bruit</h1>
+      <p class="doux">149 vidéos muettes, rangées par famille. Commence par les cinq premières.</p>
+      <div class="boutons">
+        <a class="bouton" href="LISEZ-MOI.txt" download>Télécharger le mode d’emploi</a>
+        <a class="bouton" href="../entier/">Le vol entier</a>
+      </div>
+      <h2>La consigne pour Mirelo</h2>
+      <p class="doux">Elle demande un seul bruit, sec, sans musique, et d’ignorer la pluie, le vent, la neige et la mer.</p>
+      <pre id="consigne">One single dry, close, realistic sound effect for the main action only. No music, no voice, no reverb, no echo. No background ambience: ignore the rain, the wind, the snow and the sea visible in the picture.</pre>
+      <div class="boutons"><button type="button" id="copier">Copier la consigne</button></div>
+      <div id="familles" class="page"></div>
+    </main>
+    <script>
+      const familles = [{"titre":"À essayer d’abord","cle":"a-essayer-d-abord","x":[{"d":"02-vol","n":"porte-franchie","t":"Une porte est franchie","s":3.2,"h":[1.1]},{"d":"05-etincelle","n":"tour-long","t":"L’étincelle : un tour et demi","s":3.0,"h":[1.16]},{"d":"07-loterie","n":"1-trefle-attrape","t":"Le trèfle est attrapé, Zéphyr saute de joie","s":2.5,"h":[0.6]},{"d":"07-loterie","n":"2-tout-eclate","t":"Tout le décor éclate en poussière","s":2.2,"h":[0.25]},{"d":"07-loterie","n":"3-la-nuee-ecrit-le-nom","t":"La nuée d’encre vole et écrit le nom","s":5.3,"h":[]}]},{"titre":"L’accueil et le carnet","cle":"01-accueil","x":[{"d":"01-accueil","n":"ouverture-tout-ensemble","t":"MÊLÉ : la coupe descend, Zéphyr tombe et rebondit, le nom s’écrit, la coupe se pose","s":4.6,"h":[0.3,0.5,1.1,1.3,2.9]},{"d":"01-accueil","n":"carnet-s-ouvre","t":"La coupe est touchée, le carnet s’ouvre","s":2.5,"h":[0.5]},{"d":"01-accueil","n":"mot-retour-petite-porte","t":"Une lettre saute par la petite porte, qui claque","s":3.3,"h":[0.4]},{"d":"01-accueil","n":"page-du-carnet","t":"Une page se tourne","s":2.2,"h":[0.5]},{"d":"01-accueil","n":"carnet-se-ferme","t":"Le carnet se ferme","s":2.1,"h":[0.5]},{"d":"01-accueil","n":"zephyr-s-envole","t":"Zéphyr est touché, il s’envole","s":3.0,"h":[0.5]},{"d":"01-accueil","n":"le-vol-commence","t":"Le vol commence","s":2.5,"h":[0.4]}]},{"titre":"Le vol","cle":"02-vol","x":[{"d":"02-vol","n":"zephyr-monte","t":"Zéphyr monte","s":2.0,"h":[0.5]},{"d":"02-vol","n":"zephyr-plonge","t":"Zéphyr plonge","s":3.0,"h":[0.3]},{"d":"02-vol","n":"zephyr-accelere","t":"Zéphyr accélère","s":2.4,"h":[0.5]},{"d":"02-vol","n":"zephyr-freine","t":"Zéphyr freine et recule","s":3.7,"h":[0.3]},{"d":"02-vol","n":"moteur-qui-dure","t":"Le moteur, pour un son qui dure (il suit la vitesse)","s":12.0,"h":[]},{"d":"02-vol","n":"porte-franchie","t":"Une porte est franchie","s":3.2,"h":[1.1]},{"d":"02-vol","n":"trois-portes-d-affilee","t":"Trois portes d’affilée","s":5.0,"h":[0.6,1.7,2.8]},{"d":"02-vol","n":"obstacle-frole","t":"Un obstacle est frôlé","s":3.0,"h":[1.0]},{"d":"02-vol","n":"obstacle-qui-repart","t":"Un obstacle repart","s":3.1,"h":[1.0]},{"d":"02-vol","n":"mur-tremble-puis-se-fend","t":"Le mur tremble, puis se fend (deux bruits qui se suivent)","s":3.8,"h":[0.8,1.2]},{"d":"02-vol","n":"choc-obstacle","t":"Choc contre un obstacle","s":3.3,"h":[0.7]},{"d":"02-vol","n":"choc-porte","t":"Choc contre une porte","s":3.3,"h":[0.7]},{"d":"02-vol","n":"choc-mur","t":"Choc contre un mur","s":2.1,"h":[0.7]},{"d":"02-vol","n":"multiplicateur-perdu","t":"Choc, le multiplicateur retombe (avec le choc)","s":3.3,"h":[0.7]},{"d":"02-vol","n":"dernier-coeur","t":"Dernier cœur (avec le choc)","s":3.8,"h":[0.7]},{"d":"02-vol","n":"retour-au-vol","t":"Le vol revient après un mini-jeu","s":2.9,"h":[0.4]},{"d":"02-vol","n":"bouton-pause","t":"Le bouton « Pause »","s":2.1,"h":[0.6]},{"d":"02-vol","n":"bouton-son-coupe","t":"Le bouton du haut-parleur coupe le son","s":1.3,"h":[0.4]},{"d":"02-vol","n":"bouton-son-rendu","t":"Le bouton du haut-parleur rend le son","s":1.4,"h":[0.3]},{"d":"02-vol","n":"le-vol-reprend","t":"Le vol reprend","s":3.0,"h":[0.3]}]},{"titre":"Les bombes","cle":"03-bombes","x":[{"d":"03-bombes","n":"meche-qui-brule","t":"La mèche seule, avant l’explosion","s":2.1,"h":[]},{"d":"03-bombes","n":"explosion-ronde","t":"La bombe ronde explose","s":3.4,"h":[0.3]},{"d":"03-bombes","n":"explosion-carree","t":"La bombe carrée explose","s":3.4,"h":[0.3]},{"d":"03-bombes","n":"explosion-sans-fleches","t":"La bombe sans flèches explose","s":3.4,"h":[0.3]},{"d":"03-bombes","n":"gigogne-s-ouvre","t":"La gigogne s’ouvre et libère une petite bombe","s":1.5,"h":[0.3]},{"d":"03-bombes","n":"petite-bombe-explose","t":"La petite bombe explose","s":3.1,"h":[0.3]},{"d":"03-bombes","n":"bombe-fleche-vise","t":"La bombe à flèche vise","s":3.9,"h":[]},{"d":"03-bombes","n":"bombe-fleche-tire","t":"La bombe à flèche tire","s":3.3,"h":[0.32]},{"d":"03-bombes","n":"la-salve-arrive","t":"La Salve s’annonce","s":3.7,"h":[0.5]},{"d":"03-bombes","n":"la-salve-en-entier","t":"MÊLÉ : neuf explosions, et le répit à la fin","s":9.8,"h":[0.4,1.0,1.7,3.4,4.9,5.6,6.8,7.7,9.0]}]},{"titre":"Les cœurs","cle":"04-coeurs","x":[{"d":"04-coeurs","n":"coeur-attrape","t":"Un cœur est attrapé, Zéphyr est content","s":3.3,"h":[0.7]},{"d":"04-coeurs","n":"coeur-rare","t":"Le cœur rare est attrapé","s":3.3,"h":[0.7]}]},{"titre":"L’étincelle (multiplicateur)","cle":"05-etincelle","x":[{"d":"05-etincelle","n":"petit-saut","t":"Un petit saut (l’instant fort : elle touche le sol)","s":3.0,"h":[0.84]},{"d":"05-etincelle","n":"grand-saut","t":"Un grand saut","s":3.0,"h":[0.96]},{"d":"05-etincelle","n":"tour-court","t":"Un demi-tour (l’instant fort : elle tourne le plus vite)","s":3.0,"h":[0.84]},{"d":"05-etincelle","n":"tour-moyen","t":"Un tour entier","s":3.0,"h":[1.0]},{"d":"05-etincelle","n":"tour-long","t":"Un tour et demi","s":3.0,"h":[1.16]},{"d":"05-etincelle","n":"sauts-en-tournant","t":"Deux sauts en tournant","s":3.0,"h":[0.93,1.19]},{"d":"05-etincelle","n":"etincelle-attrapee","t":"Le multiplicateur est attrapé","s":3.2,"h":[0.4]},{"d":"05-etincelle","n":"brisee-par-le-trou-noir","t":"Elle tremble, puis le trou noir la brise","s":2.8,"h":[0.2]}]},{"titre":"Le trèfle","cle":"06-trefle","x":[{"d":"06-trefle","n":"petit-saut","t":"Un petit saut (l’instant fort : il touche le sol)","s":3.0,"h":[0.84]},{"d":"06-trefle","n":"grand-saut","t":"Un grand saut","s":3.0,"h":[0.96]},{"d":"06-trefle","n":"tour-court","t":"Un demi-tour (l’instant fort : il tourne le plus vite)","s":3.0,"h":[0.83]},{"d":"06-trefle","n":"tour-moyen","t":"Un tour entier","s":3.0,"h":[1.0]},{"d":"06-trefle","n":"tour-long","t":"Un tour et demi","s":3.0,"h":[1.15]},{"d":"06-trefle","n":"sauts-en-tournant","t":"Deux sauts en tournant","s":3.0,"h":[0.93,1.19]},{"d":"06-trefle","n":"trefle-dore-qui-scintille","t":"Le trèfle doré entre et scintille (il saute aussi)","s":5.2,"h":[0.8]},{"d":"06-trefle","n":"brise-par-le-trou-noir","t":"Il tremble, puis le trou noir le brise","s":2.8,"h":[0.2]}]},{"titre":"La loterie","cle":"07-loterie","x":[{"d":"07-loterie","n":"1-trefle-attrape","t":"Le trèfle est attrapé, Zéphyr saute de joie","s":2.5,"h":[0.6]},{"d":"07-loterie","n":"2-tout-eclate","t":"Tout le décor éclate en poussière","s":2.2,"h":[0.25]},{"d":"07-loterie","n":"3-la-nuee-ecrit-le-nom","t":"La nuée d’encre vole et écrit le nom","s":5.3,"h":[]},{"d":"07-loterie","n":"4-zephyr-s-accroche","t":"Zéphyr s’accroche en haut","s":2.3,"h":[0.4]},{"d":"07-loterie","n":"5-roulette-un-cran","t":"La roulette des niveaux tourne d’un cran","s":1.8,"h":[0.5]},{"d":"07-loterie","n":"5-roulette-des-jeux-un-cran","t":"La roulette des mini-jeux tourne d’un cran (loterie dorée)","s":2.0,"h":[0.6]},{"d":"07-loterie","n":"6-bouton-jouer","t":"Le bouton « Jouer »","s":1.4,"h":[0.5]},{"d":"07-loterie","n":"7-vers-le-mini-jeu","t":"Le vol laisse la place au mini-jeu, qui se met en place","s":1.8,"h":[0.3,1.1]}]},{"titre":"Le ralenti et le bouclier","cle":"08-pouvoirs","x":[{"d":"08-pouvoirs","n":"ralenti-pret","t":"Le ralenti est prêt","s":2.7,"h":[0.5]},{"d":"08-pouvoirs","n":"ralenti-part","t":"Le ralenti part","s":3.7,"h":[0.7]},{"d":"08-pouvoirs","n":"ralenti-finit","t":"Le monde repart","s":3.8,"h":[0.78]},{"d":"08-pouvoirs","n":"bouclier-pret","t":"Le bouclier est prêt","s":1.8,"h":[0.5]},{"d":"08-pouvoirs","n":"bouclier-part-et-brule","t":"Le bouclier part et brûle autour de Zéphyr","s":3.1,"h":[0.5]},{"d":"08-pouvoirs","n":"bouclier-brise-un-mur","t":"Le bouclier repousse, le mur se brise","s":3.1,"h":[0.4]},{"d":"08-pouvoirs","n":"bouclier-finit","t":"Le bouclier s’éteint","s":2.4,"h":[0.5]},{"d":"08-pouvoirs","n":"obstacle-givre-sur-le-bouclier","t":"Un obstacle givré arrive sur le bouclier","s":1.5,"h":[0.5]}]},{"titre":"Les mini-jeux","cle":"09-mini-jeux","x":[{"d":"09-mini-jeux","n":"oracle-indice-parait","t":"Oracle : un indice paraît","s":1.5,"h":[0.4]},{"d":"09-mini-jeux","n":"oracle-indice-s-en-va","t":"Oracle : un indice s’en va","s":1.2,"h":[0.4]},{"d":"09-mini-jeux","n":"touches-du-clavier","t":"Trois touches du clavier","s":1.5,"h":[0.4,0.7,0.9]},{"d":"09-mini-jeux","n":"bonne-reponse","t":"Une réponse est choisie, elle est juste (joyau vert)","s":1.3,"h":[0.3]},{"d":"09-mini-jeux","n":"mauvaise-reponse","t":"Mauvaise réponse (joyau rouge)","s":3.5,"h":[0.3]},{"d":"09-mini-jeux","n":"je-passe","t":"« Je passe »","s":2.5,"h":[0.4]},{"d":"09-mini-jeux","n":"pendule-des-dernieres-secondes","t":"La pendule des dernières secondes","s":5.1,"h":[]},{"d":"09-mini-jeux","n":"temps-ecoule","t":"Le temps est écoulé","s":2.5,"h":[0.3]},{"d":"09-mini-jeux","n":"perdu-la-carte-brule","t":"Perdu : la carte brûle, les points partent en cendres","s":1.6,"h":[0.3]},{"d":"09-mini-jeux","n":"gagne-confettis","t":"Gagné : confettis, les points se versent","s":1.6,"h":[0.3]},{"d":"09-mini-jeux","n":"meridien-pays-parait","t":"Méridien : un pays paraît","s":1.9,"h":[0.4]},{"d":"09-mini-jeux","n":"reminiscence-grille-parait","t":"Réminiscence : la grille paraît","s":2.4,"h":[0.3]},{"d":"09-mini-jeux","n":"reminiscence-grille-se-cache","t":"Réminiscence : la grille se cache","s":1.3,"h":[0.3]},{"d":"09-mini-jeux","n":"reminiscence-couleurs-posees","t":"Trois couleurs se posent","s":1.5,"h":[0.3,0.6,0.9]},{"d":"09-mini-jeux","n":"bouton-valider","t":"Le bouton « Valider » (et la bonne réponse)","s":2.2,"h":[0.3]},{"d":"09-mini-jeux","n":"arcane-pions-poses","t":"Arcane : trois pions se posent","s":2.0,"h":[0.4,0.9,1.3]},{"d":"09-mini-jeux","n":"arcane-indices-de-la-ligne","t":"Arcane : « Valider », les indices paraissent","s":1.8,"h":[0.3]},{"d":"09-mini-jeux","n":"abaque-touche","t":"Abaque : une touche de chiffre","s":0.9,"h":[0.7]},{"d":"09-mini-jeux","n":"clepsydre-3-2-1","t":"Clepsydre : le décompte 3, 2, 1","s":3.3,"h":[0.4]},{"d":"09-mini-jeux","n":"clepsydre-duree-commence","t":"Clepsydre : la durée à retenir commence","s":3.0,"h":[0.3]},{"d":"09-mini-jeux","n":"clepsydre-duree-finit","t":"Clepsydre : la durée finit, une onde part","s":1.7,"h":[0.5]},{"d":"09-mini-jeux","n":"clepsydre-premier-appui","t":"Clepsydre : premier appui","s":3.0,"h":[0.3]},{"d":"09-mini-jeux","n":"clepsydre-second-appui","t":"Clepsydre : second appui (et la bonne réponse)","s":1.5,"h":[0.4]},{"d":"09-mini-jeux","n":"pansophie-question-parait","t":"Pansophie : une question et ses réponses paraissent","s":2.4,"h":[0.4]},{"d":"09-mini-jeux","n":"kairos-trop-tot","t":"Kairos : appui trop tôt","s":2.8,"h":[0.6]},{"d":"09-mini-jeux","n":"kairos-bon-moment","t":"Kairos : appui au bon moment","s":3.0,"h":[0.8]}]},{"titre":"Le trou noir","cle":"10-trou-noir","x":[{"d":"10-trou-noir","n":"s-annonce","t":"Le trou noir s’annonce","s":1.9,"h":[0.5]},{"d":"10-trou-noir","n":"avale-un-obstacle","t":"Il avale un obstacle","s":1.2,"h":[0.6]},{"d":"10-trou-noir","n":"gronde-et-avale-tout","t":"MÊLÉ : il gronde (son qui dure) et avale les obstacles","s":14.0,"h":[]},{"d":"10-trou-noir","n":"avale-zephyr","t":"Il avale Zéphyr","s":2.0,"h":[0.5]},{"d":"10-trou-noir","n":"deux-coeurs-le-sauvent","t":"Deux cœurs viennent le chercher et le remontent","s":3.0,"h":[0.3,0.9]},{"d":"10-trou-noir","n":"zephyr-repose","t":"Zéphyr est reposé","s":2.9,"h":[0.3]},{"d":"10-trou-noir","n":"le-trou-s-en-va","t":"Le trou noir s’éteint","s":4.0,"h":[]},{"d":"10-trou-noir","n":"vol-perdu","t":"Il engloutit Zéphyr, le vol est perdu","s":4.4,"h":[0.6]}]},{"titre":"Le Dédale","cle":"11-dedale","x":[{"d":"11-dedale","n":"les-murs-arrivent","t":"Les murs du Dédale arrivent","s":1.7,"h":[0.5]},{"d":"11-dedale","n":"zephyr-devient-une-bille","t":"Zéphyr devient une bille","s":2.9,"h":[0.3]},{"d":"11-dedale","n":"la-bille-roule","t":"La bille roule (son qui dure ; le compte à rebours se voit aussi)","s":10.0,"h":[]},{"d":"11-dedale","n":"la-bille-cogne","t":"La bille cogne","s":2.0,"h":[0.6]},{"d":"11-dedale","n":"dedale-reussi","t":"Dédale réussi","s":2.6,"h":[0.5]},{"d":"11-dedale","n":"la-porte-le-rend","t":"La porte rend Zéphyr","s":3.2,"h":[0.3]},{"d":"11-dedale","n":"tout-s-effondre","t":"Le Dédale s’effondre","s":3.7,"h":[0.4]},{"d":"11-dedale","n":"un-coeur-le-remonte","t":"Un cœur le remonte","s":4.4,"h":[0.4]}]},{"titre":"La grande cassure","cle":"12-grande-cassure","x":[{"d":"12-grande-cassure","n":"01-point-blanc","t":"Un point blanc paraît","s":2.7,"h":[0.5]},{"d":"12-grande-cassure","n":"02-se-charge-et-frappe","t":"Le cercle blanc se charge, puis frappe","s":4.2,"h":[0.4,1.0]},{"d":"12-grande-cassure","n":"03-le-ciel-s-effrite","t":"Le ciel s’effrite","s":7.7,"h":[0.3]},{"d":"12-grande-cassure","n":"04-tout-s-effondre","t":"Tout s’effondre","s":1.8,"h":[0.3]},{"d":"12-grande-cassure","n":"05-entree-du-tube","t":"L’entrée du tube","s":3.7,"h":[0.3]},{"d":"12-grande-cassure","n":"06-etoile-touchee","t":"Une étoile est touchée, la course commence","s":3.5,"h":[0.5]},{"d":"12-grande-cassure","n":"07-la-sphere-file","t":"La sphère file dans le tube (son qui dure)","s":8.0,"h":[]},{"d":"12-grande-cassure","n":"08-looping","t":"Un looping","s":3.6,"h":[0.8]},{"d":"12-grande-cassure","n":"09-la-chute","t":"La chute","s":3.8,"h":[0.4]},{"d":"12-grande-cassure","n":"10-le-tube-devient-etoiles","t":"Le tube devient étoiles","s":4.2,"h":[0.4]},{"d":"12-grande-cassure","n":"11-les-traces-paraissent","t":"Les tracés paraissent","s":5.8,"h":[0.4]},{"d":"12-grande-cassure","n":"12-tourner-les-traces","t":"On tourne les tracés, deux fois","s":2.1,"h":[0.4,1.4]},{"d":"12-grande-cassure","n":"13-trace-coche","t":"Un tracé est coché","s":1.1,"h":[0.4]},{"d":"12-grande-cassure","n":"14-mauvais-trace","t":"Validé : mauvais tracé","s":3.1,"h":[0.3]},{"d":"12-grande-cassure","n":"15-bon-trace","t":"Validé : bon tracé","s":5.7,"h":[0.3]},{"d":"12-grande-cassure","n":"16-le-monde-revient","t":"Le monde revient","s":8.0,"h":[0.4]},{"d":"12-grande-cassure","n":"17-la-recompense","t":"La récompense","s":3.2,"h":[0.5]},{"d":"12-grande-cassure","n":"18-cinq-dernieres-secondes","t":"Les cinq dernières secondes","s":5.2,"h":[0.3]},{"d":"12-grande-cassure","n":"19-temps-ecoule-perdu","t":"Le temps est écoulé, le vol est perdu","s":4.2,"h":[0.3]},{"d":"12-grande-cassure","n":"20-rejouer-la-sphere-se-referme","t":"« Rejouer » : la sphère se referme, Zéphyr en jaillit","s":3.5,"h":[0.3]}]},{"titre":"Les saisons","cle":"13-saisons","x":[{"d":"13-saisons","n":"bonhomme-lance-une-boule","t":"Un bonhomme de neige lance une boule","s":1.6,"h":[0.4]},{"d":"13-saisons","n":"boule-s-ecrase","t":"La boule s’écrase","s":2.5,"h":[0.4]},{"d":"13-saisons","n":"zephyr-rit","t":"Zéphyr rit","s":1.9,"h":[0.4]},{"d":"13-saisons","n":"bonhomme-saute-un-obstacle","t":"Un bonhomme saute par-dessus un obstacle","s":1.9,"h":[0.3]},{"d":"13-saisons","n":"guirlandes","t":"Zéphyr passe entre les guirlandes","s":3.2,"h":[1.0]},{"d":"13-saisons","n":"reverbere","t":"Zéphyr passe près d’un réverbère","s":1.6,"h":[0.6]},{"d":"13-saisons","n":"papillons","t":"Des papillons passent","s":4.2,"h":[0.6]},{"d":"13-saisons","n":"abeille","t":"Une abeille traverse l’écran","s":6.0,"h":[0.5]},{"d":"13-saisons","n":"branche-de-cerisier","t":"Zéphyr frôle une branche de cerisier","s":3.2,"h":[1.0]},{"d":"13-saisons","n":"rameau-d-olivier","t":"Zéphyr frôle un rameau d’olivier","s":3.2,"h":[1.0]}]},{"titre":"La fin du vol","cle":"14-fin-du-vol","x":[{"d":"14-fin-du-vol","n":"1-zephyr-en-poussiere","t":"Zéphyr se défait en poussière (avec le choc)","s":2.7,"h":[0.7]},{"d":"14-fin-du-vol","n":"2-le-score-defile","t":"Le score défile","s":3.9,"h":[]},{"d":"14-fin-du-vol","n":"3-le-score-se-fige-record","t":"Le score se fige, record battu","s":3.8,"h":[0.27]},{"d":"14-fin-du-vol","n":"4-un-mini-jeu-compte","t":"Un mini-jeu est compté","s":1.6,"h":[0.4]},{"d":"14-fin-du-vol","n":"5-lumiere-sur-la-carte","t":"La carte est complète, une lumière passe","s":4.0,"h":[0.3]},{"d":"14-fin-du-vol","n":"6-bouton-rejouer","t":"« Rejouer », un nouveau vol commence","s":2.5,"h":[0.4]}]}];
+      const el = (nom, texte, classe) => {
+        const e = document.createElement(nom);
+        if (texte) e.textContent = texte;
+        if (classe) e.className = classe;
+        return e;
+      };
+      const virgule = (n) => String(n).replace('.', ',');
+      const chemin = (x) => `${x.d}/${x.n}.mp4`;
+
+      /* Le paquet d'une famille, fait dans la page : un zip sans compression (le site garde chaque extrait une seule fois). */
+      const table = Uint32Array.from({ length: 256 }, (_, n) => {
+        for (let k = 0; k < 8; k++) n = n & 1 ? (n >>> 1) ^ 0xedb88320 : n >>> 1;
+        return n >>> 0;
+      });
+      const crc = (octets) => {
+        let c = ~0;
+        for (const o of octets) c = table[(c ^ o) & 255] ^ (c >>> 8);
+        return ~c >>> 0;
+      };
+      const entete = (taille, champs) => {
+        const v = new DataView(new ArrayBuffer(taille));
+        for (const [ou, combien, valeur] of champs) combien === 2 ? v.setUint16(ou, valeur, true) : v.setUint32(ou, valeur, true);
+        return new Uint8Array(v.buffer);
+      };
+      const zip = (fichiers) => {
+        const corps = [];
+        const index = [];
+        let place = 0;
+        for (const { nom, octets } of fichiers) {
+          const n = new TextEncoder().encode(nom);
+          const somme = crc(octets);
+          const t = octets.length;
+          corps.push(entete(30, [[0, 4, 0x04034b50], [4, 2, 20], [6, 2, 0x800], [12, 2, 0x5c21], [14, 4, somme], [18, 4, t], [22, 4, t], [26, 2, n.length]]), n, octets);
+          index.push(entete(46, [[0, 4, 0x02014b50], [4, 2, 20], [6, 2, 20], [8, 2, 0x800], [14, 2, 0x5c21], [16, 4, somme], [20, 4, t], [24, 4, t], [28, 2, n.length], [42, 4, place]]), n);
+          place += 30 + n.length + t;
+        }
+        const taille = index.reduce((s, b) => s + b.length, 0);
+        const fin = entete(22, [[0, 4, 0x06054b50], [8, 2, fichiers.length], [10, 2, fichiers.length], [12, 4, taille], [16, 4, place]]);
+        return new Blob([...corps, ...index, fin], { type: 'application/zip' });
+      };
+      const telecharger = async (bouton, f) => {
+        const libelle = bouton.textContent;
+        bouton.disabled = true;
+        try {
+          const fichiers = [];
+          for (const [i, x] of f.x.entries()) {
+            bouton.textContent = `Préparation : ${i + 1} sur ${f.x.length}`;
+            const r = await fetch(chemin(x));
+            if (!r.ok) throw new Error(chemin(x));
+            fichiers.push({ nom: `${f.cle}/${x.n}.mp4`, octets: new Uint8Array(await r.arrayBuffer()) });
+          }
+          const a = el('a');
+          a.href = URL.createObjectURL(zip(fichiers));
+          a.download = `zephyr-${f.cle}.zip`;
+          document.body.append(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+          bouton.textContent = libelle;
+        } catch {
+          bouton.textContent = 'Échec, appuie pour réessayer';
+        }
+        bouton.disabled = false;
+      };
+
+      const remplir = (boite, f) => {
+        const ligne = el('div', '', 'boutons');
+        const tout = el('button', `Télécharger ces ${f.x.length} extraits`);
+        tout.type = 'button';
+        tout.addEventListener('click', () => telecharger(tout, f));
+        ligne.append(tout);
+        const grille = el('div', '', 'grille');
+        for (const x of f.x) {
+          const c = el('div', '', 'extrait');
+          const v = el('video');
+          /* un instant demande : sans lui, Safari ne montre aucune image avant la lecture */
+          Object.assign(v, { src: `${chemin(x)}#t=0.001`, controls: true, playsInline: true, muted: true, loop: true, preload: 'metadata' });
+          v.setAttribute('aria-label', x.t);
+          const lien = el('a', 'Télécharger');
+          lien.href = chemin(x);
+          lien.download = `${x.d.slice(3)}-${x.n}.mp4`;
+          lien.setAttribute('aria-label', `Télécharger : ${x.t}`);
+          c.append(v, el('p', x.t), el('p', `${virgule(x.s)} s${x.h.length ? ` · instant fort à ${x.h.map(virgule).join(' ; ')} s` : ''}`, 'doux'), lien);
+          grille.append(c);
+        }
+        boite.append(ligne, grille);
+      };
+      familles.forEach((f, i) => {
+        const d = el('details');
+        d.append(el('summary', `${f.titre} (${f.x.length})`));
+        const ouvrir = () => d.children.length === 1 && remplir(d, f);
+        d.addEventListener('toggle', () => d.open && ouvrir());
+        if (!i) { ouvrir(); d.open = true; }
+        document.getElementById('familles').append(d);
+      });
+      const copier = document.getElementById('copier');
+      copier.addEventListener('click', async () => {
+        await navigator.clipboard.writeText(document.getElementById('consigne').textContent);
+        copier.textContent = 'Consigne copiée';
+        setTimeout(() => (copier.textContent = 'Copier la consigne'), 2500);
+      });
+    </script>
+  </body>
+</html>
