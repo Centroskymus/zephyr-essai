@@ -12,13 +12,8 @@ La vidéo dure 17:57. Les heures sont en minutes:secondes.
 - La mèche d’une bombe qui brûle : de son arrivée à droite jusqu’à chaque explosion
 - La pendule des dernières secondes d’un mini-jeu : de 4:24,2 à 4:29,2
 - Le compte à rebours du Dédale : de 5:46,8 à 6:01,9 ; de 12:32,5 à 12:42,5
-- Le fond de l’automne (pluie fine et vent) : de 0:00,0 à 7:12,2
-- Le fond de l’hiver (neige et bise, le soir) : de 8:45,8 à 11:39,5
-- Le fond du printemps (brise et pétales, le matin) : de 11:39,5 à 13:53,2
-- Le fond de l’été (au bord de la mer, l’après-midi) : de 13:53,2 à 17:03,4
-- Le fond de l’automne (pluie fine et vent) : de 17:03,4 à 17:38,5
 
-2. LES BRUITS COURTS (156 bruits différents, avec tous leurs instants)
+2. LES BRUITS COURTS (155 bruits différents, avec tous leurs instants)
 
 L’ACCUEIL ET LE CARNET
 - La coupe descend du ciel en battant de son livre : 0:00,3
@@ -45,13 +40,18 @@ LE VOL
 - Obstacle qui repart : 1:28,9
 - Le mur tremble : 1:33,0, 1:37,8
 - Le mur se fend : 1:33,4, 1:38,2
-- Une bombe explose : 1:45,4, 1:48,4, 1:52,0, 1:55,7, 1:56,9, 2:02,6, 10:57,2, 10:57,8, 10:58,5, 11:00,2, 11:01,7, 11:02,4, 11:03,6, 11:04,5, 11:05,8
+- La bombe ronde explose : 1:45,4
+- La bombe carrée explose : 1:48,4
+- La bombe sans flèches explose : 1:52,0
+- La bombe gigogne s’ouvre et libère une petite bombe : 1:55,7
+- La petite bombe de la gigogne explose : 1:56,9
 - La bombe à flèche tire : 2:02,6
 - Choc : Zéphyr est touché, il perd un cœur : 2:02,9, 2:40,2, 2:47,2, 4:45,1, 4:45,3, 12:43,1, 16:29,6, 16:35,5, 16:41,5, 17:11,4
 - Zéphyr est content : 2:35,3, 2:54,2, 2:59,2, 3:04,2, 5:00,6
 - Dernier cœur : 2:47,2, 16:35,6, 17:05,7
 - Retour au vol : 4:32,9, 5:35,9, 6:47,3, 10:30,6, 11:37,1, 13:50,8, 15:18,6, 16:16,7
 - Zéphyr a peur : 4:39,9, 10:36,5, 12:07,9, 14:20,2, 17:06,6
+- Une bombe explose : 10:57,2, 10:57,8, 10:58,5, 11:00,2, 11:01,7, 11:02,4, 11:03,6, 11:04,5, 11:05,8
 - Le bouton « Pause » est touché : 16:19,1
 - Le bouton du haut-parleur coupe le son : 16:20,7
 - Le bouton du haut-parleur rend le son : 16:21,7
@@ -172,11 +172,6 @@ LA GRANDE CASSURE (L’ESPACE)
 - « Rejouer » : la sphère se referme, Zéphyr en jaillit : 17:54,6
 
 LES SAISONS
-- Un vol d’oiseaux passe au loin : 0:52,5, 1:17,5, 1:32,9, 1:45,9, 3:25,6, 4:41,9, 5:20,1, 5:22,9, 5:46,1, 5:48,4, 6:10,5, 6:11,7, 10:05,7, 11:11,2, 12:02,3, 12:21,2, 12:28,4, 12:31,2, 12:48,3, 12:50,7, 17:05,7
-- Un tourbillon de feuilles mortes se lève : 1:10,1, 1:46,0, 2:55,0, 3:00,1, 5:05,7, 6:12,0
-- Le jour se lève : 2:27,6, 11:25,5
-- La nuit tombe : 5:02,6, 8:45,8, 16:45,7
-- Mini-jeu gagné : des oiseaux s’envolent du paysage : 5:34,9, 6:46,3, 10:29,6, 13:49,9, 15:17,7, 16:15,7
 - Un bonhomme de neige lance une boule : 9:04,8, 9:11,4, 9:20,3, 9:20,5, 9:25,8, 9:26,1, 9:27,1, 9:28,0, 9:32,5, 9:34,1, 9:43,2
 - La boule de neige s’écrase : 9:06,1, 9:11,7, 9:22,6, 9:28,3, 9:28,5, 9:32,9, 9:35,5, 9:45,6
 - Zéphyr rit : une boule de neige l’a touché, ou il a percuté un bonhomme : 9:06,1, 9:11,7, 9:28,6, 9:32,9, 9:46,3
@@ -188,7 +183,6 @@ LES SAISONS
 - Une abeille traverse l’écran : 11:40,5, 12:54,1
 - Zéphyr frôle une branche de cerisier en fleurs : 11:50,2
 - Zéphyr frôle un rameau d’olivier : 14:02,5
-- Des mouettes passent au loin : 15:00,9, 15:02,9, 15:37,6, 16:09,3, 16:20,5, 16:43,7
 
 LA FIN DU VOL
 - Zéphyr se défait en poussière : 16:41,5
@@ -227,7 +221,6 @@ LA FIN DU VOL
 0:39,1  Une porte est franchie
 0:44,5  Une porte est franchie
 0:49,9  Une porte est franchie
-0:52,5  Un vol d’oiseaux passe au loin
 0:55,4  Une porte est franchie
 1:00,8  Une porte est franchie
 1:01,9  Une porte est franchie
@@ -235,26 +228,20 @@ LA FIN DU VOL
 1:03,0  Trois portes d’affilée
 
 --- 1:05,4 · Les murs, les branches, l’obstacle frôlé, les murs qui se fendent ---
-1:10,1  Un tourbillon de feuilles mortes se lève (à droite)
 1:16,3  Obstacle frôlé (à gauche)
-1:17,5  Un vol d’oiseaux passe au loin
 1:21,2  Obstacle frôlé (à gauche)
 1:28,9  Obstacle qui repart (à gauche)
-1:32,9  Un vol d’oiseaux passe au loin
 1:33,0  Le mur tremble (à droite)
 1:33,4  Le mur se fend
 1:37,8  Le mur tremble (à droite)
 1:38,2  Le mur se fend (à droite)
 
 --- 1:43,9 · Les cinq bombes ---
-1:45,4  Une bombe explose
-1:45,9  Un vol d’oiseaux passe au loin
-1:46,0  Un tourbillon de feuilles mortes se lève (à droite)
-1:48,4  Une bombe explose
-1:52,0  Une bombe explose
-1:55,7  Une bombe explose
-1:56,9  Une bombe explose
-2:02,6  Une bombe explose
+1:45,4  La bombe ronde explose
+1:48,4  La bombe carrée explose
+1:52,0  La bombe sans flèches explose
+1:55,7  La bombe gigogne s’ouvre et libère une petite bombe
+1:56,9  La petite bombe de la gigogne explose
 2:02,6  La bombe à flèche tire
 2:02,9  Choc : Zéphyr est touché, il perd un cœur
 
@@ -301,7 +288,6 @@ LA FIN DU VOL
 2:24,9  L’étincelle violette (multiplicateur) est attrapée
 2:25,8  L’étincelle violette tourne sur elle-même
 2:27,0  L’étincelle violette tourne sur elle-même
-2:27,6  Le jour se lève
 2:28,2  L’étincelle violette retombe après un petit saut
 2:28,5  L’étincelle violette retombe après un petit saut
 2:28,7  L’étincelle violette tourne sur elle-même
@@ -318,10 +304,8 @@ LA FIN DU VOL
 2:47,2  Dernier cœur
 2:54,2  Un cœur est attrapé
 2:54,2  Zéphyr est content
-2:55,0  Un tourbillon de feuilles mortes se lève (à droite)
 2:59,2  Un cœur est attrapé
 2:59,2  Zéphyr est content
-3:00,1  Un tourbillon de feuilles mortes se lève (à droite)
 3:04,2  Un cœur est attrapé
 3:04,2  Cœur rare
 3:04,2  Zéphyr est content
@@ -336,7 +320,6 @@ LA FIN DU VOL
 3:21,8  Le bouclier repousse (à gauche)
 3:21,8  Mur brisé par le bouclier (à gauche)
 3:25,1  Fin du bouclier
-3:25,6  Un vol d’oiseaux passe au loin
 
 --- 3:27,1 · Loterie, puis Oracle (deviner un titre), jusqu’à la fin du temps ---
 3:28,3  Le trèfle entre à l’écran
@@ -425,7 +408,6 @@ LA FIN DU VOL
 4:40,5  Le trou avale un obstacle (à droite)
 4:41,0  Le trou avale un obstacle (à droite)
 4:41,5  Le trou avale un obstacle (à droite)
-4:41,9  Un vol d’oiseaux passe au loin
 4:42,0  Le trou avale un obstacle (à droite)
 4:42,5  Le trou avale un obstacle (à droite)
 4:43,0  Le trou avale un obstacle (à droite)
@@ -455,7 +437,6 @@ LA FIN DU VOL
 5:00,6  Un cœur est attrapé
 5:00,6  Zéphyr est content
 5:02,5  Le trèfle entre à l’écran
-5:02,6  La nuit tombe
 5:02,8  Le trèfle retombe après un petit saut
 5:03,4  Le trèfle retombe après un petit saut
 5:03,6  Le trèfle tourne sur lui-même
@@ -464,7 +445,6 @@ LA FIN DU VOL
 5:05,0  Le trèfle retombe après un petit saut
 5:05,3  Le trèfle retombe après un petit saut
 5:05,3  Le trèfle tourne sur lui-même
-5:05,7  Un tourbillon de feuilles mortes se lève (à droite)
 5:06,6  Le trèfle retombe après un petit saut
 5:06,9  Le trèfle retombe après un petit saut
 5:06,9  Le trèfle tourne sur lui-même
@@ -476,10 +456,8 @@ LA FIN DU VOL
 5:18,9  Le bouton « Jouer » est touché
 5:19,9  Le vol laisse la place au mini-jeu
 5:19,9  Oracle : un indice paraît
-5:20,1  Un vol d’oiseaux passe au loin
 5:20,7  Le mini-jeu est en place
 5:21,5  Méridien : un drapeau, un pays ou une capitale paraît
-5:22,9  Un vol d’oiseaux passe au loin
 5:23,1  Touche du clavier « I »
 5:23,4  Touche du clavier « N »
 5:23,6  Touche du clavier « D »
@@ -499,15 +477,12 @@ LA FIN DU VOL
 5:32,4  Bonne réponse, un joyau vert
 5:34,5  Mini-jeu gagné : la carte part en confettis
 5:34,5  Les points gagnés se versent dans le score
-5:34,9  Mini-jeu gagné : des oiseaux s’envolent du paysage
 5:35,9  Retour au vol
 
 --- 5:38,3 · Le Dédale, réussi ---
 5:42,8  Les murs du Dédale arrivent
 5:44,1  Zéphyr devient une bille (à gauche)
-5:46,1  Un vol d’oiseaux passe au loin
 5:46,8  Le compte à rebours du Dédale commence
-5:48,4  Un vol d’oiseaux passe au loin
 6:01,9  La bille cogne (à droite)
 6:01,9  Le compte à rebours du Dédale s’arrête
 6:01,9  Dédale réussi
@@ -519,13 +494,10 @@ LA FIN DU VOL
 6:09,4  Le trèfle retombe après un petit saut
 6:09,6  Le trèfle tourne sur lui-même
 6:09,7  Le trèfle retombe après un petit saut
-6:10,5  Un vol d’oiseaux passe au loin
 6:10,7  Le trèfle retombe après un petit saut
 6:11,0  Le trèfle retombe après un petit saut
 6:11,3  Le trèfle retombe après un petit saut
 6:11,3  Le trèfle tourne sur lui-même
-6:11,7  Un vol d’oiseaux passe au loin
-6:12,0  Un tourbillon de feuilles mortes se lève (à droite)
 6:12,6  Le trèfle retombe après un petit saut
 6:12,8  Le trèfle retombe après un petit saut
 6:12,9  Le trèfle tourne sur lui-même
@@ -562,7 +534,6 @@ LA FIN DU VOL
 6:43,8  Bonne réponse, un joyau vert
 6:45,8  Mini-jeu gagné : la carte part en confettis
 6:45,8  Les points gagnés se versent dans le score
-6:46,3  Mini-jeu gagné : des oiseaux s’envolent du paysage
 6:47,3  Retour au vol
 
 --- 6:49,7 · La grande cassure, au complet ---
@@ -600,7 +571,6 @@ LA FIN DU VOL
 8:39,3  Tracé coché
 8:40,1  Le tracé choisi est validé
 8:40,1  Bon tracé
-8:45,8  La nuit tombe
 8:45,8  Le monde revient
 8:57,1  La récompense
 
@@ -657,7 +627,6 @@ LA FIN DU VOL
 10:03,0  Le trèfle tourne sur lui-même
 10:03,1  Le trèfle est attrapé, Zéphyr saute de joie
 10:05,1  Zéphyr retombe, tout le décor éclate en poussière
-10:05,7  Un vol d’oiseaux passe au loin
 10:07,0  La nuée d’encre vole et écrit le nom du mini-jeu
 10:12,1  Zéphyr s’accroche en haut
 10:14,8  Le bouton « Jouer » est touché
@@ -687,7 +656,6 @@ LA FIN DU VOL
 10:28,1  Arcane : les indices de la ligne paraissent
 10:29,2  Mini-jeu gagné : la carte part en confettis
 10:29,2  Les points gagnés se versent dans le score
-10:29,6  Mini-jeu gagné : des oiseaux s’envolent du paysage
 10:30,6  Retour au vol
 10:35,6  Le trou noir s’annonce
 10:36,5  Zéphyr a peur
@@ -737,7 +705,6 @@ LA FIN DU VOL
 11:10,5  Le trèfle retombe après un petit saut
 11:10,8  Le trèfle retombe après un petit saut
 11:10,8  Le trèfle tourne sur lui-même
-11:11,2  Un vol d’oiseaux passe au loin
 11:12,1  Le trèfle retombe après un petit saut
 11:12,3  Le trèfle retombe après un petit saut
 11:12,4  Le trèfle tourne sur lui-même
@@ -749,7 +716,6 @@ LA FIN DU VOL
 11:23,9  Le vol laisse la place au mini-jeu
 11:23,9  Oracle : un indice paraît
 11:24,7  Le mini-jeu est en place
-11:25,5  Le jour se lève
 11:26,9  Touche du boulier « 8 »
 11:27,2  Touche « valider »
 11:27,2  Bonne réponse, un joyau vert
@@ -767,7 +733,6 @@ LA FIN DU VOL
 11:50,2  Zéphyr frôle une branche de cerisier en fleurs (à gauche)
 11:54,8  Une porte est franchie
 12:00,6  Des papillons passent
-12:02,3  Un vol d’oiseaux passe au loin
 12:04,9  Une porte est franchie
 12:06,1  L’étincelle violette tourne sur elle-même
 12:06,3  L’étincelle violette retombe après un petit saut
@@ -798,13 +763,10 @@ LA FIN DU VOL
 12:19,7  Le trou avale un obstacle (à gauche)
 12:20,2  Le trou avale un obstacle (à gauche)
 12:20,8  Le trou avale un obstacle (à gauche)
-12:21,2  Un vol d’oiseaux passe au loin
 
 --- 12:25,2 · Le Dédale, perdu ---
-12:28,4  Un vol d’oiseaux passe au loin
 12:28,5  Les murs du Dédale arrivent
 12:29,8  Zéphyr devient une bille (à gauche)
-12:31,2  Un vol d’oiseaux passe au loin
 12:32,5  Le compte à rebours du Dédale commence
 12:32,7  La bille cogne (à gauche)
 12:32,9  La bille cogne (à gauche)
@@ -826,8 +788,6 @@ LA FIN DU VOL
 12:42,5  Le Dédale s’effondre
 12:43,1  Choc : Zéphyr est touché, il perd un cœur
 12:46,0  Un cœur le remonte
-12:48,3  Un vol d’oiseaux passe au loin
-12:50,7  Un vol d’oiseaux passe au loin
 
 --- 12:51,1 · Loterie, puis Clepsydre (reproduire une durée) ---
 12:52,3  Le trèfle entre à l’écran
@@ -871,7 +831,6 @@ LA FIN DU VOL
 13:47,2  Bonne réponse, un joyau vert
 13:49,4  Mini-jeu gagné : la carte part en confettis
 13:49,4  Les points gagnés se versent dans le score
-13:49,9  Mini-jeu gagné : des oiseaux s’envolent du paysage
 13:50,8  Retour au vol
 
 --- 13:53,2 · L’été, puis le trou noir en été ---
@@ -931,9 +890,7 @@ LA FIN DU VOL
 14:56,9  La roulette tourne d’un cran
 14:58,5  La roulette tourne d’un cran
 15:00,1  La roulette tourne d’un cran
-15:00,9  Des mouettes passent au loin
 15:01,7  La roulette tourne d’un cran
-15:02,9  Des mouettes passent au loin
 15:03,3  La roulette tourne d’un cran
 15:04,8  Le bouton « Jouer » est touché
 15:05,0  Le vol laisse la place au mini-jeu
@@ -950,7 +907,6 @@ LA FIN DU VOL
 15:15,2  Bonne réponse, un joyau vert
 15:17,2  Mini-jeu gagné : la carte part en confettis
 15:17,2  Les points gagnés se versent dans le score
-15:17,7  Mini-jeu gagné : des oiseaux s’envolent du paysage
 15:18,6  Retour au vol
 
 --- 15:21,0 · Loterie, puis Kairos (toucher au bon moment) ---
@@ -973,7 +929,6 @@ LA FIN DU VOL
 15:37,2  Le bouton « Jouer » est touché
 15:37,4  Le vol laisse la place au mini-jeu
 15:37,4  Oracle : un indice paraît
-15:37,6  Des mouettes passent au loin
 15:38,1  Le mini-jeu est en place
 15:40,4  Kairos : appui trop tôt, la forme est ratée
 15:40,4  Mauvaise réponse, un joyau rouge
@@ -989,19 +944,16 @@ LA FIN DU VOL
 16:04,5  Bonne réponse, un joyau vert
 16:08,4  Kairos : la forme remplit son contour
 16:08,4  Bonne réponse, un joyau vert
-16:09,3  Des mouettes passent au loin
 16:10,4  Kairos : la forme remplit son contour
 16:10,4  Bonne réponse, un joyau vert
 16:12,6  Kairos : la forme remplit son contour
 16:12,6  Bonne réponse, un joyau vert
 16:15,2  Mini-jeu gagné : la carte part en confettis
 16:15,2  Les points gagnés se versent dans le score
-16:15,7  Mini-jeu gagné : des oiseaux s’envolent du paysage
 16:16,7  Retour au vol
 
 --- 16:19,1 · Pause, derniers chocs, fin du vol et carte de fin ---
 16:19,1  Le bouton « Pause » est touché
-16:20,5  Des mouettes passent au loin
 16:20,7  Le bouton du haut-parleur coupe le son
 16:21,7  Le bouton du haut-parleur rend le son
 16:22,9  Le vol reprend
@@ -1010,9 +962,7 @@ LA FIN DU VOL
 16:35,6  Dernier cœur
 16:41,5  Choc : Zéphyr est touché, il perd un cœur
 16:41,5  Zéphyr se défait en poussière
-16:43,7  Des mouettes passent au loin
 16:44,0  Le score défile
-16:45,7  La nuit tombe
 16:48,0  Le score s’arrête
 16:48,6  Un mini-jeu compté
 16:49,8  Un mini-jeu compté
@@ -1028,7 +978,6 @@ LA FIN DU VOL
 17:03,4  Un nouveau vol commence
 17:05,7  Dernier cœur
 17:05,7  Le trou noir s’annonce
-17:05,7  Un vol d’oiseaux passe au loin
 17:06,6  Zéphyr a peur
 17:07,2  Le trou avale un obstacle (à droite)
 17:07,8  Le trou avale un obstacle (à droite)

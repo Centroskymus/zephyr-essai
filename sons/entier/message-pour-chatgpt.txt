@@ -2,6 +2,9 @@ Je t'envoie deux fichiers : la vidéo muette de mon jeu, Zéphyr (zephyr-entier.
 
 Zéphyr est un petit oiseau d'encre qui vole dans un paysage peint au lavis, sur téléphone. La vidéo est un seul long vol, sans coupe, où tout ce que contient le jeu passe au moins une fois.
 
+CE QUE JE NE VEUX SURTOUT PAS
+Ne fais aucun bruit d'ambiance : ni pluie, ni vent, ni neige, ni mer, ni oiseaux au loin, ni fond de nuit ou de saison. Je m'en occupe moi-même. Même si tu les vois dans la vidéo, ignore-les. Ne fais que les bruits écrits dans la liste, et n'ajoute aucun fond sonore derrière eux.
+
 CE QUE JE VEUX
 Fais-moi tous les bruitages du jeu, un fichier par bruit. Je les mettrai ensuite moi-même dans le jeu : je ne veux donc pas une seule bande-son mélangée.
 
@@ -11,7 +14,7 @@ Fais-moi tous les bruitages du jeu, un fichier par bruit. Je les mettrai ensuite
 4. Pour les groupes déjà validés, montre-moi le résultat posé sur la vidéo, aux instants de la liste.
 
 LE STYLE
-- De vrais bruits : bois, papier, vent, pierre, eau, verre, plumes, encre. Rien de synthétique ni de « jeu vidéo bon marché ».
+- De vrais bruits : bois, papier, tissu, pierre, eau, verre, plumes, encre. Rien de synthétique ni de « jeu vidéo bon marché ».
 - Jamais de musique de fond, jamais de voix. Une note seule, juste et douce, est permise pour une réussite.
 - Discret et doux : on joue longtemps, au casque ou sur le haut-parleur d'un téléphone. Un bruit qui revient souvent doit être très court et très léger.
 - Pas de sons trop graves : un téléphone ne les fait pas entendre.
@@ -21,7 +24,7 @@ LES FICHIERS
 - Un fichier WAV par bruit, 48 kHz, 24 bits si possible, sans silence au début, avec une fin qui s'éteint toute seule.
 - La durée de chaque bruit suit le mouvement qu'on voit dans la vidéo.
 - Pour les bruits qui reviennent souvent (porte, bombe, choc, touche, cœur, saut), trois versions un peu différentes.
-- Pour les bruits qui durent (le moteur, le trou noir, le vent et la pluie…), une boucle de vingt à trente secondes, sans coupure audible quand elle recommence.
+- Pour les bruits qui durent (le moteur, le trou noir, la bille qui roule…), une boucle de vingt à trente secondes, sans coupure audible quand elle recommence.
 - Des noms clairs, en français, avec un numéro : 01-porte-franchie-a.wav, 01-porte-franchie-b.wav…
 - À chaque groupe, un seul fichier zip à télécharger.
 
