@@ -1,0 +1,28 @@
+Je t'envoie deux fichiers : la vidéo muette de mon jeu, Zéphyr (zephyr-entier.mp4), et la liste de tous ses bruits avec leurs instants exacts (bruits-a-faire.txt).
+
+Zéphyr est un petit oiseau d'encre qui vole dans un paysage peint au lavis, sur téléphone. La vidéo est un seul long vol, sans coupe, où tout ce que contient le jeu passe au moins une fois.
+
+CE QUE JE VEUX
+Fais-moi tous les bruitages du jeu, un fichier par bruit. Je les mettrai ensuite moi-même dans le jeu : je ne veux donc pas une seule bande-son mélangée.
+
+1. Regarde d'abord la vidéo en entier, avec la liste sous les yeux.
+2. Dis-moi en quelques lignes le style que tu proposes, et attends mon accord.
+3. Fais les bruits groupe par groupe, dans l'ordre de la partie 2 de la liste (l'accueil, le vol, ce qu'on ramasse, les pouvoirs…), puis les bruits qui durent (partie 1). Arrête-toi après chaque groupe pour que je donne mon avis.
+4. Pour les groupes déjà validés, montre-moi le résultat posé sur la vidéo, aux instants de la liste.
+
+LE STYLE
+- De vrais bruits : bois, papier, vent, pierre, eau, verre, plumes, encre. Rien de synthétique ni de « jeu vidéo bon marché ».
+- Jamais de musique de fond, jamais de voix. Une note seule, juste et douce, est permise pour une réussite.
+- Discret et doux : on joue longtemps, au casque ou sur le haut-parleur d'un téléphone. Un bruit qui revient souvent doit être très court et très léger.
+- Pas de sons trop graves : un téléphone ne les fait pas entendre.
+- Les bruits de la même famille se ressemblent : on doit sentir un seul monde.
+
+LES FICHIERS
+- Un fichier WAV par bruit, 48 kHz, 24 bits si possible, sans silence au début, avec une fin qui s'éteint toute seule.
+- La durée de chaque bruit suit le mouvement qu'on voit dans la vidéo.
+- Pour les bruits qui reviennent souvent (porte, bombe, choc, touche, cœur, saut), trois versions un peu différentes.
+- Pour les bruits qui durent (le moteur, le trou noir, le vent et la pluie…), une boucle de vingt à trente secondes, sans coupure audible quand elle recommence.
+- Des noms clairs, en français, avec un numéro : 01-porte-franchie-a.wav, 01-porte-franchie-b.wav…
+- À chaque groupe, un seul fichier zip à télécharger.
+
+N'oublie aucun bruit de la liste. Si tu ne vois pas ce qui se passe à un instant, demande-moi au lieu d'inventer.

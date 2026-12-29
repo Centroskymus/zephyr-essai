@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Zéphyr, le jeu entier en un seul vol</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <style>
+      :root {
+        color-scheme: light;
+        --papier: #f4f4f1;
+        --encre: #14140e;
+        --doux: #5c5c53;
+        --trait: #cfcfc6;
+        --pale: #e6e7e3;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--papier);
+        color: var(--encre);
+        font:
+          16px/1.45 system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+        padding: 16px max(14px, env(safe-area-inset-right)) 32px max(14px, env(safe-area-inset-left));
+      }
+      .page {
+        max-width: 900px;
+        margin: auto;
+        display: grid;
+        gap: 14px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 21px;
+      }
+      h2 {
+        font-size: 18px;
+        margin-top: 10px;
+      }
+      .doux {
+        color: var(--doux);
+        font-size: 14px;
+      }
+      video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1334 / 750;
+        background: var(--pale);
+        border-radius: 6px;
+      }
+      .boutons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      a.bouton,
+      button {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 6px 14px;
+        border: 1.5px solid var(--encre);
+        border-radius: 9px;
+        background: none;
+        color: inherit;
+        font: 600 15px/1.2 system-ui, sans-serif;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      pre {
+        margin: 0;
+        padding: 12px;
+        max-height: 60vh;
+        overflow: auto;
+        border: 1px solid var(--trait);
+        border-radius: 6px;
+        font: 14px/1.5 system-ui, sans-serif;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <h1>Zéphyr, le jeu entier en un seul vol</h1>
+      <p class="doux">Vidéo muette de dix-huit minutes, sans coupe. Télécharge la vidéo et la liste, puis colle le message dans ChatGPT.</p>
+      <video id="film" src="zephyr-entier.mp4" controls playsinline preload="metadata"></video>
+      <div class="boutons">
+        <a class="bouton" href="zephyr-entier.mp4" download>Télécharger la vidéo</a>
+        <a class="bouton" href="bruits-a-faire.txt" download>Télécharger la liste des bruits</a>
+      </div>
+      <h2>Le message pour ChatGPT</h2>
+      <div class="boutons"><button type="button" id="copier">Copier le message</button></div>
+      <pre id="message"></pre>
+      <h2>La liste des bruits</h2>
+      <pre id="liste"></pre>
+    </main>
+    <script>
+      const lire = async (nom, id) => {
+        document.getElementById(id).textContent = await (await fetch(nom)).text();
+      };
+      lire('message-pour-chatgpt.txt', 'message');
+      lire('bruits-a-faire.txt', 'liste');
+      const copier = document.getElementById('copier');
+      copier.addEventListener('click', async () => {
+        await navigator.clipboard.writeText(document.getElementById('message').textContent);
+        copier.textContent = 'Message copié';
+        setTimeout(() => (copier.textContent = 'Copier le message'), 2500);
+      });
+    </script>
+  </body>
+</html>
